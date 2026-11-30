@@ -180,6 +180,14 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .item .lbl{font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
 .item .emo{font-size:15px}
 .tag{font-size:10px;font-weight:600;background:#eaf5ef;color:var(--mut);border-radius:20px;padding:2px 8px}
+.dchip{font-size:11px;font-weight:600;background:#eef6f1;color:var(--mut);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.dchip.soon{background:var(--warnbg);color:#b77400}
+.dchip.late{background:var(--badbg);color:var(--bad)}
+.duew{display:inline-flex;align-items:center;gap:2px;background:#f2f7f4;border-radius:8px;padding:0 0 0 7px;font-size:12px}
+.duew input{border:0!important;background:transparent!important;padding:3px 6px!important;font-size:11px;font-weight:600;width:auto!important;box-shadow:none!important}
+.duew.late{background:var(--badbg)}
+.duew.late input{color:var(--bad)}
+.item.late{background:linear-gradient(90deg,rgba(239,68,68,.06),transparent 60%)}
 .tag.team{background:#fff4e5;color:#c2410c}
 .item.done .lbl{color:var(--ink)}
 .item.na{opacity:.5}
@@ -244,7 +252,7 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .lpaste textarea{font-size:13px;font-family:ui-monospace,Menlo,monospace}
 .mchip.lnk{border:0;cursor:pointer;background:#e0f2fe;color:#0369a1}
 .mchip.lnk:hover{filter:brightness(.96)}
-.additem{display:grid;grid-template-columns:1fr 170px auto;gap:8px;background:#fff;border-radius:var(--r);padding:12px;box-shadow:var(--sh)}
+.additem{display:grid;grid-template-columns:1fr 140px 170px auto;gap:8px;background:#fff;border-radius:var(--r);padding:12px;box-shadow:var(--sh)}
 details.log{margin-top:12px;background:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
 details.log summary{font-weight:600;cursor:pointer}
 details.log ul{padding-left:0;list-style:none;margin:8px 0 0}
@@ -255,14 +263,14 @@ details.log .av{width:20px;height:20px;border-radius:6px;font-size:9px}
 /* modal */
 #mshade{position:fixed;inset:0;background:rgba(2,40,32,.5);backdrop-filter:blur(2px);z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px;overflow:auto}
 .modal{background:#fff;border-radius:20px;width:100%;max-width:540px;padding:22px 24px;box-shadow:0 30px 80px rgba(2,40,32,.3)}
-.modal.wide{max-width:980px}
+.modal.wide{max-width:1060px}
 .modal h3{margin:0 0 4px;font-size:19px}
 .mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
 th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.trow{display:grid;grid-template-columns:48px 1fr 165px 140px 88px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
+.trow{display:grid;grid-template-columns:44px 1fr 150px 130px 64px 84px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
 .trow label{font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap}
 .trow .emoji{text-align:center;padding:9px 4px}
 .hint{font-size:12px;color:var(--mut)}
@@ -397,23 +405,23 @@ const GROUPS = [
   { id: "finance",   name: "Finance & Closing", icon: "💰", color: "#f59e0b" },
   { id: "other",     name: "Other",             icon: "📌", color: "#14b8a6" }
 ];
-// Default checklist for every new event (Admin can edit it from ⚙️ Admin)
+// Default checklist for every new event. due = deadline in days from the event date (-7 = a week before, 3 = 3 days after). (Admin can edit it from ⚙️ Admin)
 const DEFAULT_TEMPLATE = [
-  { label: "Assistant Project Manager",  group: "team",      icon: "🧑‍💼", optional: true, hint: "Assistant PM name" },
-  { label: "Trainer reservation",        group: "team",      icon: "🎯" },
-  { label: "Trainer confirmation email", group: "team",      icon: "✉️" },
-  { label: "Admins reservation",         group: "team",      icon: "🗂️" },
-  { label: "CT reservation",             group: "team",      icon: "🤝" },
-  { label: "Transportation reservation", group: "logistics", icon: "🚌" },
-  { label: "Purchase list",              group: "logistics", icon: "🛒", team: "purchase" },
-  { label: "Storage list",               group: "logistics", icon: "📦", team: "storage" },
-  { label: "Tech reservation",           group: "logistics", icon: "💻", optional: true },
-  { label: "Media reservation",          group: "media",     icon: "📸" },
-  { label: "Brief slides",               group: "creative",  icon: "📝" },
-  { label: "Debrief slides",             group: "creative",  icon: "📊" },
-  { label: "PRs",                        group: "finance",   icon: "🧾" },
-  { label: "Financials closing",         group: "finance",   icon: "💵" },
-  { label: "KPIs",                       group: "finance",   icon: "📈" }
+  { label: "Assistant Project Manager",  group: "team",      icon: "🧑‍💼", optional: true, hint: "Assistant PM name", due: -7 },
+  { label: "Trainer reservation",        group: "team",      icon: "🎯", due: -7 },
+  { label: "Trainer confirmation email", group: "team",      icon: "✉️", due: -2 },
+  { label: "Admins reservation",         group: "team",      icon: "🗂️", due: -5 },
+  { label: "CT reservation",             group: "team",      icon: "🤝", due: -5 },
+  { label: "Transportation reservation", group: "logistics", icon: "🚌", due: -3 },
+  { label: "Purchase list",              group: "logistics", icon: "🛒", team: "purchase", due: -5 },
+  { label: "Storage list",               group: "logistics", icon: "📦", team: "storage", due: -2 },
+  { label: "Tech reservation",           group: "logistics", icon: "💻", optional: true, due: -3 },
+  { label: "Media reservation",          group: "media",     icon: "📸", due: -5 },
+  { label: "Brief slides",               group: "creative",  icon: "📝", due: -3 },
+  { label: "Debrief slides",             group: "creative",  icon: "📊", due: 3 },
+  { label: "PRs",                        group: "finance",   icon: "🧾", due: -3 },
+  { label: "Financials closing",         group: "finance",   icon: "💵", due: 7 },
+  { label: "KPIs",                       group: "finance",   icon: "📈", due: 7 }
 ];
 // Colours given to project managers (calendar + avatars)
 const PM_COLORS = ["#0b7a4b", "#ec4899", "#0ea5e9", "#f97316", "#14b8a6", "#8b5cf6", "#e11d48", "#16a34a", "#d97706", "#2563eb"];
@@ -430,7 +438,8 @@ const parseD = s => { const [y, m, d] = s.split("-").map(Number); return new Dat
 const clone = o => JSON.parse(JSON.stringify(o));
 const fmtStamp = ms => new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const fmtDate = s => parseD(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-const makeItems = tpl => tpl.map(t => ({ id: rid(), label: t.label, group: t.group || "other", icon: t.icon || "", team: t.team || "", optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }));
+const addDays = (d, n) => { const x = parseD(d); x.setDate(x.getDate() + n); return ymd(x); };
+const makeItems = (tpl, date) => tpl.map(t => ({ id: rid(), offset: Number.isFinite(t.due) ? t.due : null, due: date && Number.isFinite(t.due) ? addDays(date, t.due) : "", dueAuto: true, label: t.label, group: t.group || "other", icon: t.icon || "", team: t.team || "", optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }));
 const grpOf = it => {
   let id = it.group || (DEFAULT_TEMPLATE.find(t => t.label === it.label) || {}).group;
   if (id === "content") id = /brief/i.test(it.label) ? "creative" : "media"; // older events
@@ -489,10 +498,10 @@ function demoStore() {
   if (!s) {
     const today = new Date();
     const d = n => ymd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + n));
-    const ev1 = makeItems(DEFAULT_TEMPLATE);
+    const ev1 = makeItems(DEFAULT_TEMPLATE, d(3));
     ev1.slice(0, 6).forEach((it, i) => { it.done = true; it.doneBy = "AbdElRahman"; it.doneByUid = "u1"; it.doneAt = Date.now() - (6 - i) * 3600e3; });
     ev1[0].note = "Omar";
-    const ev2 = makeItems(DEFAULT_TEMPLATE); ev2[8].na = true;
+    const ev2 = makeItems(DEFAULT_TEMPLATE, d(8)); ev2[8].na = true;
     s = {
       users: [
         { uid: "u1", name: "AbdElRahman", email: "admin@demo.test", role: "admin", active: true },
@@ -631,6 +640,18 @@ const canEditItem = (it, ev) => canTick(it, ev) || canAssign(); // required yes/
 const isMyTask = (it, ev) => it.assigneeUid ? it.assigneeUid === meId()
   : itemTeam(it) === "pm" ? (ev.pmUid === meId() && isManager()) : myTeam() === itemTeam(it);
 const myItems = e => (e.items || []).filter(i => isManager() || i.assigneeUid === meId() || (!i.assigneeUid && itemTeam(i) === myTeam()));
+const todayStr = () => ymd(new Date());
+const isOverdue = it => !!it.due && !it.done && !it.na && it.due < todayStr();
+function dueChip(it) {
+  if (!it.due) return "";
+  const days = Math.round((parseD(it.due) - parseD(todayStr())) / 864e5);
+  const lbl = parseD(it.due).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  if (it.done || it.na) return `<span class="dchip">⏰ ${lbl}</span>`;
+  if (days < 0) return `<span class="dchip late">⏰ Overdue ${-days}d · ${lbl}</span>`;
+  if (days === 0) return `<span class="dchip late">⏰ Due today</span>`;
+  if (days <= 2) return `<span class="dchip soon">⏰ Due in ${days}d · ${lbl}</span>`;
+  return `<span class="dchip">⏰ ${lbl}</span>`;
+}
 const canEditList = kind => isManager() || myTeam() === kind;
 // "My tasks": Creative → all Creative items on every event · PM/Admin → items they can tick on events they manage
 function myTaskEvents() {
@@ -638,7 +659,8 @@ function myTaskEvents() {
   return S.events.filter(e => e.date >= from)
     .map(e => ({ e, open: (e.items || []).filter(i => isMyTask(i, e) && !i.done && !i.na), all: (e.items || []).filter(i => isMyTask(i, e) && !i.na) }))
     .filter(x => x.open.length)
-    .sort((a, b) => a.e.date.localeCompare(b.e.date));
+    .map(x => (x.open.sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999")), x.next = x.open[0].due || x.e.date, x))
+    .sort((a, b) => a.next.localeCompare(b.next) || a.e.date.localeCompare(b.e.date));
 }
 function pmColor(uid) {
   const list = S.users.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0) || String(a.uid).localeCompare(String(b.uid)));
@@ -682,6 +704,7 @@ function renderStats() {
   const evs = scoped();
   const upcoming = evs.filter(e => e.date >= todayK && e.date <= in30);
   const open = evs.filter(e => e.date >= todayK).reduce((n, e) => n + myItems(e).filter(i => !i.done && !i.na).length, 0);
+  const overdue = S.events.reduce((n, e) => n + (e.items || []).filter(i => isOverdue(i) && (isStaff() ? isMyTask(i, e) : (S.filter === "all" || isMyTask(i, e)))).length, 0);
   const attention = evs.filter(e => e.date >= todayK && e.date <= in7 && myItems(e).length && progress(myItems(e)).pct < 100).length;
   const mk = S.month.getFullYear() + "-" + pad(S.month.getMonth() + 1);
   const completed = evs.filter(e => e.date.startsWith(mk) && myItems(e).length && progress(myItems(e)).pct >= 100).length;
@@ -689,7 +712,7 @@ function renderStats() {
   $("#stats").innerHTML =
     card("📅", "linear-gradient(135deg,#034537,#00b13e)", upcoming.length, "Events in next 30 days") +
     card(isStaff() ? ROLES[roleOf(store.me)].icon : "📝", isStaff() ? "linear-gradient(135deg,#ec4899,#f472b6)" : "linear-gradient(135deg,#0ea5e9,#38bdf8)", open, isStaff() ? "My open tasks" : "Open tasks (upcoming)") +
-    card("⚠️", "linear-gradient(135deg,#ef4444,#ff8a3d)", attention, "This week, not ready") +
+    card("⏰", "linear-gradient(135deg,#ef4444,#ff8a3d)", overdue, isStaff() ? "My overdue tasks" : "Overdue tasks") +
     card("🏁", "linear-gradient(135deg,#16a34a,#4ade80)", completed, "Completed this month");
 }
 function renderLegend() {
@@ -700,7 +723,7 @@ function renderLegend() {
 
 function chip(e) {
   const p = progress(myItems(e));
-  return `<button class="chip" style="--c:${pmColor(e.pmUid)}" data-open="${e.id}" title="${esc(e.name)} · ${esc(e.client)} · PM ${esc(e.pmName || "")}"><b>${esc(e.name)}</b><small><span>${esc(e.client)}</span><span class="pill ${p.cls}">${p.pct}%</span></small></button>`;
+  return `<button class="chip" style="--c:${pmColor(e.pmUid)}" data-open="${e.id}" title="${esc(e.name)} · ${esc(e.client)} · PM ${esc(e.pmName || "")}"><b>${(e.items || []).some(isOverdue) ? "⏰ " : ""}${esc(e.name)}</b><small><span>${esc(e.client)}</span><span class="pill ${p.cls}">${p.pct}%</span></small></button>`;
 }
 function renderCal() {
   const y = S.month.getFullYear(), mo = S.month.getMonth();
@@ -724,7 +747,7 @@ function renderList() {
     const gm = GROUPS.filter(g => g.id !== "other" && (!isCreative() || g.dept === "creative")).map(g => { const gp = progress((e.items || []).filter(i => grpOf(i).id === g.id)); return `<div>${g.icon} ${gp.done}/${gp.total}<div class="b"><i style="width:${gp.pct}%;background:${g.color}"></i></div></div>`; }).join("");
     return `<button class="row" style="--c:${c}" data-open="${e.id}">
       <div class="date"><small>${dt.toLocaleDateString("en-GB", { month: "short" })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString("en-GB", { weekday: "short" })}</small></div>
-      <div class="t"><b>${esc(e.name)}</b><div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}${e.location ? " · 📍 " + esc(e.location) : ""}</div></div>
+      <div class="t"><b>${esc(e.name)}</b>${(() => { const n = (e.items || []).filter(isOverdue).length; return n ? ` <span class="dchip late">⏰ ${n} overdue</span>` : ""; })()}<div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}${e.location ? " · 📍 " + esc(e.location) : ""}</div></div>
       <div class="gmini">${gm}</div>
       ${ring(p.pct, 50, 5, statusColor(p))}</button>`;
   };
@@ -772,14 +795,15 @@ function itemHtml(it, pre = "c_", compact = false, ev = null) {
   const cust = it.custom || "";
   let meta;
   if (compact) {
-    meta = `${it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : ""}${cust === "yes" ? `<span class="mchip c">🎨 Customization${it.customNote ? ": " + esc(it.customNote) : ""}</span>` : ""}`;
+    meta = `${dueChip(it)}${it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : ""}${cust === "yes" ? `<span class="mchip c">🎨 Customization${it.customNote ? ": " + esc(it.customNote) : ""}</span>` : ""}`;
   } else {
     const asg = canAssign()
       ? `<select class="asg" data-act="assign" title="Assign to a team member"><option value="">👤 Unassigned</option>${users.map(u => `<option value="${u.uid}" ${u.uid === it.assigneeUid ? "selected" : ""}>${ROLES[roleOf(u)].icon} ${esc(u.name)}</option>`).join("")}</select>`
       : it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : "";
-    meta = `${asg}${ed ? yn("cust", cust, ["🎨 Customization"]) : cust ? `<span class="mchip ${cust === "yes" ? "c" : ""}">🎨 Customization: ${cust === "yes" ? "Yes" : "No"}</span>` : ""}`;
+    const dl = ed ? `<label class="duew ${isOverdue(it) ? "late" : ""}" title="Deadline">⏰<input type="date" data-act="due" value="${esc(it.due || "")}"></label>${/late|soon/.test(dueChip(it)) ? dueChip(it).replace(/ · [^<]*/, "").replace("⏰ ", "") : ""}` : dueChip(it);
+    meta = `${dl}${asg}${ed ? yn("cust", cust, ["🎨 Customization"]) : cust ? `<span class="mchip ${cust === "yes" ? "c" : ""}">🎨 Customization: ${cust === "yes" ? "Yes" : "No"}</span>` : ""}`;
   }
-  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${ok ? "" : "locked"}" data-iid="${it.id}" ${ok ? "" : `title="${esc(who)}"`}>
+  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${ok ? "" : "locked"} ${isOverdue(it) ? "late" : ""}" data-iid="${it.id}" ${ok ? "" : `title="${esc(who)}"`}>
     <input type="checkbox" data-act="toggle" ${it.done ? "checked" : ""} ${it.na || !ok ? "disabled" : ""} id="${pre}${it.id}">
     <label class="lbl" for="${pre}${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${it.optional ? `<span class="tag">if needed</span>` : ""}${!["pm", "creative"].includes(itemTeam(it)) ? `<span class="tag team">${TEAMS[itemTeam(it)]?.icon || ""} ${esc(TEAMS[itemTeam(it)]?.short || TEAMS[itemTeam(it)]?.label || "")}</span>` : ""}${!ok ? `<span class="lock" title="${esc(who)}">🔒</span>` : ""}</label>
     <div class="iacts">${compact ? "" : ed ? `${yn("req", req, ["Required"])}<button data-act="del" title="Delete item">✕</button>` : ""}</div>
@@ -830,7 +854,7 @@ function renderDrawer() {
   const dr = $("#drawer");
   const ev = S.events.find(e => e.id === S.openId);
   if (!ev) { dr.classList.add("hidden"); $("#shade").classList.add("hidden"); S.openId = null; return; }
-  if (!dr.classList.contains("hidden") && dr.contains(document.activeElement) && document.activeElement.matches("input.note, #newItem, select.asg, .lst input[type=text], .lst textarea, .lst select")) { dr._pending = true; return; }
+  if (!dr.classList.contains("hidden") && dr.contains(document.activeElement) && document.activeElement.matches("input.note, #newItem, #newDue, select.asg, .lst input[type=text], .lst textarea, .lst select")) { dr._pending = true; return; }
   dr._pending = false;
   const p = progress(ev.items), c = pmColor(ev.pmUid);
   const canDelete = isAdmin() || ev.createdBy === store.me.uid;
@@ -861,7 +885,7 @@ function renderDrawer() {
       ${S.tab !== "check" ? listHtml(ev, S.tab) : `
       ${ev.notes ? `<div class="dnotes">🗒️ ${esc(ev.notes)}</div>` : ""}
       ${groups || `<div class="dnotes">No checklist items. Add one below.</div>`}
-      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><select id="newGroup">${GROUPS.filter(g => isManager() || (isCreative() ? g.dept === "creative" : g.id === "other")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>`}
+      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><input type="date" id="newDue" title="Deadline (optional)"><select id="newGroup">${GROUPS.filter(g => isManager() || (isCreative() ? g.dept === "creative" : g.id === "other")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>`}
       ${log ? `<details class="log"><summary>🕓 Activity (${(ev.log || []).length})</summary><ul>${log}</ul></details>` : ""}
     </div>`;
   dr.classList.remove("hidden"); $("#shade").classList.remove("hidden");
@@ -924,6 +948,11 @@ $("#drawer").addEventListener("change", e => {
     return;
   }
   const evNow = S.events.find(x => x.id === S.openId), itNow = evNow && evNow.items.find(i => i.id === iid);
+  if (el.dataset.act === "due") {
+    if (!itNow || !canEditItem(itNow, evNow)) return;
+    const v = el.value;
+    return mutate(x => { const it = x.items.find(i => i.id === iid); it.due = v; it.dueAuto = false; logIt(x, v ? `set deadline for ${it.label}: ${fmtDate(v)}` : `removed deadline for ${it.label}`); }, v ? "Deadline set" : "Deadline removed");
+  }
   if (el.dataset.act === "assign") {
     if (!canAssign()) return;
     const u = S.users.find(x => x.uid === el.value);
@@ -955,9 +984,9 @@ $("#drawer").addEventListener("submit", e => {
       .then(() => { const n = $("#drawer .laddrow input[name=name]"); if (n && fm === "add") n.focus(); });
     return;
   }
-  const v = $("#newItem").value.trim(), g = $("#newGroup").value; if (!v) return;
+  const v = $("#newItem").value.trim(), g = $("#newGroup").value, nd = $("#newDue").value; if (!v) return;
   $("#newItem").value = ""; $("#newItem").blur();
-  mutate(x => { x.items = [...(x.items || []), { id: rid(), label: v, group: g, icon: "", optional: false, hint: "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }]; logIt(x, `added item: ${v}`); }, "Item added");
+  mutate(x => { x.items = [...(x.items || []), { id: rid(), label: v, due: nd, dueAuto: false, offset: null, group: g, icon: "", optional: false, hint: "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }]; logIt(x, `added item: ${v}`); }, "Item added");
 });
 function openDrawer(id) { S.openId = id; S.tab = "check"; S.paste = false; renderDrawer(); }
 function closeDrawer() { S.openId = null; renderDrawer(); }
@@ -1000,9 +1029,13 @@ function eventForm(ev, date) {
     const pmUid = f.get("pm"), pmName = (S.users.find(u => u.uid === pmUid) || store.me).name;
     const data = { name: f.get("name").trim(), client: f.get("client").trim(), date: f.get("date"), pmUid, pmName, location: f.get("location").trim(), notes: f.get("notes").trim() };
     try {
-      if (editing) { await store.updateEvent(ev.id, x => { Object.assign(x, data); logIt(x, "edited event details"); return x; }); toast("Event updated"); }
+      if (editing) { await store.updateEvent(ev.id, x => {
+        const moved = x.date !== data.date;
+        Object.assign(x, data);
+        if (moved) (x.items || []).forEach(it => { if (it.dueAuto !== false && Number.isFinite(it.offset)) it.due = addDays(data.date, it.offset); });
+        logIt(x, moved ? "edited event details (auto deadlines moved with the new date)" : "edited event details"); return x; }); toast("Event updated"); }
       else {
-        await store.addEvent({ ...data, items: makeItems(S.template), log: [{ by: store.me.name, uid: store.me.uid, what: "created event", at: Date.now() }], createdBy: store.me.uid, createdByName: store.me.name, createdAt: Date.now() });
+        await store.addEvent({ ...data, items: makeItems(S.template, data.date), log: [{ by: store.me.name, uid: store.me.uid, what: "created event", at: Date.now() }], createdBy: store.me.uid, createdByName: store.me.name, createdAt: Date.now() });
         S.month = new Date(parseD(data.date).getFullYear(), parseD(data.date).getMonth(), 1); toast("🎉 Event created");
       }
       closeModal(); render();
@@ -1030,12 +1063,13 @@ function adminPanel() {
     </form>`;
   tplDraft ||= clone(S.template);
   const tplHtml = `
-    <p class="hint">The checklist every <b>new</b> event starts with. Existing events keep their own list. Columns: icon · task · section · <b>who ticks it</b> · if needed · note hint.</p>
+    <p class="hint">The checklist every <b>new</b> event starts with. Existing events keep their own list. Columns: icon · task · section · <b>who ticks it</b> · <b>deadline</b> (days from event date: <b>-7</b> = a week before, <b>3</b> = 3 days after) · if needed · note hint.</p>
     <div id="tplRows">${tplDraft.map((t, i) => `<div class="trow" data-i="${i}">
       <input type="text" class="emoji" data-t="icon" value="${esc(t.icon || "")}" placeholder="🙂" maxlength="4">
       <input type="text" data-t="label" value="${esc(t.label)}" placeholder="Item">
       <select data-t="group">${GROUPS.map(g => `<option value="${g.id}" ${(t.group || "other") === g.id ? "selected" : ""}>${g.icon} ${g.name}</option>`).join("")}</select>
       <select data-t="team" title="Who ticks it">${Object.entries(TEAMS).map(([k, v]) => `<option value="${k}" ${(t.team || (t.group === "creative" ? "creative" : "pm")) === k ? "selected" : ""}>${v.icon} ${v.short || v.label}</option>`).join("")}</select>
+      <input type="text" inputmode="numeric" data-t="due" value="${Number.isFinite(t.due) ? t.due : ""}" placeholder="days" title="Deadline in days from event date: -7 = a week before, 3 = 3 days after">
       <label><input type="checkbox" data-t="optional" ${t.optional ? "checked" : ""}> if needed</label>
       <input type="text" class="h" data-t="hint" value="${esc(t.hint || "")}" placeholder="Note hint (optional)">
       <button class="btn sm danger" data-t="del" type="button">✕</button></div>`).join("")}</div>
@@ -1067,7 +1101,7 @@ function adminPanel() {
     $("#tplAdd").onclick = () => { tplDraft.push({ label: "", group: "other", icon: "", optional: false, hint: "" }); adminPanel(); const ins = $("#tplRows").querySelectorAll('[data-t="label"]'); ins[ins.length - 1]?.focus(); };
     $("#tplReset").onclick = () => { tplDraft = clone(DEFAULT_TEMPLATE); adminPanel(); };
     $("#tplSave").onclick = async () => {
-      const items = tplDraft.map(t => ({ label: t.label.trim(), group: t.group || "other", team: t.team || (t.group === "creative" ? "creative" : "pm"), icon: (t.icon || "").trim(), optional: !!t.optional, hint: (t.hint || "").trim() })).filter(t => t.label);
+      const items = tplDraft.map(t => ({ due: (() => { const n = parseInt(t.due, 10); return Number.isFinite(n) ? n : null; })(), label: t.label.trim(), group: t.group || "other", team: t.team || (t.group === "creative" ? "creative" : "pm"), icon: (t.icon || "").trim(), optional: !!t.optional, hint: (t.hint || "").trim() })).filter(t => t.label);
       try { await store.saveTemplate(items); tplDraft = null; toast("Checklist template saved"); closeModal(); } catch (er) { toast(er.message, true); }
     };
   }
@@ -1139,6 +1173,7 @@ function onAuth(me, err) {
     return;
   }
   $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  S.view = "tasks"; S.filter = "all"; S.q = ""; $("#search").value = "";
   paintMe();
   unsubs.push(store.onEvents(evs => { S.events = evs; render(); }));
   unsubs.push(store.onUsers(us => {
