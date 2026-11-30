@@ -159,6 +159,8 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .dtop{display:flex;gap:14px;align-items:center}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .meta span{background:rgba(255,255,255,.16);border-radius:20px;padding:4px 10px;font-size:12px}
+.pmsel{background:rgba(255,255,255,.16);border-radius:20px;padding:2px 4px 2px 10px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
+.pmsel select{width:auto;background:rgba(255,255,255,.95);border:0;border-radius:14px;padding:2px 8px;font-size:12px;font-weight:600;color:var(--ink)}
 .dh .acts{display:flex;gap:6px;margin-top:12px}
 .dh .acts button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600}
 .dh .acts button:hover{background:rgba(255,255,255,.28)}
@@ -212,7 +214,40 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .asg:hover{border-color:var(--line)!important}
 .mchip{font-size:11px;font-weight:600;background:#f2f7f4;border-radius:20px;padding:3px 9px;color:var(--ink)}
 .mchip.c{background:#fde8f3;color:#be185d}
-.cnote{color:#be185d!important}
+.mchip.ask{background:#ede9fe;color:#6d28d9}
+.item.ask{background:linear-gradient(90deg,rgba(139,92,246,.07),transparent 70%)}
+.askbar{grid-column:2/4;font-size:12px;color:#6d28d9;background:#f5f3ff;border-radius:8px;padding:5px 9px;margin-top:4px}
+.needbar{grid-column:2/4;font-size:11px;font-weight:600;color:#0b7a4b;margin-top:3px}
+.alerts{background:#fff;border-radius:var(--r);box-shadow:0 6px 24px rgba(239,68,68,.15);border:2px solid #fecaca;margin-bottom:18px;overflow:hidden}
+.ah{background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;font-weight:700;padding:10px 16px;font-size:14px}
+.arow{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid #fee2e2;background:#fff;padding:10px 16px}
+.arow:hover{background:#fff5f5}
+.aday{font-weight:800;color:var(--bad);font-size:13px}
+.at{font-size:13px;color:var(--mut)}
+.at b{color:var(--ink)}
+.achips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.achips span{background:var(--badbg);color:#b91c1c;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:600}
+.acount{background:var(--bad);color:#fff;font-weight:800;border-radius:12px;min-width:30px;height:30px;display:grid;place-items:center}
+.chip.alert{animation:pulse 1.6s infinite;background:#fee2e2}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}50%{box-shadow:0 0 0 4px rgba(239,68,68,0)}}
+.row.alert{background:#fffafa}
+.dalert{background:#fee2e2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+.item.urgent{background:linear-gradient(90deg,rgba(239,68,68,.12),transparent 75%);box-shadow:inset 3px 0 0 #ef4444}
+.star{font-size:12px}
+.impb{border:0;background:none;font-size:15px;padding:2px 4px;border-radius:6px;opacity:.5;color:#d4a000}
+.impb.on{opacity:1}
+.impb:hover{background:#fff7d6;opacity:1}
+.bellw{position:relative}
+.bell{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:18px;position:relative}
+.bell .badge{position:absolute;top:-6px;right:-6px;background:var(--bad);margin:0}
+.npanel{position:absolute;right:0;top:50px;width:380px;max-height:460px;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(2,40,32,.2);z-index:15;padding:6px}
+.nh{font-weight:700;padding:10px 12px}
+.nrow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:12px;font-size:13px}
+.nrow:hover{background:#f3f8f5}
+.nrow.new{background:#ecfdf3}
+.nrow small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+.nrow .av{width:28px;height:28px;border-radius:9px;font-size:11px}
+.nempty{padding:16px 12px;color:var(--mut);font-size:13px}
 .item.locked .lbl{cursor:default}
 .item.locked input[type=checkbox]:disabled{opacity:.7}
 .item.locked .note[readonly]{cursor:default}
@@ -263,14 +298,14 @@ details.log .av{width:20px;height:20px;border-radius:6px;font-size:9px}
 /* modal */
 #mshade{position:fixed;inset:0;background:rgba(2,40,32,.5);backdrop-filter:blur(2px);z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px;overflow:auto}
 .modal{background:#fff;border-radius:20px;width:100%;max-width:540px;padding:22px 24px;box-shadow:0 30px 80px rgba(2,40,32,.3)}
-.modal.wide{max-width:1060px}
+.modal.wide{max-width:1120px}
 .modal h3{margin:0 0 4px;font-size:19px}
 .mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
 th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.trow{display:grid;grid-template-columns:44px 1fr 150px 130px 64px 84px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
+.trow{display:grid;grid-template-columns:44px 1fr 150px 130px 60px 84px 44px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
 .trow label{font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap}
 .trow .emoji{text-align:center;padding:9px 4px}
 .hint{font-size:12px;color:var(--mut)}
@@ -356,9 +391,11 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
     <div class="top">
       <div><h1 id="hello"></h1><div class="sub" id="todayTxt"></div></div>
       <div style="flex:1"></div>
+      <div class="bellw"><button class="bell" id="bell" title="Notifications">🔔<span class="badge" id="bellBadge"></span></button><div class="npanel hidden" id="npanel"></div></div>
       <div class="searchbox"><input type="text" id="search" placeholder="Search event, client or PM…"></div>
       <button class="btn pri" id="newEvent">＋ New event</button>
     </div>
+    <div id="alerts"></div>
     <div class="stats" id="stats"></div>
     <div class="panel">
       <div class="ph">
@@ -407,22 +444,25 @@ const GROUPS = [
 ];
 // Default checklist for every new event. due = deadline in days from the event date (-7 = a week before, 3 = 3 days after). (Admin can edit it from ⚙️ Admin)
 const DEFAULT_TEMPLATE = [
-  { label: "Assistant Project Manager",  group: "team",      icon: "🧑‍💼", optional: true, hint: "Assistant PM name", due: -7 },
-  { label: "Trainer reservation",        group: "team",      icon: "🎯", due: -7 },
-  { label: "Trainer confirmation email", group: "team",      icon: "✉️", due: -2 },
-  { label: "Admins reservation",         group: "team",      icon: "🗂️", due: -5 },
-  { label: "CT reservation",             group: "team",      icon: "🤝", due: -5 },
-  { label: "Transportation reservation", group: "logistics", icon: "🚌", due: -3 },
-  { label: "Purchase list",              group: "logistics", icon: "🛒", team: "purchase", due: -5 },
-  { label: "Storage list",               group: "logistics", icon: "📦", team: "storage", due: -2 },
+  { label: "Assistant Project Manager",  group: "team",      icon: "🧑‍💼", optional: true, hint: "Assistant PM name", due: -7, imp: true },
+  { label: "Trainer reservation",        group: "team",      icon: "🎯", due: -7, imp: true },
+  { label: "Trainer confirmation email", group: "team",      icon: "✉️", due: -2, imp: true },
+  { label: "Admins reservation",         group: "team",      icon: "🗂️", due: -5, imp: true },
+  { label: "CT reservation",             group: "team",      icon: "🤝", due: -5, imp: true },
+  { label: "Transportation reservation", group: "logistics", icon: "🚌", due: -3, imp: true },
+  { label: "Purchase list",              group: "logistics", icon: "🛒", team: "purchase", due: -5, imp: true },
+  { label: "Storage list",               group: "logistics", icon: "📦", team: "storage", due: -2, imp: true },
   { label: "Tech reservation",           group: "logistics", icon: "💻", optional: true, due: -3 },
-  { label: "Media reservation",          group: "media",     icon: "📸", due: -5 },
-  { label: "Brief slides",               group: "creative",  icon: "📝", due: -3 },
+  { label: "Media reservation",          group: "media",     icon: "📸", due: -5, imp: true },
+  { label: "Brief slides",               group: "creative",  icon: "📝", due: -3, imp: true },
   { label: "Debrief slides",             group: "creative",  icon: "📊", due: 3 },
+  { label: "Customization",              group: "creative",  icon: "✂️", optional: true, team: "creative", hint: "What needs customizing? (branding, props, prints…)", due: -5, imp: true },
   { label: "PRs",                        group: "finance",   icon: "🧾", due: -3 },
   { label: "Financials closing",         group: "finance",   icon: "💵", due: 7 },
   { label: "KPIs",                       group: "finance",   icon: "📈", due: 7 }
 ];
+// Events this many days away (or less) with unticked ⭐ important tasks get a red alert
+const ALERT_DAYS = 4;
 // Colours given to project managers (calendar + avatars)
 const PM_COLORS = ["#0b7a4b", "#ec4899", "#0ea5e9", "#f97316", "#14b8a6", "#8b5cf6", "#e11d48", "#16a34a", "#d97706", "#2563eb"];
 /* ===================================================================== */
@@ -439,7 +479,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const fmtStamp = ms => new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const fmtDate = s => parseD(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const addDays = (d, n) => { const x = parseD(d); x.setDate(x.getDate() + n); return ymd(x); };
-const makeItems = (tpl, date) => tpl.map(t => ({ id: rid(), offset: Number.isFinite(t.due) ? t.due : null, due: date && Number.isFinite(t.due) ? addDays(date, t.due) : "", dueAuto: true, label: t.label, group: t.group || "other", icon: t.icon || "", team: t.team || "", optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }));
+const makeItems = (tpl, date) => tpl.map(t => ({ id: rid(), offset: Number.isFinite(t.due) ? t.due : null, due: date && Number.isFinite(t.due) ? addDays(date, t.due) : "", dueAuto: true, label: t.label, group: t.group || "other", icon: t.icon || "", team: t.team || "", need: "", important: !!t.imp, optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }));
 const grpOf = it => {
   let id = it.group || (DEFAULT_TEMPLATE.find(t => t.label === it.label) || {}).group;
   if (id === "content") id = /brief/i.test(it.label) ? "creative" : "media"; // older events
@@ -640,7 +680,14 @@ const canEditItem = (it, ev) => canTick(it, ev) || canAssign(); // required yes/
 const isMyTask = (it, ev) => it.assigneeUid ? it.assigneeUid === meId()
   : itemTeam(it) === "pm" ? (ev.pmUid === meId() && isManager()) : myTeam() === itemTeam(it);
 const myItems = e => (e.items || []).filter(i => isManager() || i.assigneeUid === meId() || (!i.assigneeUid && itemTeam(i) === myTeam()));
+// "if needed" items start undecided until someone answers Needed? Yes/No
+const needOf = it => it.na ? "no" : it.need || (it.optional ? (it.done ? "yes" : "") : "yes");
+const undecided = it => it.optional && needOf(it) === "";
 const todayStr = () => ymd(new Date());
+const isImportant = it => it.important ?? !!(DEFAULT_TEMPLATE.find(t => t.label === it.label) || {}).imp;
+const daysTo = d => Math.round((parseD(d) - parseD(todayStr())) / 864e5);
+const inAlertWindow = ev => { const n = daysTo(ev.date); return n >= 0 && n <= ALERT_DAYS; };
+const alertItems = ev => inAlertWindow(ev) ? (ev.items || []).filter(i => isImportant(i) && !i.done && !i.na) : [];
 const isOverdue = it => !!it.due && !it.done && !it.na && it.due < todayStr();
 function dueChip(it) {
   if (!it.due) return "";
@@ -692,11 +739,24 @@ function render() {
   ["#prev", "#next", "#todayBtn"].forEach(s => $(s).classList.toggle("hidden", S.view !== "cal"));
   $$("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
   $$("[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === S.filter));
-  renderStats(); renderLegend();
+  renderAlerts(); renderStats(); renderLegend(); renderBell();
   const typing = $("#main").contains(document.activeElement) && document.activeElement.matches("input.note");
   if (!typing) S.view === "cal" ? renderCal() : S.view === "tasks" ? renderTasks() : renderList();
   renderDrawer();
 }
+
+function renderAlerts() {
+  const list = S.events.filter(inAlertWindow)
+    .map(e => ({ e, items: alertItems(e).filter(i => isStaff() ? isMyTask(i, e) : (S.filter === "all" || e.pmUid === store.me.uid || isMyTask(i, e))) }))
+    .filter(x => x.items.length).sort((a, b) => a.e.date.localeCompare(b.e.date));
+  if (!list.length) { $("#alerts").innerHTML = ""; return; }
+  $("#alerts").innerHTML = `<div class="alerts"><div class="ah">🚨 Needs attention: important tasks not done, event in ${ALERT_DAYS} days or less</div>
+    ${list.map(({ e, items }) => { const n = daysTo(e.date); return `<button class="arow" data-open="${e.id}">
+      <span class="aday">${n === 0 ? "TODAY" : n === 1 ? "Tomorrow" : `in ${n} days`}</span>
+      <span class="at"><b>${esc(e.name)}</b> · ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}<span class="achips">${items.map(i => `<span>${i.icon ? esc(i.icon) + " " : ""}${esc(i.label)}${undecided(i) ? " ❓" : ""}${i.assigneeName ? " · " + esc(i.assigneeName) : ""}</span>`).join("")}</span></span>
+      <span class="acount">${items.length}</span></button>`; }).join("")}</div>`;
+}
+$("#alerts").addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openDrawer(o.dataset.open); });
 
 function renderStats() {
   const todayK = ymd(new Date());
@@ -715,6 +775,26 @@ function renderStats() {
     card("⏰", "linear-gradient(135deg,#ef4444,#ff8a3d)", overdue, isStaff() ? "My overdue tasks" : "Overdue tasks") +
     card("🏁", "linear-gradient(135deg,#16a34a,#4ade80)", completed, "Completed this month");
 }
+function myNotes() {
+  const out = [];
+  S.events.forEach(e => (e.log || []).forEach(l => { if ((l.to || []).includes(store.me.uid)) out.push({ ...l, ev: e }); }));
+  return out.sort((a, b) => b.at - a.at).slice(0, 40);
+}
+const seenKey = () => "pmt_seen_" + store.me.uid;
+function getSeen() { try { return +localStorage.getItem(seenKey()) || 0; } catch (e) { return 0; } }
+function renderBell() {
+  const n = myNotes(), seen = getSeen(), unread = n.filter(x => x.at > seen).length;
+  $("#bellBadge").textContent = unread || "";
+  if (!$("#npanel").classList.contains("hidden")) $("#npanel").innerHTML = `<div class="nh">🔔 Notifications</div>` + (n.length ? n.map(x => `<button class="nrow ${x.at > (S.seenOpen || seen) ? "new" : ""}" data-nopen="${x.ev.id}">${avatar(x.by, x.uid)}<span><b>${esc(x.by)}</b> ${esc(x.what)}<small>${esc(x.ev.name)} · ${esc(x.ev.client)} · ${fmtStamp(x.at)}</small></span></button>`).join("") : `<div class="nempty">No notifications yet.</div>`);
+}
+$("#bell").onclick = e => {
+  e.stopPropagation();
+  const p = $("#npanel"), open = p.classList.toggle("hidden") === false;
+  if (open) { S.seenOpen = getSeen(); renderBell(); try { localStorage.setItem(seenKey(), Date.now()); } catch (er) {} $("#bellBadge").textContent = ""; }
+};
+$("#npanel").addEventListener("click", e => { const r = e.target.closest("[data-nopen]"); if (r) { $("#npanel").classList.add("hidden"); openDrawer(r.dataset.nopen); } });
+document.addEventListener("click", e => { if (!e.target.closest(".bellw")) $("#npanel")?.classList.add("hidden"); });
+
 function renderLegend() {
   const act = S.users.filter(u => u.active !== false);
   const sec = (t, list) => list.length ? `<div style="opacity:.5;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin:8px 0 4px">${t}</div>` + list.map(u => `<div><i style="background:${pmColor(u.uid)}"></i>${esc(u.name)}</div>`).join("") : "";
@@ -723,7 +803,8 @@ function renderLegend() {
 
 function chip(e) {
   const p = progress(myItems(e));
-  return `<button class="chip" style="--c:${pmColor(e.pmUid)}" data-open="${e.id}" title="${esc(e.name)} · ${esc(e.client)} · PM ${esc(e.pmName || "")}"><b>${(e.items || []).some(isOverdue) ? "⏰ " : ""}${esc(e.name)}</b><small><span>${esc(e.client)}</span><span class="pill ${p.cls}">${p.pct}%</span></small></button>`;
+  const al = alertItems(e).length;
+  return `<button class="chip ${al ? "alert" : ""}" style="--c:${al ? "#ef4444" : pmColor(e.pmUid)}" data-open="${e.id}" title="${esc(e.name)} · ${esc(e.client)} · PM ${esc(e.pmName || "")}"><b>${al ? "🚨 " : (e.items || []).some(isOverdue) ? "⏰ " : ""}${esc(e.name)}</b><small><span>${esc(e.client)}</span><span class="pill ${p.cls}">${p.pct}%</span></small></button>`;
 }
 function renderCal() {
   const y = S.month.getFullYear(), mo = S.month.getMonth();
@@ -745,9 +826,9 @@ function renderList() {
   const row = e => {
     const p = progress(myItems(e)), dt = parseD(e.date), c = pmColor(e.pmUid);
     const gm = GROUPS.filter(g => g.id !== "other" && (!isCreative() || g.dept === "creative")).map(g => { const gp = progress((e.items || []).filter(i => grpOf(i).id === g.id)); return `<div>${g.icon} ${gp.done}/${gp.total}<div class="b"><i style="width:${gp.pct}%;background:${g.color}"></i></div></div>`; }).join("");
-    return `<button class="row" style="--c:${c}" data-open="${e.id}">
+    return `<button class="row ${alertItems(e).length ? "alert" : ""}" style="--c:${alertItems(e).length ? "#ef4444" : c}" data-open="${e.id}">
       <div class="date"><small>${dt.toLocaleDateString("en-GB", { month: "short" })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString("en-GB", { weekday: "short" })}</small></div>
-      <div class="t"><b>${esc(e.name)}</b>${(() => { const n = (e.items || []).filter(isOverdue).length; return n ? ` <span class="dchip late">⏰ ${n} overdue</span>` : ""; })()}<div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}${e.location ? " · 📍 " + esc(e.location) : ""}</div></div>
+      <div class="t"><b>${esc(e.name)}</b>${alertItems(e).length ? ` <span class="dchip late">🚨 ${alertItems(e).length} important not done</span>` : ""}${(() => { const n = (e.items || []).filter(isOverdue).length; return n ? ` <span class="dchip late">⏰ ${n} overdue</span>` : ""; })()}<div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}${e.location ? " · 📍 " + esc(e.location) : ""}</div></div>
       <div class="gmini">${gm}</div>
       ${ring(p.pct, 50, 5, statusColor(p))}</button>`;
   };
@@ -778,6 +859,7 @@ async function toggleItem(evId, iid, checked) {
     await store.updateEvent(evId, x => {
       const it = x.items.find(i => i.id === iid);
       if (!it || !canTick(it, x)) throw new Error("Only the assigned person / responsible team can tick this");
+      if (checked && it.optional && !it.need) it.need = "yes";
       if (checked) { it.done = true; it.doneBy = store.me.name; it.doneByUid = store.me.uid; it.doneAt = Date.now(); logIt(x, `ticked: ${it.label}`); }
       else { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; logIt(x, `unticked: ${it.label}`); }
       return x;
@@ -791,25 +873,25 @@ function itemHtml(it, pre = "c_", compact = false, ev = null) {
   const who = it.assigneeUid ? `Assigned to ${it.assigneeName}` : `Ticked by: ${TEAMS[itemTeam(it)]?.label || "Project manager"}`;
   const users = S.users.filter(u => u.active !== false || u.uid === it.assigneeUid);
   const yn = (act, val, labels) => `<span class="yn"><small>${labels[0]}</small><button type="button" data-act="${act}" data-val="yes" class="${val === "yes" ? "on y" : ""}">Yes</button><button type="button" data-act="${act}" data-val="no" class="${val === "no" ? "on n" : ""}">No</button></span>`;
-  const req = it.na ? "no" : "yes";
-  const cust = it.custom || "";
+  const req = needOf(it);
   let meta;
   if (compact) {
-    meta = `${dueChip(it)}${it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : ""}${cust === "yes" ? `<span class="mchip c">🎨 Customization${it.customNote ? ": " + esc(it.customNote) : ""}</span>` : ""}`;
+    meta = `${dueChip(it)}${it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : ""}${undecided(it) ? `<span class="mchip ask">❓ Needed? decide</span>` : ""}`;
   } else {
     const asg = canAssign()
       ? `<select class="asg" data-act="assign" title="Assign to a team member"><option value="">👤 Unassigned</option>${users.map(u => `<option value="${u.uid}" ${u.uid === it.assigneeUid ? "selected" : ""}>${ROLES[roleOf(u)].icon} ${esc(u.name)}</option>`).join("")}</select>`
       : it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : "";
     const dl = ed ? `<label class="duew ${isOverdue(it) ? "late" : ""}" title="Deadline">⏰<input type="date" data-act="due" value="${esc(it.due || "")}"></label>${/late|soon/.test(dueChip(it)) ? dueChip(it).replace(/ · [^<]*/, "").replace("⏰ ", "") : ""}` : dueChip(it);
-    meta = `${dl}${asg}${ed ? yn("cust", cust, ["🎨 Customization"]) : cust ? `<span class="mchip ${cust === "yes" ? "c" : ""}">🎨 Customization: ${cust === "yes" ? "Yes" : "No"}</span>` : ""}`;
+    meta = `${dl}${asg}`;
   }
-  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${ok ? "" : "locked"} ${isOverdue(it) ? "late" : ""}" data-iid="${it.id}" ${ok ? "" : `title="${esc(who)}"`}>
+  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${undecided(it) ? "ask" : ""} ${ev && alertItems(ev).includes(it) ? "urgent" : ""} ${ok ? "" : "locked"} ${isOverdue(it) ? "late" : ""}" data-iid="${it.id}" ${ok ? "" : `title="${esc(who)}"`}>
     <input type="checkbox" data-act="toggle" ${it.done ? "checked" : ""} ${it.na || !ok ? "disabled" : ""} id="${pre}${it.id}">
-    <label class="lbl" for="${pre}${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${it.optional ? `<span class="tag">if needed</span>` : ""}${!["pm", "creative"].includes(itemTeam(it)) ? `<span class="tag team">${TEAMS[itemTeam(it)]?.icon || ""} ${esc(TEAMS[itemTeam(it)]?.short || TEAMS[itemTeam(it)]?.label || "")}</span>` : ""}${!ok ? `<span class="lock" title="${esc(who)}">🔒</span>` : ""}</label>
-    <div class="iacts">${compact ? "" : ed ? `${yn("req", req, ["Required"])}<button data-act="del" title="Delete item">✕</button>` : ""}</div>
+    <label class="lbl" for="${pre}${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${isImportant(it) && (compact || !canAssign()) ? `<span class="star" title="Important">⭐</span>` : ""}${it.optional ? `<span class="tag">if needed</span>` : ""}${!["pm", "creative"].includes(itemTeam(it)) ? `<span class="tag team">${TEAMS[itemTeam(it)]?.icon || ""} ${esc(TEAMS[itemTeam(it)]?.short || TEAMS[itemTeam(it)]?.label || "")}</span>` : ""}${!ok ? `<span class="lock" title="${esc(who)}">🔒</span>` : ""}</label>
+    <div class="iacts">${compact ? "" : ed ? `${canAssign() ? `<button data-act="imp" class="impb ${isImportant(it) ? "on" : ""}" title="${isImportant(it) ? "Important. Click to unmark" : "Mark as important"}">${isImportant(it) ? "⭐" : "☆"}</button>` : ""}${yn("req", req, [it.optional ? (req ? "Needed?" : "❓ Needed?") : "Required"])}<button data-act="del" title="Delete item">✕</button>` : ""}</div>
     ${!compact && /storage list|purchase list/i.test(it.label) && ev ? (() => { const k = /storage/i.test(it.label) ? "storage" : "purchase"; return `<div class="imeta"><button type="button" class="mchip lnk" data-act="ltab" data-tab="${k}">${LISTS[k].icon} Open ${LISTS[k].title.toLowerCase()} (${(ev[k] || []).length} items)</button></div>`; })() : ""}
     ${meta ? `<div class="imeta">${meta}</div>` : ""}
-    ${!compact && cust === "yes" ? `<input type="text" class="note cnote" data-act="cnote" value="${esc(it.customNote)}" placeholder="${ed ? "🎨 What needs customizing? (branding, props, prints…)" : ""}" ${ed ? "" : "readonly"}>` : ""}
+    ${!compact && undecided(it) ? `<div class="askbar">❓ Is this needed for this event? Choose <b>Yes</b> or <b>No</b>.${it.label.match(/custom/i) ? " Choosing Yes notifies the project manager." : ""}</div>` : ""}
+    ${!compact && it.optional && req === "yes" && !it.done ? `<div class="needbar">✔ Needed${it.needBy ? ` · marked by ${esc(it.needBy)} · ${fmtStamp(it.needAt)}` : ""}</div>` : ""}
     ${it.done ? `<div class="stamp">${avatar(it.doneBy, it.doneByUid)}${esc(it.doneBy)} · ${fmtStamp(it.doneAt)}</div>` : it.na ? `<div class="stamp na">✕ Not required${it.naBy ? ` · ${esc(it.naBy)} · ${fmtStamp(it.naAt)}` : ""}</div>` : ""}
     <input type="text" class="note" data-act="note" value="${esc(it.note)}" placeholder="${ok ? esc(it.hint || "＋ add note") : ""}" ${ok ? "" : "readonly"}>
   </div>`;
@@ -843,10 +925,56 @@ function listHtml(ev, kind) {
     <div class="ltools">
       <button type="button" class="btn sm" data-act="lpaste">📋 Paste many</button>
       ${others.length ? `<select data-act="lcopy"><option value="">📄 Copy from another event…</option>${others.map(o => `<option value="${o.id}">${esc(o.name)} · ${esc(o.client)} (${(o[kind] || []).length})</option>`).join("")}</select>` : ""}
-      ${L.length ? `<button type="button" class="btn sm" data-act="lcsv">⬇ Excel (CSV)</button>` : ""}
+      <button type="button" class="btn sm" data-act="lupload">⬆ Upload Excel</button>
+      <button type="button" class="btn sm" data-act="ltemplate">📄 Excel template</button>
+      ${L.length ? `<button type="button" class="btn sm" data-act="lcsv">⬇ Export</button>` : ""}
     </div>
     ${S.paste ? `<form class="lpaste" data-form="paste"><textarea name="txt" rows="5" placeholder="One item per line:  Item name, qty${isP ? ", unit cost" : ""}, note&#10;Flip chart, 4&#10;Markers box, 10${isP ? ", 35" : ""}"></textarea><div class="mfoot" style="margin-top:8px"><button type="button" class="btn sm" data-act="lpaste">Cancel</button><button class="btn pri sm">Add all</button></div></form>` : ""}` : ""}
   </section>`;
+}
+/* ---------- Excel (SheetJS loads only when needed) ---------- */
+let XLSXlib = null;
+async function xlsx() { if (!XLSXlib) XLSXlib = await import("https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs"); return XLSXlib; }
+async function downloadTemplate() {
+  try {
+    const X = await xlsx(), wb = X.utils.book_new();
+    const st = X.utils.aoa_to_sheet([["Item", "Qty", "Note"], ["Speaker", 2, "Shelf A"], ["Extension cable", 4, ""]]);
+    const pu = X.utils.aoa_to_sheet([["Item", "Qty", "Unit cost", "Note"], ["Markers box", 10, 35, "Supplier name"], ["Flip chart paper", 4, 120, ""]]);
+    st["!cols"] = [{ wch: 34 }, { wch: 8 }, { wch: 30 }]; pu["!cols"] = [{ wch: 34 }, { wch: 8 }, { wch: 11 }, { wch: 30 }];
+    X.utils.book_append_sheet(wb, st, "Storage"); X.utils.book_append_sheet(wb, pu, "Purchase");
+    X.writeFile(wb, "Storage & Purchase template.xlsx");
+  } catch (e) { toast("Couldn't create template: " + e.message, true); }
+}
+function pickCol(headers, names) { const i = headers.findIndex(h => names.some(n => h.includes(n))); return i; }
+function rowsFromSheet(X, ws, kind) {
+  const aoa = X.utils.sheet_to_json(ws, { header: 1, defval: "", raw: true }).filter(r => r.some(c => String(c).trim() !== ""));
+  if (!aoa.length) return [];
+  const H = aoa[0].map(h => String(h).toLowerCase().trim());
+  let ci = pickCol(H, ["item", "name", "description", "الصنف", "البند"]), qi = pickCol(H, ["qty", "quantity", "pcs", "الكمية", "العدد"]),
+      pi = pickCol(H, ["unit cost", "cost", "price", "سعر", "التكلفة"]), ni = pickCol(H, ["note", "supplier", "location", "remark", "ملاحظ", "المورد"]);
+  let body = aoa.slice(1);
+  if (ci < 0) { ci = 0; qi = 1; pi = kind === "purchase" ? 2 : -1; ni = kind === "purchase" ? 3 : 2; body = aoa; } // no header row
+  return body.map(r => newRow({ name: String(r[ci] ?? ""), qty: qi >= 0 ? r[qi] : "", cost: kind === "purchase" && pi >= 0 ? r[pi] : "", note: ni >= 0 ? String(r[ni] ?? "") : "" })).filter(r => r.name);
+}
+async function importExcel(file, evId) {
+  try {
+    const X = await xlsx();
+    const wb = X.read(await file.arrayBuffer(), { type: "array" });
+    const names = wb.SheetNames;
+    const find = k => names.find(n => n.toLowerCase().includes(k === "storage" ? "stor" : "purch")) || names.find(n => (k === "storage" ? /مخزن|stock/i : /مشتر|buy/i).test(n));
+    const plan = {};
+    ["storage", "purchase"].forEach(k => { const n = find(k); if (n && canEditList(k)) plan[k] = rowsFromSheet(X, wb.Sheets[n], k); });
+    if (!Object.keys(plan).length) { // single-sheet file → goes to the open tab
+      if (!canEditList(S.tab)) return toast("You can't edit this list", true);
+      plan[S.tab] = rowsFromSheet(X, wb.Sheets[names[0]], S.tab);
+    }
+    const summary = Object.entries(plan).map(([k, r]) => `${r.length} → ${LISTS[k].title}`).join(" · ");
+    const total = Object.values(plan).reduce((n, r) => n + r.length, 0);
+    if (!total) return toast("No items found in the file", true);
+    if (!(await ask(`Add from “${file.name}”: ${summary}?`))) return;
+    await store.updateEvent(evId, x => { Object.entries(plan).forEach(([k, r]) => { x[k] = [...(x[k] || []), ...r]; logIt(x, `uploaded ${r.length} items to ${LISTS[k].title.toLowerCase()} from Excel`); }); return x; });
+    toast(`✓ ${total} items added`);
+  } catch (e) { toast("Couldn't read the file: " + e.message, true); }
 }
 function newRow(o) { return { id: rid(), name: (o.name || "").trim(), qty: (o.qty || "").toString().trim(), cost: (o.cost || "").toString().trim(), note: (o.note || "").trim(), done: false, doneBy: "", doneByUid: "", doneAt: null }; }
 
@@ -854,7 +982,7 @@ function renderDrawer() {
   const dr = $("#drawer");
   const ev = S.events.find(e => e.id === S.openId);
   if (!ev) { dr.classList.add("hidden"); $("#shade").classList.add("hidden"); S.openId = null; return; }
-  if (!dr.classList.contains("hidden") && dr.contains(document.activeElement) && document.activeElement.matches("input.note, #newItem, #newDue, select.asg, .lst input[type=text], .lst textarea, .lst select")) { dr._pending = true; return; }
+  if (!dr.classList.contains("hidden") && dr.contains(document.activeElement) && document.activeElement.matches("input.note, #newItem, #newDue, select.asg, select[data-act=setpm], .lst input[type=text], .lst textarea, .lst select")) { dr._pending = true; return; }
   dr._pending = false;
   const p = progress(ev.items), c = pmColor(ev.pmUid);
   const canDelete = isAdmin() || ev.createdBy === store.me.uid;
@@ -873,7 +1001,7 @@ function renderDrawer() {
         <div style="flex:1;min-width:0"><h3>${esc(ev.name)}</h3><div class="client">🏢 ${esc(ev.client)}</div></div>
         <button class="x" data-act="close">✕</button>
       </div>
-      <div class="meta"><span>📅 ${fmtDate(ev.date)}</span><span>👤 PM: ${esc(ev.pmName || "—")}</span>${ev.location ? `<span>📍 ${esc(ev.location)}</span>` : ""}<span>✅ ${p.done}/${p.total} done</span></div>
+      <div class="meta"><span>📅 ${fmtDate(ev.date)}</span>${canAssign() ? `<label class="pmsel">👤 PM: <select data-act="setpm">${S.users.filter(u => (u.active !== false && ["admin", "pm"].includes(roleOf(u))) || u.uid === ev.pmUid).map(u => `<option value="${u.uid}" ${u.uid === ev.pmUid ? "selected" : ""}>${esc(u.name)}</option>`).join("")}</select></label>` : `<span>👤 PM: ${esc(ev.pmName || "—")}</span>`}${ev.location ? `<span>📍 ${esc(ev.location)}</span>` : ""}<span>✅ ${p.done}/${p.total} done</span></div>
       <div class="acts">${isStaff() ? "" : `<button data-act="edit">✏️ Edit event</button>`}${canDelete && !isStaff() ? `<button data-act="delev">🗑️ Delete</button>` : ""}</div>
     </div>
     <div class="dtabs">
@@ -883,6 +1011,7 @@ function renderDrawer() {
     </div>
     <div class="db">
       ${S.tab !== "check" ? listHtml(ev, S.tab) : `
+      ${alertItems(ev).length ? `<div class="dalert">🚨 <b>Event ${daysTo(ev.date) === 0 ? "is TODAY" : `in ${daysTo(ev.date)} day${daysTo(ev.date) > 1 ? "s" : ""}`}</b>. ${alertItems(ev).length} important task${alertItems(ev).length > 1 ? "s" : ""} still not done: ${alertItems(ev).map(i => esc(i.label)).join(", ")}</div>` : ""}
       ${ev.notes ? `<div class="dnotes">🗒️ ${esc(ev.notes)}</div>` : ""}
       ${groups || `<div class="dnotes">No checklist items. Add one below.</div>`}
       <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><input type="date" id="newDue" title="Deadline (optional)"><select id="newGroup">${GROUPS.filter(g => isManager() || (isCreative() ? g.dept === "creative" : g.id === "other")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>`}
@@ -891,7 +1020,7 @@ function renderDrawer() {
   dr.classList.remove("hidden"); $("#shade").classList.remove("hidden");
 }
 
-function logIt(ev, what) { ev.log = [...(ev.log || []), { by: store.me.name, uid: store.me.uid, what, at: Date.now() }].slice(-60); }
+function logIt(ev, what, to) { const e = { by: store.me.name, uid: store.me.uid, what, at: Date.now() }; if (to && to.length) e.to = to; ev.log = [...(ev.log || []), e].slice(-80); }
 async function mutate(fn, okMsg) {
   try { await store.updateEvent(S.openId, ev => { fn(ev); return ev; }); if (okMsg) toast(okMsg); }
   catch (e) { toast(e.message, true); render(); }
@@ -907,6 +1036,8 @@ $("#drawer").addEventListener("click", async e => {
   const kind = b.closest("[data-kind]")?.dataset.kind;
   if (act === "lpaste") { S.paste = !S.paste; renderDrawer(); $("#drawer .lpaste textarea")?.focus(); return; }
   if (act === "ldel" && kind) { const lid = b.closest("[data-lid]").dataset.lid; return mutate(x => { const r = (x[kind] || []).find(r => r.id === lid); x[kind] = (x[kind] || []).filter(r => r.id !== lid); logIt(x, `removed from ${LISTS[kind].title.toLowerCase()}: ${r ? r.name : ""}`); }); }
+  if (act === "ltemplate") return downloadTemplate();
+  if (act === "lupload") { const f = document.createElement("input"); f.type = "file"; f.accept = ".xlsx,.xls,.csv"; f.onchange = () => f.files[0] && importExcel(f.files[0], ev.id); f.click(); return; }
   if (act === "lcsv" && kind) {
     const isP = kind === "purchase", L = ev[kind] || [];
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -920,11 +1051,17 @@ $("#drawer").addEventListener("click", async e => {
   if (act === "delev") { if (await ask(`Delete “${ev.name}”? This can't be undone.`)) { const id = ev.id; closeDrawer(); try { await store.deleteEvent(id); toast("Event deleted"); } catch (er) { toast(er.message, true); } } return; }
   const curIt = iid && ev.items.find(i => i.id === iid);
   if (curIt && ["req", "cust", "del"].includes(act) && !canEditItem(curIt, ev)) return toast("Only the responsible team can change this item", true);
+  if (act === "imp" && curIt && canAssign()) return mutate(x => { const it = x.items.find(i => i.id === iid); it.important = !isImportant(it); logIt(x, `${it.important ? "marked ⭐ important" : "unmarked important"}: ${it.label}`); });
   if (act === "req") {
-    const no = b.dataset.val === "no"; if (no === !!curIt.na) return;
-    return mutate(x => { const it = x.items.find(i => i.id === iid); it.na = no;
-      if (no) { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; it.naBy = store.me.name; it.naAt = Date.now(); } else { it.naBy = ""; it.naAt = null; }
-      logIt(x, `${no ? "marked NOT required" : "marked required"}: ${it.label}`); });
+    const val = b.dataset.val; if (needOf(curIt) === val) return;
+    return mutate(x => { const it = x.items.find(i => i.id === iid); const no = val === "no";
+      it.need = val; it.na = no;
+      if (no) { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; it.naBy = store.me.name; it.naAt = Date.now(); it.needBy = ""; it.needAt = null; }
+      else { it.naBy = ""; it.naAt = null; it.needBy = store.me.name; it.needAt = Date.now(); }
+      // notify the event PM (and the assignee) when an "if needed" item is confirmed as needed
+      const to = !no && it.optional ? [x.pmUid, it.assigneeUid].filter(u => u && u !== store.me.uid) : [];
+      logIt(x, `${no ? "marked NOT needed" : it.optional ? "⚠️ marked NEEDED" : "marked required"}: ${it.label}`, to);
+    }, val === "yes" && curIt.optional ? (ev.pmUid !== store.me.uid ? "Needed ✓ · PM notified" : "Marked as needed") : null);
   }
   if (act === "cust") {
     const v = b.dataset.val; const nv = curIt.custom === v ? "" : v;
@@ -948,6 +1085,12 @@ $("#drawer").addEventListener("change", e => {
     return;
   }
   const evNow = S.events.find(x => x.id === S.openId), itNow = evNow && evNow.items.find(i => i.id === iid);
+  if (el.dataset.act === "setpm") {
+    if (!canAssign()) return;
+    const u = S.users.find(x => x.uid === el.value); if (!u) return;
+    el.blur();
+    return mutate(x => { x.pmUid = u.uid; x.pmName = u.name; logIt(x, `made ${u.name === store.me.name ? "themselves" : "you"} the project manager of this event`, u.uid !== store.me.uid ? [u.uid] : []); }, `PM: ${u.name}`);
+  }
   if (el.dataset.act === "due") {
     if (!itNow || !canEditItem(itNow, evNow)) return;
     const v = el.value;
@@ -957,7 +1100,7 @@ $("#drawer").addEventListener("change", e => {
     if (!canAssign()) return;
     const u = S.users.find(x => x.uid === el.value);
     el.blur();
-    return mutate(x => { const it = x.items.find(i => i.id === iid); it.assigneeUid = u ? u.uid : ""; it.assigneeName = u ? u.name : ""; logIt(x, u ? `assigned ${it.label} to ${u.name}` : `unassigned ${it.label}`); }, u ? `Assigned to ${u.name}` : "Unassigned");
+    return mutate(x => { const it = x.items.find(i => i.id === iid); it.assigneeUid = u ? u.uid : ""; it.assigneeName = u ? u.name : ""; logIt(x, u ? `assigned you “${it.label}”` : `unassigned ${it.label}`, u && u.uid !== store.me.uid ? [u.uid] : []); }, u ? `Assigned to ${u.name}` : "Unassigned");
   }
   if (el.dataset.act === "cnote") { if (!itNow || !canEditItem(itNow, evNow)) return; const v = el.value.trim(); return mutate(x => { const it = x.items.find(i => i.id === iid); it.customNote = v; logIt(x, `customization details on ${it.label}: “${v}”`); }, "Saved"); }
   if (itNow && !canTick(itNow, evNow)) { toast("Only the assigned person / responsible team can change this", true); renderDrawer(); return; }
@@ -1030,12 +1173,14 @@ function eventForm(ev, date) {
     const data = { name: f.get("name").trim(), client: f.get("client").trim(), date: f.get("date"), pmUid, pmName, location: f.get("location").trim(), notes: f.get("notes").trim() };
     try {
       if (editing) { await store.updateEvent(ev.id, x => {
-        const moved = x.date !== data.date;
+        const moved = x.date !== data.date, newPm = x.pmUid !== data.pmUid;
         Object.assign(x, data);
         if (moved) (x.items || []).forEach(it => { if (it.dueAuto !== false && Number.isFinite(it.offset)) it.due = addDays(data.date, it.offset); });
-        logIt(x, moved ? "edited event details (auto deadlines moved with the new date)" : "edited event details"); return x; }); toast("Event updated"); }
+        logIt(x, moved ? "edited event details (auto deadlines moved with the new date)" : "edited event details");
+        if (newPm && data.pmUid !== store.me.uid) logIt(x, "made you the project manager of this event", [data.pmUid]);
+        return x; }); toast("Event updated"); }
       else {
-        await store.addEvent({ ...data, items: makeItems(S.template, data.date), log: [{ by: store.me.name, uid: store.me.uid, what: "created event", at: Date.now() }], createdBy: store.me.uid, createdByName: store.me.name, createdAt: Date.now() });
+        await store.addEvent({ ...data, items: makeItems(S.template, data.date), log: [{ by: store.me.name, uid: store.me.uid, what: data.pmUid !== store.me.uid ? "created this event and made you the project manager" : "created event", at: Date.now(), ...(data.pmUid !== store.me.uid ? { to: [data.pmUid] } : {}) }], createdBy: store.me.uid, createdByName: store.me.name, createdAt: Date.now() });
         S.month = new Date(parseD(data.date).getFullYear(), parseD(data.date).getMonth(), 1); toast("🎉 Event created");
       }
       closeModal(); render();
@@ -1063,7 +1208,7 @@ function adminPanel() {
     </form>`;
   tplDraft ||= clone(S.template);
   const tplHtml = `
-    <p class="hint">The checklist every <b>new</b> event starts with. Existing events keep their own list. Columns: icon · task · section · <b>who ticks it</b> · <b>deadline</b> (days from event date: <b>-7</b> = a week before, <b>3</b> = 3 days after) · if needed · note hint.</p>
+    <p class="hint">The checklist every <b>new</b> event starts with. Existing events keep their own list. Columns: icon · task · section · <b>who ticks it</b> · <b>deadline</b> (days from event date: <b>-7</b> = a week before, <b>3</b> = 3 days after) · if needed · <b>⭐ important</b> (red alert if not done ${ALERT_DAYS} days before the event) · note hint.</p>
     <div id="tplRows">${tplDraft.map((t, i) => `<div class="trow" data-i="${i}">
       <input type="text" class="emoji" data-t="icon" value="${esc(t.icon || "")}" placeholder="🙂" maxlength="4">
       <input type="text" data-t="label" value="${esc(t.label)}" placeholder="Item">
@@ -1071,6 +1216,7 @@ function adminPanel() {
       <select data-t="team" title="Who ticks it">${Object.entries(TEAMS).map(([k, v]) => `<option value="${k}" ${(t.team || (t.group === "creative" ? "creative" : "pm")) === k ? "selected" : ""}>${v.icon} ${v.short || v.label}</option>`).join("")}</select>
       <input type="text" inputmode="numeric" data-t="due" value="${Number.isFinite(t.due) ? t.due : ""}" placeholder="days" title="Deadline in days from event date: -7 = a week before, 3 = 3 days after">
       <label><input type="checkbox" data-t="optional" ${t.optional ? "checked" : ""}> if needed</label>
+      <label title="Important: alerts if not done ${ALERT_DAYS} days before the event"><input type="checkbox" data-t="imp" ${t.imp ? "checked" : ""}> ⭐</label>
       <input type="text" class="h" data-t="hint" value="${esc(t.hint || "")}" placeholder="Note hint (optional)">
       <button class="btn sm danger" data-t="del" type="button">✕</button></div>`).join("")}</div>
     <div style="display:flex;justify-content:space-between;margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn sm" id="tplAdd">＋ Add item</button><span><button class="btn sm" id="tplReset">Reset to default</button> <button class="btn pri sm" id="tplSave">Save checklist</button></span></div>`;
@@ -1096,12 +1242,12 @@ function adminPanel() {
     };
   } else {
     const rows = $("#tplRows");
-    rows.oninput = rows.onchange = e => { const r = e.target.closest(".trow"); if (!r) return; const t = tplDraft[+r.dataset.i], k = e.target.dataset.t; if (k === "optional") t.optional = e.target.checked; else if (k && k !== "del") t[k] = e.target.value; };
+    rows.oninput = rows.onchange = e => { const r = e.target.closest(".trow"); if (!r) return; const t = tplDraft[+r.dataset.i], k = e.target.dataset.t; if (k === "optional") t.optional = e.target.checked; else if (k === "imp") t.imp = e.target.checked; else if (k && k !== "del") t[k] = e.target.value; };
     rows.onclick = e => { if (e.target.dataset.t === "del") { tplDraft.splice(+e.target.closest(".trow").dataset.i, 1); adminPanel(); } };
     $("#tplAdd").onclick = () => { tplDraft.push({ label: "", group: "other", icon: "", optional: false, hint: "" }); adminPanel(); const ins = $("#tplRows").querySelectorAll('[data-t="label"]'); ins[ins.length - 1]?.focus(); };
     $("#tplReset").onclick = () => { tplDraft = clone(DEFAULT_TEMPLATE); adminPanel(); };
     $("#tplSave").onclick = async () => {
-      const items = tplDraft.map(t => ({ due: (() => { const n = parseInt(t.due, 10); return Number.isFinite(n) ? n : null; })(), label: t.label.trim(), group: t.group || "other", team: t.team || (t.group === "creative" ? "creative" : "pm"), icon: (t.icon || "").trim(), optional: !!t.optional, hint: (t.hint || "").trim() })).filter(t => t.label);
+      const items = tplDraft.map(t => ({ imp: !!t.imp, due: (() => { const n = parseInt(t.due, 10); return Number.isFinite(n) ? n : null; })(), label: t.label.trim(), group: t.group || "other", team: t.team || (t.group === "creative" ? "creative" : "pm"), icon: (t.icon || "").trim(), optional: !!t.optional, hint: (t.hint || "").trim() })).filter(t => t.label);
       try { await store.saveTemplate(items); tplDraft = null; toast("Checklist template saved"); closeModal(); } catch (er) { toast(er.message, true); }
     };
   }
