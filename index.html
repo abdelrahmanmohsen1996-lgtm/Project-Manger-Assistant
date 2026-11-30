@@ -471,7 +471,7 @@ async function firebaseStore() {
           const d = snap.data();
           if (d.active === false) { await AU.signOut(auth); cb(null, "This account is disabled."); return; }
           store.me = { uid: user.uid, ...d }; cb(store.me);
-        } catch (e) { cb(null, e.message); }
+        } catch (e) { console.error(e); try { await AU.signOut(auth); } catch (x) {} cb(null, explain(e) + (e.code ? "  [" + e.code + "]" : "")); }
       });
     },
     signIn: (e, p) => AU.signInWithEmailAndPassword(auth, e.trim(), p),
@@ -809,13 +809,25 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#m
 $("#loginForm").onsubmit = async e => {
   e.preventDefault(); $("#lErr").textContent = "";
   try { await store.signIn($("#lEmail").value, $("#lPass").value); }
-  catch (er) { $("#lErr").textContent = /invalid-credential|wrong-password|user-not-found/.test(er.code || er.message) ? "Wrong email or password." : er.message.replace("Firebase: ", ""); }
+  catch (er) { console.error(er); $("#lErr").textContent = explain(er) + (er.code ? "  [" + er.code + "]" : ""); }
 };
 $("#forgot").onclick = async () => {
   const em = $("#lEmail").value.trim(); if (!em) { $("#lErr").textContent = "Type your email first."; return; }
   try { await store.resetPassword(em); $("#lErr").textContent = "Password reset email sent."; } catch (er) { $("#lErr").textContent = er.message.replace("Firebase: ", ""); }
 };
 
+function explain(er) {
+  const m = (er && (er.code || "") + " " + (er.message || "")) || "";
+  if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(m)) return "Wrong email or password. Check the user exists in Firebase → Authentication → Users.";
+  if (/operation-not-allowed/.test(m)) return "Email/Password sign-in is OFF. Firebase → Authentication → Sign-in method → Email/Password → Enable.";
+  if (/unauthorized-domain/.test(m)) return "This website isn't allowed yet. Firebase → Authentication → Settings → Authorized domains → add " + location.hostname;
+  if (/operation-not-supported|web-storage-unsupported/.test(m) || location.protocol === "file:") return "Open the app from its online link (https://…), not by double-clicking the file.";
+  if (/permission-denied|insufficient permissions/i.test(m)) return "Database blocked the login. Check: Firestore rules are pasted & Published, and the admin email in the rules matches exactly.";
+  if (/not-found|NOT_FOUND|database .* does not exist/i.test(m)) return "Firestore database isn't created yet. Firebase → Firestore Database → Create database.";
+  if (/network-request-failed|unavailable|offline/i.test(m)) return "Can't reach Firebase. Check your internet and try again.";
+  if (/too-many-requests/.test(m)) return "Too many attempts. Wait a few minutes and try again.";
+  return (er && er.message || String(er)).replace("Firebase: ", "");
+}
 function paintMe() {
   const me = store.me;
   $("#meName").textContent = me.name;
