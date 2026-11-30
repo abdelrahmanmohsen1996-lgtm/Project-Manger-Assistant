@@ -180,6 +180,7 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .item .lbl{font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px}
 .item .emo{font-size:15px}
 .tag{font-size:10px;font-weight:600;background:#eaf5ef;color:var(--mut);border-radius:20px;padding:2px 8px}
+.tag.team{background:#fff4e5;color:#c2410c}
 .item.done .lbl{color:var(--ink)}
 .item.na{opacity:.5}
 .item.na .lbl{text-decoration:line-through}
@@ -189,8 +190,21 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .item .note{grid-column:2/4;border:1px dashed transparent;padding:3px 6px;font-size:12px;background:transparent;margin-left:-6px;width:calc(100% + 6px);border-radius:8px;color:var(--mut)}
 .item .note:hover{border-color:var(--line)}
 .item .note:focus{background:#fff;border-style:solid;color:var(--ink);box-shadow:none}
-.iacts{display:flex;gap:2px;opacity:.55;transition:.15s}
-.lock{font-size:12px;padding:4px 7px}
+.iacts{display:flex;gap:4px;opacity:.8;transition:.15s}
+.lock{font-size:11px;margin-left:2px;opacity:.7}
+.iacts{align-items:center}
+.yn{display:inline-flex;align-items:center;background:#f2f7f4;border-radius:8px;padding:2px;gap:1px}
+.yn small{font-size:10px;font-weight:600;color:var(--mut);padding:0 6px}
+.yn button{border:0;background:none;font-size:11px;font-weight:700;color:var(--mut);padding:3px 8px;border-radius:6px}
+.yn button:hover{background:#fff;color:var(--ink)}
+.yn button.on.y{background:var(--ok);color:#fff}
+.yn button.on.n{background:var(--bad);color:#fff}
+.imeta{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.asg{width:auto!important;padding:3px 8px!important;font-size:11px;border-radius:8px!important;background:#f2f7f4!important;border:1px solid transparent!important;font-weight:600;max-width:190px}
+.asg:hover{border-color:var(--line)!important}
+.mchip{font-size:11px;font-weight:600;background:#f2f7f4;border-radius:20px;padding:3px 9px;color:var(--ink)}
+.mchip.c{background:#fde8f3;color:#be185d}
+.cnote{color:#be185d!important}
 .item.locked .lbl{cursor:default}
 .item.locked input[type=checkbox]:disabled{opacity:.7}
 .item.locked .note[readonly]{cursor:default}
@@ -199,6 +213,37 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .item:hover .iacts{opacity:1}
 .iacts button{border:0;background:none;color:var(--mut);font-size:11px;font-weight:700;padding:4px 7px;border-radius:7px}
 .iacts button:hover,.iacts button.on{background:#eaf5ef;color:var(--ink)}
+.dtabs{display:flex;gap:6px;padding:10px 18px 0;background:var(--bg);flex-wrap:wrap}
+.dtabs button{border:0;background:#fff;border-radius:10px 10px 0 0;padding:9px 14px;font-weight:600;font-size:13px;color:var(--mut);box-shadow:0 -2px 8px rgba(3,69,55,.04)}
+.dtabs button span{background:#eaf5ef;border-radius:20px;padding:1px 7px;font-size:11px;margin-left:4px}
+.dtabs button.on{color:var(--violet);box-shadow:inset 0 -3px 0 var(--lime)}
+.lst .ltotal{padding:0 14px 8px;font-size:13px;color:var(--mut)}
+.lst .ltotal b{color:#c2410c}
+.lhead,.lrow,.laddrow{display:grid;grid-template-columns:24px 1fr 60px 1fr 28px;gap:6px;align-items:center;padding:6px 14px}
+.lhead.p,.lrow.p,.laddrow.p{grid-template-columns:24px 1fr 56px 78px 1fr 28px}
+.laddrow{grid-template-columns:24px 1fr 60px 1fr auto}
+.laddrow.p{grid-template-columns:24px 1fr 56px 78px 1fr auto}
+.lhead{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;border-top:1px solid var(--line)}
+.lrow{border-top:1px solid var(--line)}
+.lrow input[type=text],.laddrow input{padding:6px 8px;font-size:13px;border-radius:8px;border:1px solid transparent;background:transparent}
+.lrow input[type=text]:hover{border-color:var(--line)}
+.lrow input[type=text]:focus,.laddrow input{background:#fff;border-color:var(--line)}
+.lrow input[type=checkbox]{appearance:none;width:20px;height:20px;border:2px solid #c7dccf;border-radius:6px;margin:0;cursor:pointer;display:grid;place-items:center;background:#fff}
+.lrow input[type=checkbox]:checked{background:var(--g);border-color:var(--g)}
+.lrow input[type=checkbox]:checked::after{content:"✓";color:#fff;font-weight:800;font-size:12px}
+.lrow.done input[data-lf=name]{text-decoration:line-through;color:var(--mut)}
+.lstamp{grid-column:2/-1;font-size:11px;font-weight:600;color:var(--ok)}
+.ldel{border:0;background:none;color:var(--mut);border-radius:6px;padding:4px}
+.ldel:hover{background:var(--badbg);color:var(--bad)}
+.laddrow{background:#f7fbf9;border-top:1px solid var(--line)}
+.laddrow span{color:var(--g);font-weight:800;text-align:center}
+.lempty{padding:16px 14px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.ltools{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line)}
+.ltools select{width:auto;padding:5px 10px;font-size:12px;border-radius:8px}
+.lpaste{padding:0 14px 14px}
+.lpaste textarea{font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.mchip.lnk{border:0;cursor:pointer;background:#e0f2fe;color:#0369a1}
+.mchip.lnk:hover{filter:brightness(.96)}
 .additem{display:grid;grid-template-columns:1fr 170px auto;gap:8px;background:#fff;border-radius:var(--r);padding:12px;box-shadow:var(--sh)}
 details.log{margin-top:12px;background:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
 details.log summary{font-weight:600;cursor:pointer}
@@ -210,14 +255,14 @@ details.log .av{width:20px;height:20px;border-radius:6px;font-size:9px}
 /* modal */
 #mshade{position:fixed;inset:0;background:rgba(2,40,32,.5);backdrop-filter:blur(2px);z-index:30;display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px;overflow:auto}
 .modal{background:#fff;border-radius:20px;width:100%;max-width:540px;padding:22px 24px;box-shadow:0 30px 80px rgba(2,40,32,.3)}
-.modal.wide{max-width:860px}
+.modal.wide{max-width:980px}
 .modal h3{margin:0 0 4px;font-size:19px}
 .mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
 th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.trow{display:grid;grid-template-columns:52px 1fr 180px 96px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
+.trow{display:grid;grid-template-columns:48px 1fr 165px 140px 88px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
 .trow label{font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap}
 .trow .emoji{text-align:center;padding:9px 4px}
 .hint{font-size:12px;color:var(--mut)}
@@ -243,6 +288,9 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
   .two{grid-template-columns:1fr}
   .trow{grid-template-columns:52px 1fr 34px}.trow select,.trow label,.trow .h{grid-column:2/3}
   .additem{grid-template-columns:1fr}
+  .lhead{display:none}
+  .lrow,.lrow.p{grid-template-columns:24px 1fr 50px 28px}.lrow input[data-lf=note],.lrow input[data-lf=cost]{grid-column:2/4}
+  .laddrow,.laddrow.p{grid-template-columns:1fr 1fr}.laddrow span{display:none}
   .stats{gap:10px}.stat{padding:12px}.stat .ic{width:38px;height:38px}
 }
 </style>
@@ -273,7 +321,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
       <button class="btn pri" style="width:100%;margin-top:18px;padding:11px" type="submit">Sign in</button>
       <div style="text-align:right;margin-top:8px"><button type="button" class="btn ghost sm" id="forgot">Forgot password?</button></div>
       <div class="err" id="lErr"></div>
-      <div class="demo-note hidden" id="demoNote"><b>Demo mode</b>: Firebase isn't set up yet, so data is saved only in this browser.<br>Admin: <b>admin@demo.test</b> · PM: <b>pm@demo.test</b> · Creative: <b>creative@demo.test</b> (any password)</div>
+      <div class="demo-note hidden" id="demoNote"><b>Demo mode</b>: Firebase isn't set up yet, so data is saved only in this browser.<br>Admin: <b>admin@demo.test</b> · PM: <b>pm@demo.test</b> · Creative: <b>creative@demo.test</b> · Purchase: <b>purchase@demo.test</b> · Storage: <b>storage@demo.test</b> (any password)</div>
     </form>
   </div>
 </div>
@@ -357,13 +405,12 @@ const DEFAULT_TEMPLATE = [
   { label: "Admins reservation",         group: "team",      icon: "🗂️" },
   { label: "CT reservation",             group: "team",      icon: "🤝" },
   { label: "Transportation reservation", group: "logistics", icon: "🚌" },
-  { label: "Purchase list",              group: "logistics", icon: "🛒" },
-  { label: "Storage list",               group: "logistics", icon: "📦" },
+  { label: "Purchase list",              group: "logistics", icon: "🛒", team: "purchase" },
+  { label: "Storage list",               group: "logistics", icon: "📦", team: "storage" },
   { label: "Tech reservation",           group: "logistics", icon: "💻", optional: true },
   { label: "Media reservation",          group: "media",     icon: "📸" },
   { label: "Brief slides",               group: "creative",  icon: "📝" },
   { label: "Debrief slides",             group: "creative",  icon: "📊" },
-  { label: "Customization",              group: "creative",  icon: "✂️", optional: true, hint: "What needs customizing? (branding, props, prints…)" },
   { label: "PRs",                        group: "finance",   icon: "🧾" },
   { label: "Financials closing",         group: "finance",   icon: "💵" },
   { label: "KPIs",                       group: "finance",   icon: "📈" }
@@ -383,13 +430,30 @@ const parseD = s => { const [y, m, d] = s.split("-").map(Number); return new Dat
 const clone = o => JSON.parse(JSON.stringify(o));
 const fmtStamp = ms => new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const fmtDate = s => parseD(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-const makeItems = tpl => tpl.map(t => ({ id: rid(), label: t.label, group: t.group || "other", icon: t.icon || "", optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "" }));
+const makeItems = tpl => tpl.map(t => ({ id: rid(), label: t.label, group: t.group || "other", icon: t.icon || "", team: t.team || "", optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }));
 const grpOf = it => {
   let id = it.group || (DEFAULT_TEMPLATE.find(t => t.label === it.label) || {}).group;
   if (id === "content") id = /brief/i.test(it.label) ? "creative" : "media"; // older events
   return GROUPS.find(g => g.id === id) || GROUPS[GROUPS.length - 1];
 };
-const ROLES = { admin: "Admin", pm: "Project manager", creative: "Creative" };
+// Roles. "team" = which team's tasks they tick. Admin + PM manage events and assign tasks.
+const ROLES = {
+  admin:    { label: "Admin",           icon: "⭐", team: null },
+  pm:       { label: "Project manager", icon: "👤", team: "pm" },
+  creative: { label: "Creative",        icon: "🎨", team: "creative" },
+  designer: { label: "Designer",        icon: "✏️", team: "creative" },
+  purchase: { label: "Purchase team",   icon: "🛒", team: "purchase" },
+  storage:  { label: "Storage team",    icon: "📦", team: "storage" },
+  office:   { label: "Office admin",    icon: "🗂️", team: "office" }
+};
+// Who ticks a task by default (when it isn't assigned to a person)
+const TEAMS = {
+  pm:       { label: "Project manager", short: "PM", icon: "👤" },
+  creative: { label: "Creative dept (Creative + Designers)", short: "Creative", icon: "🎨" },
+  purchase: { label: "Purchase team",   short: "Purchase", icon: "🛒" },
+  storage:  { label: "Storage team",    short: "Storage", icon: "📦" },
+  office:   { label: "Office admin",    short: "Office admin", icon: "🗂️" }
+};
 const initials = n => (String(n || "?").trim().split(/\s+/).filter(w => /^\p{L}/u.test(w)).map(w => w[0]).slice(0, 2).join("") || "?").toUpperCase(); const _unused = n => String(n).split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
 
 function toast(msg, bad) {
@@ -433,7 +497,9 @@ function demoStore() {
       users: [
         { uid: "u1", name: "AbdElRahman", email: "admin@demo.test", role: "admin", active: true },
         { uid: "u2", name: "Ahmed (PM)", email: "pm@demo.test", role: "pm", active: true },
-        { uid: "u3", name: "Nour (Creative)", email: "creative@demo.test", role: "creative", active: true }
+        { uid: "u3", name: "Nour (Creative)", email: "creative@demo.test", role: "creative", active: true },
+        { uid: "u4", name: "Karim (Purchase)", email: "purchase@demo.test", role: "purchase", active: true },
+        { uid: "u5", name: "Hany (Storage)", email: "storage@demo.test", role: "storage", active: true }
       ],
       events: [
         { id: rid(), name: "Annual Team Building Day", client: "Demo Client A", date: d(3), pmUid: "u1", pmName: "AbdElRahman", location: "Sokhna", notes: "", items: ev1, log: [], createdBy: "u1", createdAt: Date.now() },
@@ -537,20 +603,40 @@ async function firebaseStore() {
 /* ---------------- APP ---------------- */
 let store;
 const now = new Date();
-const S = { events: [], users: [], template: DEFAULT_TEMPLATE, view: "tasks", month: new Date(now.getFullYear(), now.getMonth(), 1), filter: "all", q: "", openId: null };
+const S = { events: [], users: [], template: DEFAULT_TEMPLATE, view: "tasks", month: new Date(now.getFullYear(), now.getMonth(), 1), filter: "all", q: "", openId: null, tab: "check", paste: false };
 let unsubs = [];
 
 const isAdmin = () => store.me?.role === "admin";
-const isCreative = () => store.me?.role === "creative";
-const isCreativeItem = it => grpOf(it).dept === "creative";
+const roleOf = u => ROLES[u?.role] ? u.role : "pm";
+const isManager = () => ["admin", "pm"].includes(roleOf(store.me));
+const isStaff = () => !isManager();
+const myTeam = () => ROLES[roleOf(store.me)].team;
+const isCreative = () => myTeam() === "creative";
+const itemTeam = it => it.team || (DEFAULT_TEMPLATE.find(t => t.label === it.label) || {}).team || (grpOf(it).dept === "creative" ? "creative" : "pm");
+const isCreativeItem = it => itemTeam(it) === "creative";
 // Admin: everything · Creative: only Creative Department items · PM: everything except Creative items
-const canTick = it => isAdmin() || (isCreative() ? isCreativeItem(it) : !isCreativeItem(it));
-const myItems = e => (e.items || []).filter(i => !isCreative() || isCreativeItem(i));
+const meId = () => store.me.uid;
+// Who can tick an item:
+//  Admin → everything
+//  Item assigned to someone → that person (and the event's PM)
+//  Not assigned → Creative items: creative team · other items: project managers
+const canTick = (it, ev) => {
+  if (isAdmin()) return true;
+  if (it.assigneeUid) return it.assigneeUid === meId() || (!!ev && ev.pmUid === meId() && isManager());
+  const t = itemTeam(it);
+  return t === "pm" ? isManager() : myTeam() === t;
+};
+const canAssign = () => isManager();                       // admin + PMs assign tasks to anyone
+const canEditItem = (it, ev) => canTick(it, ev) || canAssign(); // required yes/no, customization, delete
+const isMyTask = (it, ev) => it.assigneeUid ? it.assigneeUid === meId()
+  : itemTeam(it) === "pm" ? (ev.pmUid === meId() && isManager()) : myTeam() === itemTeam(it);
+const myItems = e => (e.items || []).filter(i => isManager() || i.assigneeUid === meId() || (!i.assigneeUid && itemTeam(i) === myTeam()));
+const canEditList = kind => isManager() || myTeam() === kind;
 // "My tasks": Creative → all Creative items on every event · PM/Admin → items they can tick on events they manage
 function myTaskEvents() {
   const from = ymd(new Date(Date.now() - 60 * 864e5));
-  return S.events.filter(e => e.date >= from && (isCreative() || e.pmUid === store.me.uid))
-    .map(e => ({ e, open: (e.items || []).filter(i => canTick(i) && !i.done && !i.na), all: (e.items || []).filter(i => canTick(i) && !i.na) }))
+  return S.events.filter(e => e.date >= from)
+    .map(e => ({ e, open: (e.items || []).filter(i => isMyTask(i, e) && !i.done && !i.na), all: (e.items || []).filter(i => isMyTask(i, e) && !i.na) }))
     .filter(x => x.open.length)
     .sort((a, b) => a.e.date.localeCompare(b.e.date));
 }
@@ -564,7 +650,7 @@ function pmColor(uid) {
 const avatar = (name, uid, cls = "") => `<span class="av ${cls}" style="background:${pmColor(uid)}">${esc(initials(name))}</span>`;
 
 function scoped() {
-  return S.events.filter(e => S.filter === "all" || (isCreative()
+  return S.events.filter(e => S.filter === "all" || (isStaff()
     ? myItems(e).some(i => (!i.done && !i.na) || i.doneByUid === store.me.uid)
     : e.pmUid === store.me.uid || (e.items || []).some(i => i.doneByUid === store.me.uid)));
 }
@@ -578,7 +664,7 @@ function render() {
   const h = new Date().getHours();
   $("#hello").textContent = `${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, ${String(store.me.name).split(" ")[0]} 👋`;
   $("#todayTxt").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : S.view === "tasks" ? (isCreative() ? "🎨 My creative tasks" : "✅ My tasks") : (S.filter === "mine" ? "My events" : "All events");
+  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : S.view === "tasks" ? (isStaff() ? `${ROLES[roleOf(store.me)].icon} My tasks · ${ROLES[roleOf(store.me)].label}` : "✅ My tasks") : (S.filter === "mine" ? "My events" : "All events");
   const tcount = myTaskEvents().reduce((n, x) => n + x.open.length, 0);
   $("#taskBadge").textContent = tcount || "";
   ["#prev", "#next", "#todayBtn"].forEach(s => $(s).classList.toggle("hidden", S.view !== "cal"));
@@ -602,14 +688,14 @@ function renderStats() {
   const card = (ic, bg, n, t) => `<div class="stat"><div class="ic" style="background:${bg}">${ic}</div><div><b>${n}</b><small>${t}</small></div></div>`;
   $("#stats").innerHTML =
     card("📅", "linear-gradient(135deg,#034537,#00b13e)", upcoming.length, "Events in next 30 days") +
-    card(isCreative() ? "🎨" : "📝", isCreative() ? "linear-gradient(135deg,#ec4899,#f472b6)" : "linear-gradient(135deg,#0ea5e9,#38bdf8)", open, isCreative() ? "Open creative tasks" : "Open tasks (upcoming)") +
+    card(isStaff() ? ROLES[roleOf(store.me)].icon : "📝", isStaff() ? "linear-gradient(135deg,#ec4899,#f472b6)" : "linear-gradient(135deg,#0ea5e9,#38bdf8)", open, isStaff() ? "My open tasks" : "Open tasks (upcoming)") +
     card("⚠️", "linear-gradient(135deg,#ef4444,#ff8a3d)", attention, "This week, not ready") +
     card("🏁", "linear-gradient(135deg,#16a34a,#4ade80)", completed, "Completed this month");
 }
 function renderLegend() {
   const act = S.users.filter(u => u.active !== false);
   const sec = (t, list) => list.length ? `<div style="opacity:.5;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin:8px 0 4px">${t}</div>` + list.map(u => `<div><i style="background:${pmColor(u.uid)}"></i>${esc(u.name)}</div>`).join("") : "";
-  $("#legend").innerHTML = sec("Project managers", act.filter(u => u.role !== "creative")) + sec("🎨 Creative team", act.filter(u => u.role === "creative"));
+  $("#legend").innerHTML = Object.entries(ROLES).map(([k, r]) => sec(`${r.icon} ${k === "admin" ? "Admins" : r.label}`, act.filter(u => roleOf(u) === k))).join("");
 }
 
 function chip(e) {
@@ -649,7 +735,7 @@ function renderList() {
 function renderTasks() {
   const q = S.q.trim().toLowerCase();
   const list = myTaskEvents().filter(x => !q || (x.e.name + " " + x.e.client).toLowerCase().includes(q));
-  if (!list.length) { $("#main").innerHTML = `<div class="empty">🎉 No open tasks. You're all caught up!${isCreative() ? "" : "<br><small>Tasks show here for events where you're the PM.</small>"}</div>`; return; }
+  if (!list.length) { $("#main").innerHTML = `<div class="empty">🎉 No open tasks. You're all caught up!${isStaff() ? "<br><small>Tasks assigned to you or your team show here.</small>" : "<br><small>Tasks show here for events where you're the PM, or tasks assigned to you.</small>"}</div>`; return; }
   const today = parseD(ymd(new Date()));
   $("#main").innerHTML = `<div class="tasks">${list.map(({ e, open, all }) => {
     const dt = parseD(e.date), days = Math.round((dt - today) / 864e5), c = pmColor(e.pmUid);
@@ -658,7 +744,7 @@ function renderTasks() {
     return `<div class="tcard" style="--c:${c}">
       <div class="thead" data-open="${e.id}"><div class="date" style="padding:6px 10px"><small>${dt.toLocaleDateString("en-GB", { month: "short" })}</small><b>${dt.getDate()}</b></div>
         <div class="t"><b>${esc(e.name)}</b><div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}</div></div>${due}</div>
-      ${open.map(it => `<div style="--g:${grpOf(it).color}" data-ev="${e.id}">${itemHtml(it, "t_", true)}</div>`).join("")}
+      ${open.map(it => `<div style="--g:${grpOf(it).color}" data-ev="${e.id}">${itemHtml(it, "t_", true, e)}</div>`).join("")}
       ${doneN ? `<div class="tdone">✓ ${doneN} of ${all.length} done · open the event to see them</div>` : ""}
     </div>`;
   }).join("")}</div>`;
@@ -668,7 +754,7 @@ async function toggleItem(evId, iid, checked) {
   try {
     await store.updateEvent(evId, x => {
       const it = x.items.find(i => i.id === iid);
-      if (!it || !canTick(it)) throw new Error("Only the responsible team can change this item");
+      if (!it || !canTick(it, x)) throw new Error("Only the assigned person / responsible team can tick this");
       if (checked) { it.done = true; it.doneBy = store.me.name; it.doneByUid = store.me.uid; it.doneAt = Date.now(); logIt(x, `ticked: ${it.label}`); }
       else { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; logIt(x, `unticked: ${it.label}`); }
       return x;
@@ -677,21 +763,74 @@ async function toggleItem(evId, iid, checked) {
   } catch (e) { toast(e.message, true); render(); }
 }
 
-function itemHtml(it, pre = "c_", compact = false) {
-  const ok = canTick(it);
-  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${ok ? "" : "locked"}" data-iid="${it.id}" ${ok ? "" : `title="${isCreativeItem(it) ? "Ticked by the Creative department" : "Ticked by the project manager"}"`}>
+function itemHtml(it, pre = "c_", compact = false, ev = null) {
+  const ok = canTick(it, ev), ed = canEditItem(it, ev);
+  const who = it.assigneeUid ? `Assigned to ${it.assigneeName}` : `Ticked by: ${TEAMS[itemTeam(it)]?.label || "Project manager"}`;
+  const users = S.users.filter(u => u.active !== false || u.uid === it.assigneeUid);
+  const yn = (act, val, labels) => `<span class="yn"><small>${labels[0]}</small><button type="button" data-act="${act}" data-val="yes" class="${val === "yes" ? "on y" : ""}">Yes</button><button type="button" data-act="${act}" data-val="no" class="${val === "no" ? "on n" : ""}">No</button></span>`;
+  const req = it.na ? "no" : "yes";
+  const cust = it.custom || "";
+  let meta;
+  if (compact) {
+    meta = `${it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : ""}${cust === "yes" ? `<span class="mchip c">🎨 Customization${it.customNote ? ": " + esc(it.customNote) : ""}</span>` : ""}`;
+  } else {
+    const asg = canAssign()
+      ? `<select class="asg" data-act="assign" title="Assign to a team member"><option value="">👤 Unassigned</option>${users.map(u => `<option value="${u.uid}" ${u.uid === it.assigneeUid ? "selected" : ""}>${ROLES[roleOf(u)].icon} ${esc(u.name)}</option>`).join("")}</select>`
+      : it.assigneeUid ? `<span class="mchip">👤 ${esc(it.assigneeName)}</span>` : "";
+    meta = `${asg}${ed ? yn("cust", cust, ["🎨 Customization"]) : cust ? `<span class="mchip ${cust === "yes" ? "c" : ""}">🎨 Customization: ${cust === "yes" ? "Yes" : "No"}</span>` : ""}`;
+  }
+  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${ok ? "" : "locked"}" data-iid="${it.id}" ${ok ? "" : `title="${esc(who)}"`}>
     <input type="checkbox" data-act="toggle" ${it.done ? "checked" : ""} ${it.na || !ok ? "disabled" : ""} id="${pre}${it.id}">
-    <label class="lbl" for="${pre}${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${it.optional ? `<span class="tag">if needed</span>` : ""}</label>
-    <div class="iacts">${compact ? "" : ok ? `<button data-act="na" class="${it.na ? "on" : ""}" title="Mark not needed">N/A</button><button data-act="del" title="Delete item">✕</button>` : `<span class="lock">🔒</span>`}</div>
-    ${it.done ? `<div class="stamp">${avatar(it.doneBy, it.doneByUid)}${esc(it.doneBy)} · ${fmtStamp(it.doneAt)}</div>` : it.na ? `<div class="stamp na">Not needed</div>` : ""}
+    <label class="lbl" for="${pre}${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${it.optional ? `<span class="tag">if needed</span>` : ""}${!["pm", "creative"].includes(itemTeam(it)) ? `<span class="tag team">${TEAMS[itemTeam(it)]?.icon || ""} ${esc(TEAMS[itemTeam(it)]?.short || TEAMS[itemTeam(it)]?.label || "")}</span>` : ""}${!ok ? `<span class="lock" title="${esc(who)}">🔒</span>` : ""}</label>
+    <div class="iacts">${compact ? "" : ed ? `${yn("req", req, ["Required"])}<button data-act="del" title="Delete item">✕</button>` : ""}</div>
+    ${!compact && /storage list|purchase list/i.test(it.label) && ev ? (() => { const k = /storage/i.test(it.label) ? "storage" : "purchase"; return `<div class="imeta"><button type="button" class="mchip lnk" data-act="ltab" data-tab="${k}">${LISTS[k].icon} Open ${LISTS[k].title.toLowerCase()} (${(ev[k] || []).length} items)</button></div>`; })() : ""}
+    ${meta ? `<div class="imeta">${meta}</div>` : ""}
+    ${!compact && cust === "yes" ? `<input type="text" class="note cnote" data-act="cnote" value="${esc(it.customNote)}" placeholder="${ed ? "🎨 What needs customizing? (branding, props, prints…)" : ""}" ${ed ? "" : "readonly"}>` : ""}
+    ${it.done ? `<div class="stamp">${avatar(it.doneBy, it.doneByUid)}${esc(it.doneBy)} · ${fmtStamp(it.doneAt)}</div>` : it.na ? `<div class="stamp na">✕ Not required${it.naBy ? ` · ${esc(it.naBy)} · ${fmtStamp(it.naAt)}` : ""}</div>` : ""}
     <input type="text" class="note" data-act="note" value="${esc(it.note)}" placeholder="${ok ? esc(it.hint || "＋ add note") : ""}" ${ok ? "" : "readonly"}>
   </div>`;
 }
+const LISTS = {
+  storage:  { title: "Storage list",  icon: "📦", done: "Packed", color: "#0ea5e9" },
+  purchase: { title: "Purchase list", icon: "🛒", done: "Bought", color: "#f97316" }
+};
+const money = n => (Math.round(n * 100) / 100).toLocaleString("en-US") + " EGP";
+function listHtml(ev, kind) {
+  const L = ev[kind] || [], cfg = LISTS[kind], isP = kind === "purchase", ed = canEditList(kind);
+  const done = L.filter(r => r.done).length;
+  const total = L.reduce((n, r) => n + (Number(r.qty) || 0) * (Number(r.cost) || 0), 0);
+  const others = S.events.filter(e => e.id !== ev.id && (e[kind] || []).length).sort((a, b) => b.date.localeCompare(a.date));
+  const rows = L.map(r => `<div class="lrow ${r.done ? "done" : ""} ${isP ? "p" : ""}" data-lid="${r.id}">
+      <input type="checkbox" data-act="ltoggle" ${r.done ? "checked" : ""} ${ed ? "" : "disabled"} title="${cfg.done}">
+      <input type="text" data-lf="name" value="${esc(r.name)}" placeholder="Item" ${ed ? "" : "readonly"}>
+      <input type="text" inputmode="decimal" data-lf="qty" value="${esc(r.qty)}" placeholder="Qty" ${ed ? "" : "readonly"}>
+      ${isP ? `<input type="text" inputmode="decimal" data-lf="cost" value="${esc(r.cost)}" placeholder="Unit cost" ${ed ? "" : "readonly"}>` : ""}
+      <input type="text" data-lf="note" value="${esc(r.note)}" placeholder="${isP ? "Supplier / note" : "Location / note"}" ${ed ? "" : "readonly"}>
+      ${ed ? `<button type="button" class="ldel" data-act="ldel" title="Remove">✕</button>` : "<span></span>"}
+      ${r.done ? `<div class="lstamp">✓ ${cfg.done} · ${esc(r.doneBy)} · ${fmtStamp(r.doneAt)}</div>` : ""}
+    </div>`).join("");
+  return `<section class="grp lst" style="--g:${cfg.color}" data-kind="${kind}">
+    <div class="gh"><span class="gi">${cfg.icon}</span><b>${cfg.title}</b><span class="gc">${done}/${L.length} ${cfg.done.toLowerCase()}</span><div class="gbar"><i style="width:${L.length ? Math.round(done / L.length * 100) : 0}%"></i></div></div>
+    ${isP && L.length ? `<div class="ltotal">Estimated total: <b>${money(total)}</b></div>` : ""}
+    <div class="lhead ${isP ? "p" : ""}"><span></span><span>Item</span><span>Qty</span>${isP ? "<span>Unit cost</span>" : ""}<span>Note</span><span></span></div>
+    ${rows || `<div class="lempty">No items yet${ed ? ". Add them below, paste a list, or copy from another event." : "."}</div>`}
+    ${ed ? `
+    <form class="laddrow ${isP ? "p" : ""}" data-form="add"><span>＋</span><input type="text" name="name" placeholder="Add item…" required><input type="text" name="qty" inputmode="decimal" placeholder="Qty">${isP ? `<input type="text" name="cost" inputmode="decimal" placeholder="Unit cost">` : ""}<input type="text" name="note" placeholder="Note"><button class="btn pri sm">Add</button></form>
+    <div class="ltools">
+      <button type="button" class="btn sm" data-act="lpaste">📋 Paste many</button>
+      ${others.length ? `<select data-act="lcopy"><option value="">📄 Copy from another event…</option>${others.map(o => `<option value="${o.id}">${esc(o.name)} · ${esc(o.client)} (${(o[kind] || []).length})</option>`).join("")}</select>` : ""}
+      ${L.length ? `<button type="button" class="btn sm" data-act="lcsv">⬇ Excel (CSV)</button>` : ""}
+    </div>
+    ${S.paste ? `<form class="lpaste" data-form="paste"><textarea name="txt" rows="5" placeholder="One item per line:  Item name, qty${isP ? ", unit cost" : ""}, note&#10;Flip chart, 4&#10;Markers box, 10${isP ? ", 35" : ""}"></textarea><div class="mfoot" style="margin-top:8px"><button type="button" class="btn sm" data-act="lpaste">Cancel</button><button class="btn pri sm">Add all</button></div></form>` : ""}` : ""}
+  </section>`;
+}
+function newRow(o) { return { id: rid(), name: (o.name || "").trim(), qty: (o.qty || "").toString().trim(), cost: (o.cost || "").toString().trim(), note: (o.note || "").trim(), done: false, doneBy: "", doneByUid: "", doneAt: null }; }
+
 function renderDrawer() {
   const dr = $("#drawer");
   const ev = S.events.find(e => e.id === S.openId);
   if (!ev) { dr.classList.add("hidden"); $("#shade").classList.add("hidden"); S.openId = null; return; }
-  if (!dr.classList.contains("hidden") && dr.contains(document.activeElement) && document.activeElement.matches("input.note, #newItem")) { dr._pending = true; return; }
+  if (!dr.classList.contains("hidden") && dr.contains(document.activeElement) && document.activeElement.matches("input.note, #newItem, select.asg, .lst input[type=text], .lst textarea, .lst select")) { dr._pending = true; return; }
   dr._pending = false;
   const p = progress(ev.items), c = pmColor(ev.pmUid);
   const canDelete = isAdmin() || ev.createdBy === store.me.uid;
@@ -700,7 +839,7 @@ function renderDrawer() {
     const its = (ev.items || []).filter(i => grpOf(i).id === g.id);
     if (!its.length) return "";
     const gp = progress(its);
-    return `<section class="grp" style="--g:${g.color}"><div class="gh"><span class="gi">${g.icon}</span><b>${g.name}${g.dept === "creative" ? `<span class="owner">Creative team ticks</span>` : ""}</b><span class="gc">${gp.done}/${gp.total}${gp.pct >= 100 && gp.total ? " ✓" : ""}</span><div class="gbar"><i style="width:${gp.pct}%"></i></div></div>${its.map(itemHtml).join("")}</section>`;
+    return `<section class="grp" style="--g:${g.color}"><div class="gh"><span class="gi">${g.icon}</span><b>${g.name}${g.dept === "creative" ? `<span class="owner">Creative team ticks unless assigned</span>` : ""}</b><span class="gc">${gp.done}/${gp.total}${gp.pct >= 100 && gp.total ? " ✓" : ""}</span><div class="gbar"><i style="width:${gp.pct}%"></i></div></div>${its.map(it => itemHtml(it, "c_", false, ev)).join("")}</section>`;
   }).join("");
   const log = (ev.log || []).slice().reverse().map(l => `<li>${avatar(l.by, l.uid)}<span><b>${esc(l.by)}</b> ${esc(l.what)} · ${fmtStamp(l.at)}</span></li>`).join("");
   dr.innerHTML = `
@@ -711,12 +850,18 @@ function renderDrawer() {
         <button class="x" data-act="close">✕</button>
       </div>
       <div class="meta"><span>📅 ${fmtDate(ev.date)}</span><span>👤 PM: ${esc(ev.pmName || "—")}</span>${ev.location ? `<span>📍 ${esc(ev.location)}</span>` : ""}<span>✅ ${p.done}/${p.total} done</span></div>
-      <div class="acts">${isCreative() ? "" : `<button data-act="edit">✏️ Edit event</button>`}${canDelete && !isCreative() ? `<button data-act="delev">🗑️ Delete</button>` : ""}</div>
+      <div class="acts">${isStaff() ? "" : `<button data-act="edit">✏️ Edit event</button>`}${canDelete && !isStaff() ? `<button data-act="delev">🗑️ Delete</button>` : ""}</div>
+    </div>
+    <div class="dtabs">
+      <button data-act="ltab" data-tab="check" class="${S.tab === "check" ? "on" : ""}">✅ Checklist <span>${p.done}/${p.total}</span></button>
+      <button data-act="ltab" data-tab="storage" class="${S.tab === "storage" ? "on" : ""}">📦 Storage list <span>${(ev.storage || []).length}</span></button>
+      <button data-act="ltab" data-tab="purchase" class="${S.tab === "purchase" ? "on" : ""}">🛒 Purchase list <span>${(ev.purchase || []).length}</span></button>
     </div>
     <div class="db">
+      ${S.tab !== "check" ? listHtml(ev, S.tab) : `
       ${ev.notes ? `<div class="dnotes">🗒️ ${esc(ev.notes)}</div>` : ""}
       ${groups || `<div class="dnotes">No checklist items. Add one below.</div>`}
-      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><select id="newGroup">${GROUPS.filter(g => isAdmin() || (isCreative() ? g.dept === "creative" : g.dept !== "creative")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>
+      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><select id="newGroup">${GROUPS.filter(g => isManager() || (isCreative() ? g.dept === "creative" : g.id === "other")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>`}
       ${log ? `<details class="log"><summary>🕓 Activity (${(ev.log || []).length})</summary><ul>${log}</ul></details>` : ""}
     </div>`;
   dr.classList.remove("hidden"); $("#shade").classList.remove("hidden");
@@ -734,28 +879,87 @@ $("#drawer").addEventListener("click", async e => {
   const act = b.dataset.act, iid = b.closest("[data-iid]")?.dataset.iid;
   const ev = S.events.find(x => x.id === S.openId);
   if (act === "close") return closeDrawer();
+  if (act === "ltab") { S.tab = b.dataset.tab; S.paste = false; renderDrawer(); $("#drawer .db").scrollTop = 0; return; }
+  const kind = b.closest("[data-kind]")?.dataset.kind;
+  if (act === "lpaste") { S.paste = !S.paste; renderDrawer(); $("#drawer .lpaste textarea")?.focus(); return; }
+  if (act === "ldel" && kind) { const lid = b.closest("[data-lid]").dataset.lid; return mutate(x => { const r = (x[kind] || []).find(r => r.id === lid); x[kind] = (x[kind] || []).filter(r => r.id !== lid); logIt(x, `removed from ${LISTS[kind].title.toLowerCase()}: ${r ? r.name : ""}`); }); }
+  if (act === "lcsv" && kind) {
+    const isP = kind === "purchase", L = ev[kind] || [];
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = ["Item", "Qty", ...(isP ? ["Unit cost", "Line total"] : []), "Note", LISTS[kind].done, "By", "Date"];
+    const lines = L.map(r => [r.name, r.qty, ...(isP ? [r.cost, (Number(r.qty) || 0) * (Number(r.cost) || 0)] : []), r.note, r.done ? "Yes" : "No", r.doneBy, r.doneAt ? fmtStamp(r.doneAt) : ""].map(q).join(","));
+    const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${ev.name} - ${LISTS[kind].title}.csv`.replace(/[\\/:*?"<>|]/g, "-"); a.click();
+    return;
+  }
   if (act === "edit") return eventForm(ev);
   if (act === "delev") { if (await ask(`Delete “${ev.name}”? This can't be undone.`)) { const id = ev.id; closeDrawer(); try { await store.deleteEvent(id); toast("Event deleted"); } catch (er) { toast(er.message, true); } } return; }
   const curIt = iid && ev.items.find(i => i.id === iid);
-  if (curIt && (act === "na" || act === "del") && !canTick(curIt)) return toast("Only the responsible team can change this item", true);
-  if (act === "na") return mutate(x => { const it = x.items.find(i => i.id === iid); it.na = !it.na; if (it.na) { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; } logIt(x, `${it.na ? "marked N/A" : "re-enabled"}: ${it.label}`); });
+  if (curIt && ["req", "cust", "del"].includes(act) && !canEditItem(curIt, ev)) return toast("Only the responsible team can change this item", true);
+  if (act === "req") {
+    const no = b.dataset.val === "no"; if (no === !!curIt.na) return;
+    return mutate(x => { const it = x.items.find(i => i.id === iid); it.na = no;
+      if (no) { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; it.naBy = store.me.name; it.naAt = Date.now(); } else { it.naBy = ""; it.naAt = null; }
+      logIt(x, `${no ? "marked NOT required" : "marked required"}: ${it.label}`); });
+  }
+  if (act === "cust") {
+    const v = b.dataset.val; const nv = curIt.custom === v ? "" : v;
+    return mutate(x => { const it = x.items.find(i => i.id === iid); it.custom = nv; logIt(x, `customization ${nv ? (nv === "yes" ? "YES" : "NO") : "cleared"}: ${it.label}`); });
+  }
   if (act === "del") { const it = ev.items.find(i => i.id === iid); if (await ask(`Remove “${it.label}” from this event?`)) mutate(x => { x.items = x.items.filter(i => i.id !== iid); logIt(x, `removed item: ${it.label}`); }); return; }
 });
 $("#drawer").addEventListener("change", e => {
   const el = e.target, iid = el.closest("[data-iid]")?.dataset.iid;
+  const lk = el.closest("[data-kind]")?.dataset.kind;
+  if (lk) {
+    if (!canEditList(lk)) return;
+    if (el.dataset.act === "lcopy") {
+      const src = S.events.find(x => x.id === el.value); if (!src) return;
+      const add = (src[lk] || []).map(r => newRow(r));
+      return mutate(x => { x[lk] = [...(x[lk] || []), ...add]; logIt(x, `copied ${add.length} items into ${LISTS[lk].title.toLowerCase()} from ${src.name}`); }, `${add.length} items copied`);
+    }
+    const lid = el.closest("[data-lid]")?.dataset.lid; if (!lid) return;
+    if (el.dataset.act === "ltoggle") return mutate(x => { const r = x[lk].find(r => r.id === lid); r.done = el.checked; r.doneBy = el.checked ? store.me.name : ""; r.doneByUid = el.checked ? store.me.uid : ""; r.doneAt = el.checked ? Date.now() : null; logIt(x, `${el.checked ? LISTS[lk].done.toLowerCase() : "un-" + LISTS[lk].done.toLowerCase()}: ${r.name}`); }, el.checked ? `✓ ${LISTS[lk].done}` : null);
+    const f = el.dataset.lf; if (f) { const v = el.value.trim(); return mutate(x => { const r = x[lk].find(r => r.id === lid); if (r) r[f] = v; }); }
+    return;
+  }
   const evNow = S.events.find(x => x.id === S.openId), itNow = evNow && evNow.items.find(i => i.id === iid);
-  if (itNow && !canTick(itNow)) { toast("Only the responsible team can change this item", true); renderDrawer(); return; }
+  if (el.dataset.act === "assign") {
+    if (!canAssign()) return;
+    const u = S.users.find(x => x.uid === el.value);
+    el.blur();
+    return mutate(x => { const it = x.items.find(i => i.id === iid); it.assigneeUid = u ? u.uid : ""; it.assigneeName = u ? u.name : ""; logIt(x, u ? `assigned ${it.label} to ${u.name}` : `unassigned ${it.label}`); }, u ? `Assigned to ${u.name}` : "Unassigned");
+  }
+  if (el.dataset.act === "cnote") { if (!itNow || !canEditItem(itNow, evNow)) return; const v = el.value.trim(); return mutate(x => { const it = x.items.find(i => i.id === iid); it.customNote = v; logIt(x, `customization details on ${it.label}: “${v}”`); }, "Saved"); }
+  if (itNow && !canTick(itNow, evNow)) { toast("Only the assigned person / responsible team can change this", true); renderDrawer(); return; }
   if (el.dataset.act === "toggle") toggleItem(S.openId, iid, el.checked);
   if (el.dataset.act === "note") { const v = el.value.trim(); mutate(x => { const it = x.items.find(i => i.id === iid); it.note = v; logIt(x, `note on ${it.label}: “${v}”`); }, "Note saved"); }
 });
 $("#drawer").addEventListener("focusout", () => setTimeout(() => { if ($("#drawer")._pending && !$("#drawer").contains(document.activeElement)) renderDrawer(); }, 50));
 $("#drawer").addEventListener("submit", e => {
   e.preventDefault();
+  const fm = e.target.dataset.form, lk = e.target.closest("[data-kind]")?.dataset.kind;
+  if (fm && lk) {
+    let rows = [];
+    if (fm === "add") { const f = new FormData(e.target); rows = [newRow({ name: f.get("name"), qty: f.get("qty"), cost: f.get("cost") || "", note: f.get("note") })]; }
+    else {
+      rows = e.target.txt.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+        const p = l.split(/\t|,|;/).map(x => x.trim());
+        return lk === "purchase" ? newRow({ name: p[0], qty: p[1], cost: p[2], note: p.slice(3).join(", ") }) : newRow({ name: p[0], qty: p[1], note: p.slice(2).join(", ") });
+      });
+      S.paste = false;
+    }
+    rows = rows.filter(r => r.name); if (!rows.length) return;
+    document.activeElement?.blur();
+    mutate(x => { x[lk] = [...(x[lk] || []), ...rows]; logIt(x, `added ${rows.length} item(s) to ${LISTS[lk].title.toLowerCase()}`); }, `${rows.length} item${rows.length > 1 ? "s" : ""} added`)
+      .then(() => { const n = $("#drawer .laddrow input[name=name]"); if (n && fm === "add") n.focus(); });
+    return;
+  }
   const v = $("#newItem").value.trim(), g = $("#newGroup").value; if (!v) return;
   $("#newItem").value = ""; $("#newItem").blur();
-  mutate(x => { x.items = [...(x.items || []), { id: rid(), label: v, group: g, icon: "", optional: false, hint: "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "" }]; logIt(x, `added item: ${v}`); }, "Item added");
+  mutate(x => { x.items = [...(x.items || []), { id: rid(), label: v, group: g, icon: "", optional: false, hint: "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }]; logIt(x, `added item: ${v}`); }, "Item added");
 });
-function openDrawer(id) { S.openId = id; renderDrawer(); }
+function openDrawer(id) { S.openId = id; S.tab = "check"; S.paste = false; renderDrawer(); }
 function closeDrawer() { S.openId = null; renderDrawer(); }
 $("#shade").onclick = closeDrawer;
 
@@ -773,7 +977,7 @@ function ask(msg) {
 
 function eventForm(ev, date) {
   const editing = !!ev;
-  const pms = S.users.filter(u => u.active !== false && u.role !== "creative");
+  const pms = S.users.filter(u => u.active !== false && ["admin", "pm"].includes(roleOf(u)));
   const curPm = ev?.pmUid || store.me.uid;
   openModal(`
     <h3>${editing ? "✏️ Edit event" : "✨ New event"}</h3>
@@ -815,22 +1019,23 @@ function adminPanel() {
     ${S.users.slice().sort((a, b) => a.name.localeCompare(b.name)).map(u => `<tr data-uid="${u.uid}">
       <td>${avatar(u.name, u.uid)}</td>
       <td><input type="text" data-u="name" value="${esc(u.name)}"></td><td>${esc(u.email)}</td>
-      <td><select data-u="role" ${u.uid === store.me.uid ? "disabled" : ""}>${Object.entries({ pm: "PM", creative: "🎨 Creative", admin: "Admin" }).map(([k, v]) => `<option value="${k}" ${(u.role || "pm") === k ? "selected" : ""}>${v}</option>`).join("")}</select></td>
+      <td><select data-u="role" ${u.uid === store.me.uid ? "disabled" : ""}>${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${roleOf(u) === k ? "selected" : ""}>${r.icon} ${r.label}</option>`).join("")}</select></td>
       <td>${u.uid === store.me.uid ? "You" : `<button class="btn sm ${u.active === false ? "" : "danger"}" data-u="active">${u.active === false ? "Enable" : "Disable"}</button>`}</td></tr>`).join("")}
     </tbody></table>
-    <form class="box" id="newUser"><b>➕ Add user (project manager or creative team)</b>
+    <form class="box" id="newUser"><b>➕ Add team member</b>
       <div class="two"><div><label class="f">Name</label><input type="text" name="name" required></div><div><label class="f">Email</label><input type="email" name="email" required></div></div>
-      <div class="two"><div><label class="f">Password (min 6)</label><input type="text" name="pw" required minlength="6"></div><div><label class="f">Role</label><select name="role"><option value="pm">Project manager</option><option value="creative">🎨 Creative department</option><option value="admin">Admin</option></select></div></div>
+      <div class="two"><div><label class="f">Password (min 6)</label><input type="text" name="pw" required minlength="6"></div><div><label class="f">Role</label><select name="role">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${k === "pm" ? "selected" : ""}>${r.icon} ${r.label}</option>`).join("")}</select></div></div>
       <div class="mfoot" style="margin-top:12px"><button class="btn pri">Create user</button></div>
-      <p class="hint">Send them the site link with their email and password. Creative users can only tick the 🎨 Creative Department items (Brief, Debrief, Customization). PMs tick everything else. Disabled users can't sign in; their past ticks stay.</p>
+      <p class="hint">Send them the site link with their email and password. <b>Admin & PMs</b> create events and assign tasks. <b>Creative & Designers</b> tick Brief/Debrief, <b>Purchase team</b> ticks the Purchase list, <b>Storage team</b> ticks the Storage list, <b>Office admin</b> ticks tasks given to them. Any task assigned to a person can be ticked by that person. Disabled users can't sign in; their past ticks stay.</p>
     </form>`;
   tplDraft ||= clone(S.template);
   const tplHtml = `
-    <p class="hint">The checklist every <b>new</b> event starts with. Existing events keep their own list.</p>
+    <p class="hint">The checklist every <b>new</b> event starts with. Existing events keep their own list. Columns: icon · task · section · <b>who ticks it</b> · if needed · note hint.</p>
     <div id="tplRows">${tplDraft.map((t, i) => `<div class="trow" data-i="${i}">
       <input type="text" class="emoji" data-t="icon" value="${esc(t.icon || "")}" placeholder="🙂" maxlength="4">
       <input type="text" data-t="label" value="${esc(t.label)}" placeholder="Item">
       <select data-t="group">${GROUPS.map(g => `<option value="${g.id}" ${(t.group || "other") === g.id ? "selected" : ""}>${g.icon} ${g.name}</option>`).join("")}</select>
+      <select data-t="team" title="Who ticks it">${Object.entries(TEAMS).map(([k, v]) => `<option value="${k}" ${(t.team || (t.group === "creative" ? "creative" : "pm")) === k ? "selected" : ""}>${v.icon} ${v.short || v.label}</option>`).join("")}</select>
       <label><input type="checkbox" data-t="optional" ${t.optional ? "checked" : ""}> if needed</label>
       <input type="text" class="h" data-t="hint" value="${esc(t.hint || "")}" placeholder="Note hint (optional)">
       <button class="btn sm danger" data-t="del" type="button">✕</button></div>`).join("")}</div>
@@ -862,7 +1067,7 @@ function adminPanel() {
     $("#tplAdd").onclick = () => { tplDraft.push({ label: "", group: "other", icon: "", optional: false, hint: "" }); adminPanel(); const ins = $("#tplRows").querySelectorAll('[data-t="label"]'); ins[ins.length - 1]?.focus(); };
     $("#tplReset").onclick = () => { tplDraft = clone(DEFAULT_TEMPLATE); adminPanel(); };
     $("#tplSave").onclick = async () => {
-      const items = tplDraft.map(t => ({ label: t.label.trim(), group: t.group || "other", icon: (t.icon || "").trim(), optional: !!t.optional, hint: (t.hint || "").trim() })).filter(t => t.label);
+      const items = tplDraft.map(t => ({ label: t.label.trim(), group: t.group || "other", team: t.team || (t.group === "creative" ? "creative" : "pm"), icon: (t.icon || "").trim(), optional: !!t.optional, hint: (t.hint || "").trim() })).filter(t => t.label);
       try { await store.saveTemplate(items); tplDraft = null; toast("Checklist template saved"); closeModal(); } catch (er) { toast(er.message, true); }
     };
   }
@@ -885,12 +1090,12 @@ $("#main").addEventListener("change", e => {
   const el = e.target, w = el.closest("[data-ev]"); if (!w) return;
   const evId = w.dataset.ev, iid = el.closest("[data-iid]").dataset.iid;
   if (el.dataset.act === "toggle") toggleItem(evId, iid, el.checked);
-  if (el.dataset.act === "note") { const v = el.value.trim(); store.updateEvent(evId, x => { const it = x.items.find(i => i.id === iid); if (it && canTick(it)) { it.note = v; logIt(x, `note on ${it.label}: “${v}”`); } return x; }).then(() => toast("Note saved"), er => toast(er.message, true)); }
+  if (el.dataset.act === "note") { const v = el.value.trim(); store.updateEvent(evId, x => { const it = x.items.find(i => i.id === iid); if (it && canTick(it, x)) { it.note = v; logIt(x, `note on ${it.label}: “${v}”`); } return x; }).then(() => toast("Note saved"), er => toast(er.message, true)); }
 });
 $("#main").addEventListener("click", e => {
   if (e.target.closest("[data-ev]")) { if (e.target.closest("[data-act=na],[data-act=del]")) toast("Open the event to change items"); return; }
   const o = e.target.closest("[data-open]"); if (o) return openDrawer(o.dataset.open);
-  const c = e.target.closest("[data-day]"); if (c && !isCreative()) eventForm(null, c.dataset.day);
+  const c = e.target.closest("[data-day]"); if (c && isManager()) eventForm(null, c.dataset.day);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#mshade").classList.contains("hidden")) closeModal(); else closeDrawer(); } });
 
@@ -919,10 +1124,10 @@ function explain(er) {
 function paintMe() {
   const me = store.me;
   $("#meName").textContent = me.name;
-  $("#meRole").textContent = ROLES[me.role] || "Project manager";
+  $("#meRole").textContent = ROLES[roleOf(me)].label;
   $("#meAv").textContent = initials(me.name); $("#meAv").style.background = pmColor(me.uid);
   $("#adminBtn").classList.toggle("hidden", me.role !== "admin");
-  $("#newEvent").classList.toggle("hidden", me.role === "creative");
+  $("#newEvent").classList.toggle("hidden", !["admin", "pm"].includes(roleOf(me)));
 }
 function onAuth(me, err) {
   unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = [];
