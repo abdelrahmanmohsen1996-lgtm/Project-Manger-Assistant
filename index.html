@@ -118,18 +118,32 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 /* list */
 .list{padding:8px 16px 16px}
 .lh{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;margin:14px 2px 8px}
-.row{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:64px 1fr 230px 54px;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%;margin-bottom:8px;transition:.15s}
+.row{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:64px 1fr 280px 54px;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%;margin-bottom:8px;transition:.15s}
 .row:hover{box-shadow:var(--sh);transform:translateY(-1px)}
 .date{background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:12px;text-align:center;padding:6px 0;color:var(--c)}
 .date b{display:block;font-size:20px;line-height:1}
 .date small{font-size:10px;font-weight:700;text-transform:uppercase}
 .row .t b{font-size:15px}
 .row .t div{color:var(--mut);font-size:12px;margin-top:2px}
-.gmini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.gmini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .gmini div{font-size:10px;color:var(--mut)}
 .gmini .b{height:6px;border-radius:6px;background:#e8f0ec;overflow:hidden;margin-top:3px}
 .gmini .b i{display:block;height:100%;border-radius:6px}
 .empty{color:var(--mut);text-align:center;padding:50px}
+.badge{margin-left:auto;background:var(--lime);color:#fff;border-radius:20px;font-size:11px;font-weight:700;padding:1px 8px}
+.badge:empty{display:none}
+.tasks{padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.tcard{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;overflow:hidden;background:#fff}
+.thead{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.thead:hover{background:#f8fbf9}
+.thead .t{flex:1;min-width:0}
+.thead .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thead .t div{font-size:12px;color:var(--mut)}
+.due{font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap;background:#eaf5ef;color:var(--violet)}
+.due.soon{background:var(--warnbg);color:#b77400}
+.due.late{background:var(--badbg);color:var(--bad)}
+.tcard .item{border-top:1px solid var(--line)}
+.tdone{font-size:12px;color:var(--mut);padding:8px 14px;border-top:1px solid var(--line);background:#fbfdfc}
 
 /* ring */
 .ring{position:relative;display:grid;place-items:center}
@@ -176,6 +190,12 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .item .note:hover{border-color:var(--line)}
 .item .note:focus{background:#fff;border-style:solid;color:var(--ink);box-shadow:none}
 .iacts{display:flex;gap:2px;opacity:.55;transition:.15s}
+.lock{font-size:12px;padding:4px 7px}
+.item.locked .lbl{cursor:default}
+.item.locked input[type=checkbox]:disabled{opacity:.7}
+.item.locked .note[readonly]{cursor:default}
+.item.locked .note[readonly]:hover{border-color:transparent}
+.owner{font-size:11px;font-weight:600;color:var(--g);background:color-mix(in srgb,var(--g) 12%,#fff);border-radius:20px;padding:2px 9px;margin-left:6px}
 .item:hover .iacts{opacity:1}
 .iacts button{border:0;background:none;color:var(--mut);font-size:11px;font-weight:700;padding:4px 7px;border-radius:7px}
 .iacts button:hover,.iacts button.on{background:#eaf5ef;color:var(--ink)}
@@ -197,7 +217,7 @@ details.log .av{width:20px;height:20px;border-radius:6px;font-size:9px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
 th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.trow{display:grid;grid-template-columns:52px 1fr 160px 96px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
+.trow{display:grid;grid-template-columns:52px 1fr 180px 96px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
 .trow label{font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap}
 .trow .emoji{text-align:center;padding:9px 4px}
 .hint{font-size:12px;color:var(--mut)}
@@ -253,7 +273,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
       <button class="btn pri" style="width:100%;margin-top:18px;padding:11px" type="submit">Sign in</button>
       <div style="text-align:right;margin-top:8px"><button type="button" class="btn ghost sm" id="forgot">Forgot password?</button></div>
       <div class="err" id="lErr"></div>
-      <div class="demo-note hidden" id="demoNote"><b>Demo mode</b>: Firebase isn't set up yet, so data is saved only in this browser.<br>Admin: <b>admin@demo.test</b> · PM: <b>pm@demo.test</b> (any password)</div>
+      <div class="demo-note hidden" id="demoNote"><b>Demo mode</b>: Firebase isn't set up yet, so data is saved only in this browser.<br>Admin: <b>admin@demo.test</b> · PM: <b>pm@demo.test</b> · Creative: <b>creative@demo.test</b> (any password)</div>
     </form>
   </div>
 </div>
@@ -264,6 +284,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
     <div><span class="logo-pill" data-logo></span><div class="appname">Project Manager Assistant</div></div>
     <nav class="nav">
       <div class="lbl">Views</div>
+      <button data-v="tasks">✅ My tasks <span class="badge" id="taskBadge"></span></button>
       <button data-v="cal">📅 Calendar</button>
       <button data-v="list">🗂️ Events list</button>
       <div class="lbl">Show</div>
@@ -290,7 +311,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
         <button class="navbtn" id="next">›</button>
         <h2 id="mTitle"></h2>
         <div style="flex:1"></div>
-        <div class="seg" id="viewSeg"><button data-v="cal">Calendar</button><button data-v="list">List</button></div>
+        <div class="seg" id="viewSeg"><button data-v="tasks">My tasks</button><button data-v="cal">Calendar</button><button data-v="list">List</button></div>
       </div>
       <div id="main"></div>
     </div>
@@ -323,7 +344,8 @@ const LOGO_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAggAAAC6CAYAAADL
 const GROUPS = [
   { id: "team",      name: "Team & Crew",       icon: "👥", color: "#8b5cf6" },
   { id: "logistics", name: "Logistics",         icon: "🚚", color: "#0ea5e9" },
-  { id: "content",   name: "Media & Content",   icon: "🎬", color: "#ec4899" },
+  { id: "media",     name: "Media",             icon: "📸", color: "#0d9488" },
+  { id: "creative",  name: "Creative Department", icon: "🎨", color: "#ec4899", dept: "creative" },
   { id: "finance",   name: "Finance & Closing", icon: "💰", color: "#f59e0b" },
   { id: "other",     name: "Other",             icon: "📌", color: "#14b8a6" }
 ];
@@ -338,9 +360,10 @@ const DEFAULT_TEMPLATE = [
   { label: "Purchase list",              group: "logistics", icon: "🛒" },
   { label: "Storage list",               group: "logistics", icon: "📦" },
   { label: "Tech reservation",           group: "logistics", icon: "💻", optional: true },
-  { label: "Media reservation",          group: "content",   icon: "📸" },
-  { label: "Brief slides",               group: "content",   icon: "📝" },
-  { label: "Debrief slides",             group: "content",   icon: "📊" },
+  { label: "Media reservation",          group: "media",     icon: "📸" },
+  { label: "Brief slides",               group: "creative",  icon: "📝" },
+  { label: "Debrief slides",             group: "creative",  icon: "📊" },
+  { label: "Customization",              group: "creative",  icon: "✂️", optional: true, hint: "What needs customizing? (branding, props, prints…)" },
   { label: "PRs",                        group: "finance",   icon: "🧾" },
   { label: "Financials closing",         group: "finance",   icon: "💵" },
   { label: "KPIs",                       group: "finance",   icon: "📈" }
@@ -361,7 +384,12 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const fmtStamp = ms => new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const fmtDate = s => parseD(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const makeItems = tpl => tpl.map(t => ({ id: rid(), label: t.label, group: t.group || "other", icon: t.icon || "", optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "" }));
-const grpOf = it => GROUPS.find(g => g.id === (it.group || (DEFAULT_TEMPLATE.find(t => t.label === it.label) || {}).group)) || GROUPS[GROUPS.length - 1];
+const grpOf = it => {
+  let id = it.group || (DEFAULT_TEMPLATE.find(t => t.label === it.label) || {}).group;
+  if (id === "content") id = /brief/i.test(it.label) ? "creative" : "media"; // older events
+  return GROUPS.find(g => g.id === id) || GROUPS[GROUPS.length - 1];
+};
+const ROLES = { admin: "Admin", pm: "Project manager", creative: "Creative" };
 const initials = n => (String(n || "?").trim().split(/\s+/).filter(w => /^\p{L}/u.test(w)).map(w => w[0]).slice(0, 2).join("") || "?").toUpperCase(); const _unused = n => String(n).split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
 
 function toast(msg, bad) {
@@ -404,7 +432,8 @@ function demoStore() {
     s = {
       users: [
         { uid: "u1", name: "AbdElRahman", email: "admin@demo.test", role: "admin", active: true },
-        { uid: "u2", name: "Ahmed (PM)", email: "pm@demo.test", role: "pm", active: true }
+        { uid: "u2", name: "Ahmed (PM)", email: "pm@demo.test", role: "pm", active: true },
+        { uid: "u3", name: "Nour (Creative)", email: "creative@demo.test", role: "creative", active: true }
       ],
       events: [
         { id: rid(), name: "Annual Team Building Day", client: "Demo Client A", date: d(3), pmUid: "u1", pmName: "AbdElRahman", location: "Sokhna", notes: "", items: ev1, log: [], createdBy: "u1", createdAt: Date.now() },
@@ -508,10 +537,23 @@ async function firebaseStore() {
 /* ---------------- APP ---------------- */
 let store;
 const now = new Date();
-const S = { events: [], users: [], template: DEFAULT_TEMPLATE, view: innerWidth < 760 ? "list" : "cal", month: new Date(now.getFullYear(), now.getMonth(), 1), filter: "all", q: "", openId: null };
+const S = { events: [], users: [], template: DEFAULT_TEMPLATE, view: "tasks", month: new Date(now.getFullYear(), now.getMonth(), 1), filter: "all", q: "", openId: null };
 let unsubs = [];
 
 const isAdmin = () => store.me?.role === "admin";
+const isCreative = () => store.me?.role === "creative";
+const isCreativeItem = it => grpOf(it).dept === "creative";
+// Admin: everything · Creative: only Creative Department items · PM: everything except Creative items
+const canTick = it => isAdmin() || (isCreative() ? isCreativeItem(it) : !isCreativeItem(it));
+const myItems = e => (e.items || []).filter(i => !isCreative() || isCreativeItem(i));
+// "My tasks": Creative → all Creative items on every event · PM/Admin → items they can tick on events they manage
+function myTaskEvents() {
+  const from = ymd(new Date(Date.now() - 60 * 864e5));
+  return S.events.filter(e => e.date >= from && (isCreative() || e.pmUid === store.me.uid))
+    .map(e => ({ e, open: (e.items || []).filter(i => canTick(i) && !i.done && !i.na), all: (e.items || []).filter(i => canTick(i) && !i.na) }))
+    .filter(x => x.open.length)
+    .sort((a, b) => a.e.date.localeCompare(b.e.date));
+}
 function pmColor(uid) {
   const list = S.users.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0) || String(a.uid).localeCompare(String(b.uid)));
   const i = list.findIndex(u => u.uid === uid);
@@ -521,7 +563,11 @@ function pmColor(uid) {
 }
 const avatar = (name, uid, cls = "") => `<span class="av ${cls}" style="background:${pmColor(uid)}">${esc(initials(name))}</span>`;
 
-function scoped() { return S.events.filter(e => S.filter === "all" || e.pmUid === store.me.uid || (e.items || []).some(i => i.doneByUid === store.me.uid)); }
+function scoped() {
+  return S.events.filter(e => S.filter === "all" || (isCreative()
+    ? myItems(e).some(i => (!i.done && !i.na) || i.doneByUid === store.me.uid)
+    : e.pmUid === store.me.uid || (e.items || []).some(i => i.doneByUid === store.me.uid)));
+}
 function visibleEvents() {
   const q = S.q.trim().toLowerCase();
   return scoped().filter(e => !q || (e.name + " " + e.client + " " + (e.pmName || "")).toLowerCase().includes(q))
@@ -532,12 +578,15 @@ function render() {
   const h = new Date().getHours();
   $("#hello").textContent = `${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, ${String(store.me.name).split(" ")[0]} 👋`;
   $("#todayTxt").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : (S.filter === "mine" ? "My events" : "All events");
+  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : S.view === "tasks" ? (isCreative() ? "🎨 My creative tasks" : "✅ My tasks") : (S.filter === "mine" ? "My events" : "All events");
+  const tcount = myTaskEvents().reduce((n, x) => n + x.open.length, 0);
+  $("#taskBadge").textContent = tcount || "";
   ["#prev", "#next", "#todayBtn"].forEach(s => $(s).classList.toggle("hidden", S.view !== "cal"));
   $$("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
   $$("[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === S.filter));
   renderStats(); renderLegend();
-  S.view === "cal" ? renderCal() : renderList();
+  const typing = $("#main").contains(document.activeElement) && document.activeElement.matches("input.note");
+  if (!typing) S.view === "cal" ? renderCal() : S.view === "tasks" ? renderTasks() : renderList();
   renderDrawer();
 }
 
@@ -546,24 +595,25 @@ function renderStats() {
   const in30 = ymd(new Date(Date.now() + 30 * 864e5)), in7 = ymd(new Date(Date.now() + 7 * 864e5));
   const evs = scoped();
   const upcoming = evs.filter(e => e.date >= todayK && e.date <= in30);
-  const open = evs.filter(e => e.date >= todayK).reduce((n, e) => n + (e.items || []).filter(i => !i.done && !i.na).length, 0);
-  const attention = evs.filter(e => e.date >= todayK && e.date <= in7 && progress(e.items).pct < 100).length;
+  const open = evs.filter(e => e.date >= todayK).reduce((n, e) => n + myItems(e).filter(i => !i.done && !i.na).length, 0);
+  const attention = evs.filter(e => e.date >= todayK && e.date <= in7 && myItems(e).length && progress(myItems(e)).pct < 100).length;
   const mk = S.month.getFullYear() + "-" + pad(S.month.getMonth() + 1);
-  const completed = evs.filter(e => e.date.startsWith(mk) && progress(e.items).pct >= 100).length;
+  const completed = evs.filter(e => e.date.startsWith(mk) && myItems(e).length && progress(myItems(e)).pct >= 100).length;
   const card = (ic, bg, n, t) => `<div class="stat"><div class="ic" style="background:${bg}">${ic}</div><div><b>${n}</b><small>${t}</small></div></div>`;
   $("#stats").innerHTML =
     card("📅", "linear-gradient(135deg,#034537,#00b13e)", upcoming.length, "Events in next 30 days") +
-    card("📝", "linear-gradient(135deg,#0ea5e9,#38bdf8)", open, "Open tasks (upcoming)") +
+    card(isCreative() ? "🎨" : "📝", isCreative() ? "linear-gradient(135deg,#ec4899,#f472b6)" : "linear-gradient(135deg,#0ea5e9,#38bdf8)", open, isCreative() ? "Open creative tasks" : "Open tasks (upcoming)") +
     card("⚠️", "linear-gradient(135deg,#ef4444,#ff8a3d)", attention, "This week, not ready") +
     card("🏁", "linear-gradient(135deg,#16a34a,#4ade80)", completed, "Completed this month");
 }
 function renderLegend() {
-  const pms = S.users.filter(u => u.active !== false);
-  $("#legend").innerHTML = pms.length ? `<div style="opacity:.5;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px">Project managers</div>` + pms.map(u => `<div><i style="background:${pmColor(u.uid)}"></i>${esc(u.name)}</div>`).join("") : "";
+  const act = S.users.filter(u => u.active !== false);
+  const sec = (t, list) => list.length ? `<div style="opacity:.5;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin:8px 0 4px">${t}</div>` + list.map(u => `<div><i style="background:${pmColor(u.uid)}"></i>${esc(u.name)}</div>`).join("") : "";
+  $("#legend").innerHTML = sec("Project managers", act.filter(u => u.role !== "creative")) + sec("🎨 Creative team", act.filter(u => u.role === "creative"));
 }
 
 function chip(e) {
-  const p = progress(e.items);
+  const p = progress(myItems(e));
   return `<button class="chip" style="--c:${pmColor(e.pmUid)}" data-open="${e.id}" title="${esc(e.name)} · ${esc(e.client)} · PM ${esc(e.pmName || "")}"><b>${esc(e.name)}</b><small><span>${esc(e.client)}</span><span class="pill ${p.cls}">${p.pct}%</span></small></button>`;
 }
 function renderCal() {
@@ -584,8 +634,8 @@ function renderList() {
   const evs = visibleEvents(), todayK = ymd(new Date());
   if (!evs.length) { $("#main").innerHTML = `<div class="empty">🎈 No events yet. Click <b>＋ New event</b> to add your first one.</div>`; return; }
   const row = e => {
-    const p = progress(e.items), dt = parseD(e.date), c = pmColor(e.pmUid);
-    const gm = GROUPS.filter(g => g.id !== "other").map(g => { const gp = progress((e.items || []).filter(i => grpOf(i).id === g.id)); return `<div>${g.icon} ${gp.done}/${gp.total}<div class="b"><i style="width:${gp.pct}%;background:${g.color}"></i></div></div>`; }).join("");
+    const p = progress(myItems(e)), dt = parseD(e.date), c = pmColor(e.pmUid);
+    const gm = GROUPS.filter(g => g.id !== "other" && (!isCreative() || g.dept === "creative")).map(g => { const gp = progress((e.items || []).filter(i => grpOf(i).id === g.id)); return `<div>${g.icon} ${gp.done}/${gp.total}<div class="b"><i style="width:${gp.pct}%;background:${g.color}"></i></div></div>`; }).join("");
     return `<button class="row" style="--c:${c}" data-open="${e.id}">
       <div class="date"><small>${dt.toLocaleDateString("en-GB", { month: "short" })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString("en-GB", { weekday: "short" })}</small></div>
       <div class="t"><b>${esc(e.name)}</b><div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}${e.location ? " · 📍 " + esc(e.location) : ""}</div></div>
@@ -596,13 +646,45 @@ function renderList() {
   $("#main").innerHTML = `<div class="list">${up.length ? `<div class="lh">Upcoming · ${up.length}</div>${up.map(row).join("")}` : ""}${past.length ? `<div class="lh">Past · ${past.length}</div>${past.map(row).join("")}` : ""}</div>`;
 }
 
-function itemHtml(it) {
-  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""}" data-iid="${it.id}">
-    <input type="checkbox" data-act="toggle" ${it.done ? "checked" : ""} ${it.na ? "disabled" : ""} id="c_${it.id}">
-    <label class="lbl" for="c_${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${it.optional ? `<span class="tag">if needed</span>` : ""}</label>
-    <div class="iacts"><button data-act="na" class="${it.na ? "on" : ""}" title="Mark not needed">N/A</button><button data-act="del" title="Delete item">✕</button></div>
+function renderTasks() {
+  const q = S.q.trim().toLowerCase();
+  const list = myTaskEvents().filter(x => !q || (x.e.name + " " + x.e.client).toLowerCase().includes(q));
+  if (!list.length) { $("#main").innerHTML = `<div class="empty">🎉 No open tasks. You're all caught up!${isCreative() ? "" : "<br><small>Tasks show here for events where you're the PM.</small>"}</div>`; return; }
+  const today = parseD(ymd(new Date()));
+  $("#main").innerHTML = `<div class="tasks">${list.map(({ e, open, all }) => {
+    const dt = parseD(e.date), days = Math.round((dt - today) / 864e5), c = pmColor(e.pmUid);
+    const due = days < 0 ? `<span class="due late">${-days}d ago</span>` : days === 0 ? `<span class="due late">Today</span>` : days <= 3 ? `<span class="due soon">in ${days}d</span>` : `<span class="due">in ${days}d</span>`;
+    const doneN = all.length - open.length;
+    return `<div class="tcard" style="--c:${c}">
+      <div class="thead" data-open="${e.id}"><div class="date" style="padding:6px 10px"><small>${dt.toLocaleDateString("en-GB", { month: "short" })}</small><b>${dt.getDate()}</b></div>
+        <div class="t"><b>${esc(e.name)}</b><div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}</div></div>${due}</div>
+      ${open.map(it => `<div style="--g:${grpOf(it).color}" data-ev="${e.id}">${itemHtml(it, "t_", true)}</div>`).join("")}
+      ${doneN ? `<div class="tdone">✓ ${doneN} of ${all.length} done · open the event to see them</div>` : ""}
+    </div>`;
+  }).join("")}</div>`;
+}
+
+async function toggleItem(evId, iid, checked) {
+  try {
+    await store.updateEvent(evId, x => {
+      const it = x.items.find(i => i.id === iid);
+      if (!it || !canTick(it)) throw new Error("Only the responsible team can change this item");
+      if (checked) { it.done = true; it.doneBy = store.me.name; it.doneByUid = store.me.uid; it.doneAt = Date.now(); logIt(x, `ticked: ${it.label}`); }
+      else { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; logIt(x, `unticked: ${it.label}`); }
+      return x;
+    });
+    if (checked) toast("✓ Done");
+  } catch (e) { toast(e.message, true); render(); }
+}
+
+function itemHtml(it, pre = "c_", compact = false) {
+  const ok = canTick(it);
+  return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${ok ? "" : "locked"}" data-iid="${it.id}" ${ok ? "" : `title="${isCreativeItem(it) ? "Ticked by the Creative department" : "Ticked by the project manager"}"`}>
+    <input type="checkbox" data-act="toggle" ${it.done ? "checked" : ""} ${it.na || !ok ? "disabled" : ""} id="${pre}${it.id}">
+    <label class="lbl" for="${pre}${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${it.optional ? `<span class="tag">if needed</span>` : ""}</label>
+    <div class="iacts">${compact ? "" : ok ? `<button data-act="na" class="${it.na ? "on" : ""}" title="Mark not needed">N/A</button><button data-act="del" title="Delete item">✕</button>` : `<span class="lock">🔒</span>`}</div>
     ${it.done ? `<div class="stamp">${avatar(it.doneBy, it.doneByUid)}${esc(it.doneBy)} · ${fmtStamp(it.doneAt)}</div>` : it.na ? `<div class="stamp na">Not needed</div>` : ""}
-    <input type="text" class="note" data-act="note" value="${esc(it.note)}" placeholder="${esc(it.hint || "＋ add note")}">
+    <input type="text" class="note" data-act="note" value="${esc(it.note)}" placeholder="${ok ? esc(it.hint || "＋ add note") : ""}" ${ok ? "" : "readonly"}>
   </div>`;
 }
 function renderDrawer() {
@@ -613,11 +695,12 @@ function renderDrawer() {
   dr._pending = false;
   const p = progress(ev.items), c = pmColor(ev.pmUid);
   const canDelete = isAdmin() || ev.createdBy === store.me.uid;
-  const groups = GROUPS.map(g => {
+  const order = isCreative() ? [...GROUPS.filter(g => g.dept === "creative"), ...GROUPS.filter(g => g.dept !== "creative")] : GROUPS;
+  const groups = order.map(g => {
     const its = (ev.items || []).filter(i => grpOf(i).id === g.id);
     if (!its.length) return "";
     const gp = progress(its);
-    return `<section class="grp" style="--g:${g.color}"><div class="gh"><span class="gi">${g.icon}</span><b>${g.name}</b><span class="gc">${gp.done}/${gp.total}${gp.pct >= 100 && gp.total ? " ✓" : ""}</span><div class="gbar"><i style="width:${gp.pct}%"></i></div></div>${its.map(itemHtml).join("")}</section>`;
+    return `<section class="grp" style="--g:${g.color}"><div class="gh"><span class="gi">${g.icon}</span><b>${g.name}${g.dept === "creative" ? `<span class="owner">Creative team ticks</span>` : ""}</b><span class="gc">${gp.done}/${gp.total}${gp.pct >= 100 && gp.total ? " ✓" : ""}</span><div class="gbar"><i style="width:${gp.pct}%"></i></div></div>${its.map(itemHtml).join("")}</section>`;
   }).join("");
   const log = (ev.log || []).slice().reverse().map(l => `<li>${avatar(l.by, l.uid)}<span><b>${esc(l.by)}</b> ${esc(l.what)} · ${fmtStamp(l.at)}</span></li>`).join("");
   dr.innerHTML = `
@@ -628,12 +711,12 @@ function renderDrawer() {
         <button class="x" data-act="close">✕</button>
       </div>
       <div class="meta"><span>📅 ${fmtDate(ev.date)}</span><span>👤 PM: ${esc(ev.pmName || "—")}</span>${ev.location ? `<span>📍 ${esc(ev.location)}</span>` : ""}<span>✅ ${p.done}/${p.total} done</span></div>
-      <div class="acts"><button data-act="edit">✏️ Edit event</button>${canDelete ? `<button data-act="delev">🗑️ Delete</button>` : ""}</div>
+      <div class="acts">${isCreative() ? "" : `<button data-act="edit">✏️ Edit event</button>`}${canDelete && !isCreative() ? `<button data-act="delev">🗑️ Delete</button>` : ""}</div>
     </div>
     <div class="db">
       ${ev.notes ? `<div class="dnotes">🗒️ ${esc(ev.notes)}</div>` : ""}
       ${groups || `<div class="dnotes">No checklist items. Add one below.</div>`}
-      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><select id="newGroup">${GROUPS.map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>
+      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><select id="newGroup">${GROUPS.filter(g => isAdmin() || (isCreative() ? g.dept === "creative" : g.dept !== "creative")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>
       ${log ? `<details class="log"><summary>🕓 Activity (${(ev.log || []).length})</summary><ul>${log}</ul></details>` : ""}
     </div>`;
   dr.classList.remove("hidden"); $("#shade").classList.remove("hidden");
@@ -653,18 +736,16 @@ $("#drawer").addEventListener("click", async e => {
   if (act === "close") return closeDrawer();
   if (act === "edit") return eventForm(ev);
   if (act === "delev") { if (await ask(`Delete “${ev.name}”? This can't be undone.`)) { const id = ev.id; closeDrawer(); try { await store.deleteEvent(id); toast("Event deleted"); } catch (er) { toast(er.message, true); } } return; }
+  const curIt = iid && ev.items.find(i => i.id === iid);
+  if (curIt && (act === "na" || act === "del") && !canTick(curIt)) return toast("Only the responsible team can change this item", true);
   if (act === "na") return mutate(x => { const it = x.items.find(i => i.id === iid); it.na = !it.na; if (it.na) { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; } logIt(x, `${it.na ? "marked N/A" : "re-enabled"}: ${it.label}`); });
   if (act === "del") { const it = ev.items.find(i => i.id === iid); if (await ask(`Remove “${it.label}” from this event?`)) mutate(x => { x.items = x.items.filter(i => i.id !== iid); logIt(x, `removed item: ${it.label}`); }); return; }
 });
 $("#drawer").addEventListener("change", e => {
   const el = e.target, iid = el.closest("[data-iid]")?.dataset.iid;
-  if (el.dataset.act === "toggle") {
-    mutate(x => {
-      const it = x.items.find(i => i.id === iid);
-      if (el.checked) { it.done = true; it.doneBy = store.me.name; it.doneByUid = store.me.uid; it.doneAt = Date.now(); logIt(x, `ticked: ${it.label}`); }
-      else { it.done = false; it.doneBy = ""; it.doneByUid = ""; it.doneAt = null; logIt(x, `unticked: ${it.label}`); }
-    }, el.checked ? "✓ Done" : null);
-  }
+  const evNow = S.events.find(x => x.id === S.openId), itNow = evNow && evNow.items.find(i => i.id === iid);
+  if (itNow && !canTick(itNow)) { toast("Only the responsible team can change this item", true); renderDrawer(); return; }
+  if (el.dataset.act === "toggle") toggleItem(S.openId, iid, el.checked);
   if (el.dataset.act === "note") { const v = el.value.trim(); mutate(x => { const it = x.items.find(i => i.id === iid); it.note = v; logIt(x, `note on ${it.label}: “${v}”`); }, "Note saved"); }
 });
 $("#drawer").addEventListener("focusout", () => setTimeout(() => { if ($("#drawer")._pending && !$("#drawer").contains(document.activeElement)) renderDrawer(); }, 50));
@@ -692,7 +773,7 @@ function ask(msg) {
 
 function eventForm(ev, date) {
   const editing = !!ev;
-  const pms = S.users.filter(u => u.active !== false);
+  const pms = S.users.filter(u => u.active !== false && u.role !== "creative");
   const curPm = ev?.pmUid || store.me.uid;
   openModal(`
     <h3>${editing ? "✏️ Edit event" : "✨ New event"}</h3>
@@ -734,14 +815,14 @@ function adminPanel() {
     ${S.users.slice().sort((a, b) => a.name.localeCompare(b.name)).map(u => `<tr data-uid="${u.uid}">
       <td>${avatar(u.name, u.uid)}</td>
       <td><input type="text" data-u="name" value="${esc(u.name)}"></td><td>${esc(u.email)}</td>
-      <td><select data-u="role" ${u.uid === store.me.uid ? "disabled" : ""}><option value="pm" ${u.role !== "admin" ? "selected" : ""}>PM</option><option value="admin" ${u.role === "admin" ? "selected" : ""}>Admin</option></select></td>
+      <td><select data-u="role" ${u.uid === store.me.uid ? "disabled" : ""}>${Object.entries({ pm: "PM", creative: "🎨 Creative", admin: "Admin" }).map(([k, v]) => `<option value="${k}" ${(u.role || "pm") === k ? "selected" : ""}>${v}</option>`).join("")}</select></td>
       <td>${u.uid === store.me.uid ? "You" : `<button class="btn sm ${u.active === false ? "" : "danger"}" data-u="active">${u.active === false ? "Enable" : "Disable"}</button>`}</td></tr>`).join("")}
     </tbody></table>
-    <form class="box" id="newUser"><b>➕ Add project manager</b>
+    <form class="box" id="newUser"><b>➕ Add user (project manager or creative team)</b>
       <div class="two"><div><label class="f">Name</label><input type="text" name="name" required></div><div><label class="f">Email</label><input type="email" name="email" required></div></div>
-      <div class="two"><div><label class="f">Password (min 6)</label><input type="text" name="pw" required minlength="6"></div><div><label class="f">Role</label><select name="role"><option value="pm">PM</option><option value="admin">Admin</option></select></div></div>
+      <div class="two"><div><label class="f">Password (min 6)</label><input type="text" name="pw" required minlength="6"></div><div><label class="f">Role</label><select name="role"><option value="pm">Project manager</option><option value="creative">🎨 Creative department</option><option value="admin">Admin</option></select></div></div>
       <div class="mfoot" style="margin-top:12px"><button class="btn pri">Create user</button></div>
-      <p class="hint">Send the PM the site link with their email and password. Disabled users can't sign in; their past ticks stay.</p>
+      <p class="hint">Send them the site link with their email and password. Creative users can only tick the 🎨 Creative Department items (Brief, Debrief, Customization). PMs tick everything else. Disabled users can't sign in; their past ticks stay.</p>
     </form>`;
   tplDraft ||= clone(S.template);
   const tplHtml = `
@@ -800,9 +881,16 @@ $("#search").oninput = e => { S.q = e.target.value; if (S.q && S.view === "cal")
 $("#newEvent").onclick = () => eventForm(null);
 $("#adminBtn").onclick = () => { adminTab = "users"; tplDraft = null; adminPanel(); };
 $("#logout").onclick = () => store.signOut();
+$("#main").addEventListener("change", e => {
+  const el = e.target, w = el.closest("[data-ev]"); if (!w) return;
+  const evId = w.dataset.ev, iid = el.closest("[data-iid]").dataset.iid;
+  if (el.dataset.act === "toggle") toggleItem(evId, iid, el.checked);
+  if (el.dataset.act === "note") { const v = el.value.trim(); store.updateEvent(evId, x => { const it = x.items.find(i => i.id === iid); if (it && canTick(it)) { it.note = v; logIt(x, `note on ${it.label}: “${v}”`); } return x; }).then(() => toast("Note saved"), er => toast(er.message, true)); }
+});
 $("#main").addEventListener("click", e => {
+  if (e.target.closest("[data-ev]")) { if (e.target.closest("[data-act=na],[data-act=del]")) toast("Open the event to change items"); return; }
   const o = e.target.closest("[data-open]"); if (o) return openDrawer(o.dataset.open);
-  const c = e.target.closest("[data-day]"); if (c) eventForm(null, c.dataset.day);
+  const c = e.target.closest("[data-day]"); if (c && !isCreative()) eventForm(null, c.dataset.day);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#mshade").classList.contains("hidden")) closeModal(); else closeDrawer(); } });
 
@@ -831,9 +919,10 @@ function explain(er) {
 function paintMe() {
   const me = store.me;
   $("#meName").textContent = me.name;
-  $("#meRole").textContent = me.role === "admin" ? "Admin" : "Project manager";
+  $("#meRole").textContent = ROLES[me.role] || "Project manager";
   $("#meAv").textContent = initials(me.name); $("#meAv").style.background = pmColor(me.uid);
   $("#adminBtn").classList.toggle("hidden", me.role !== "admin");
+  $("#newEvent").classList.toggle("hidden", me.role === "creative");
 }
 function onAuth(me, err) {
   unsubs.forEach(u => { try { u(); } catch (e) {} }); unsubs = [];
