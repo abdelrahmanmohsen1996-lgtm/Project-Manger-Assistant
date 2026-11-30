@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().active == true;
+    }
+    function isAdmin() { return isMember() && profile().role == 'admin'; }
+
+    // Team accounts. Only Admin can add / edit users.
+    // CHANGE the email below to the same ADMIN_EMAIL you put in index.html
+    match /users/{uid} {
+      allow read: if isMember() || (signedIn() && request.auth.uid == uid);
+      allow create: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.auth.token.email == 'admin@logic.com'
+            && request.resource.data.role == 'admin');
+      allow update, delete: if isAdmin();
+    }
+
+    // Events + checklists: every active team member can view and tick.
+    // Only Admin or the person who created the event can delete it.
+    match /events/{eventId} {
+      allow read, create, update: if isMember();
+      allow delete: if isAdmin() || (isMember() && resource.data.createdBy == request.auth.uid);
+    }
+
+    // Default checklist template: everyone reads, Admin edits.
+    match /settings/{docId} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+  }
+}
