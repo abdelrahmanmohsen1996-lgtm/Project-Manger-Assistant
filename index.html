@@ -54,7 +54,7 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 
 /* shell */
 #app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.side{background:var(--navy);background-image:linear-gradient(180deg,#023a2e 0%,#034537 55%,#07563f 100%);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.side{background:var(--navy);background-image:linear-gradient(180deg,#023a2e 0%,#034537 55%,#07563f 100%);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav .lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.5;margin:6px 10px}
 .nav button{border:0;background:transparent;color:#cfe6dc;text-align:left;padding:10px 12px;border-radius:12px;font-weight:500;display:flex;gap:10px;align-items:center}
@@ -310,6 +310,37 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
 .gamehead{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;border-top:2px solid color-mix(in srgb,var(--g) 30%,#fff);background:color-mix(in srgb,var(--g) 6%,#fff);flex-wrap:wrap}
 .gamehead b{font-size:13px}
 .gamehead span{font-size:11px;color:var(--mut);margin-right:auto}
+.sttools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sttools label{display:flex;gap:6px;align-items:center;font-weight:600;font-size:13px;cursor:pointer}
+.sttools .hint{margin-inline-end:auto}
+.stlist{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.stcard{border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;background:#fff;overflow:hidden}
+.stcard.open{box-shadow:var(--sh)}
+.sthead{display:grid;grid-template-columns:64px 1fr auto 20px;gap:14px;align-items:center;padding:12px 14px;cursor:pointer}
+.sthead:hover{background:#f8fbf9}
+.sthead .t b{font-size:16px}
+.sthead .t div{color:var(--mut);font-size:12px;margin-top:2px}
+.stgl{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.stgl span{background:#e0f2fe;color:#0369a1;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:600}
+.stside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:150px}
+.stprog{width:150px}.stprog .bar{width:100%}.stprog small{font-size:11px;color:var(--mut)}
+.stchev{color:var(--mut);font-size:14px}
+.stbody{border-top:1px solid var(--line);padding:6px 0 0}
+.stgame{margin:0 14px 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stgh{display:flex;gap:10px;align-items:center;background:#f0f9ff;padding:8px 12px}
+.stgh span{font-size:11px;color:var(--mut)}
+.okc{background:var(--ok);color:#fff!important;border-radius:20px;padding:0 7px}
+.strow{display:grid;grid-template-columns:26px 1fr 70px 38px;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.strow input[type=checkbox]{appearance:none;width:22px;height:22px;border:2px solid #c7dccf;border-radius:7px;margin:0;cursor:pointer;display:grid;place-items:center;background:#fff}
+.strow input[type=checkbox]:checked{background:#0ea5e9;border-color:#0ea5e9}
+.strow input[type=checkbox]:checked::after{content:"✓";color:#fff;font-weight:800;font-size:13px}
+.strow.done .stname{color:var(--mut);text-decoration:line-through}
+.stn{font-size:14px;display:flex;flex-direction:column;gap:2px}
+.stn small{font-size:11px;color:var(--mut);text-decoration:none}
+.stn .cf{width:fit-content}
+.stdone{color:var(--ok)!important;font-weight:600}
+.stq{text-align:center;font-weight:700;padding:6px!important}
+.stfoot{display:flex;gap:8px;padding:6px 14px 14px;flex-wrap:wrap}
 .lcm{border:0;background:#f2f7f4;border-radius:8px;padding:4px 6px;font-size:13px;position:relative;color:var(--mut)}
 .lcm small{font-size:10px;font-weight:700;margin-inline-start:2px}
 .lcm:hover{background:#e3f1e8}
@@ -405,6 +436,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
   .trow{grid-template-columns:52px 1fr 34px}.trow select,.trow label,.trow .h{grid-column:2/3}
   .additem{grid-template-columns:1fr}
   .cform{grid-template-columns:1fr}
+  .sthead{grid-template-columns:56px 1fr 18px}.stside{grid-column:1/-1;flex-direction:row;align-items:center;min-width:0}.stprog{width:auto;flex:1}
   .lhead{display:none}
   .lrow,.lrow.p{grid-template-columns:24px 1fr 50px 34px 28px}.lrow input[data-lf=note],.lrow input[data-lf=cost]{grid-column:2/4}
   .laddrow,.laddrow.p{grid-template-columns:1fr 1fr}.laddrow span{display:none}
@@ -451,6 +483,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
     <nav class="nav">
       <div class="lbl">Views</div>
       <button data-v="tasks">✅ My tasks <span class="badge" id="taskBadge"></span></button>
+      <button data-v="storage">📦 Storage prep <span class="badge" id="stBadge"></span></button>
       <button data-v="cal">📅 Calendar</button>
       <button data-v="list">🗂️ Events list</button>
       <div class="lbl">Show</div>
@@ -482,7 +515,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
         <button class="navbtn" id="next">›</button>
         <h2 id="mTitle"></h2>
         <div style="flex:1"></div>
-        <div class="seg" id="viewSeg"><button data-v="tasks">My tasks</button><button data-v="cal">Calendar</button><button data-v="list">List</button></div>
+        <div class="seg" id="viewSeg"><button data-v="tasks">My tasks</button><button data-v="storage">Storage</button><button data-v="cal">Calendar</button><button data-v="list">List</button></div>
       </div>
       <div id="main"></div>
     </div>
@@ -644,6 +677,10 @@ const AR = {
   "Event": "الفعالية", "Client": "العميل",
   "Needs maintenance": "محتاج صيانة", "Missing": "ناقص / مفقود", "Damaged": "تالف", "Fixed / OK": "اتصلح / تمام", "Comments / status": "تعليقات / حالة",
   "No comments yet.": "مفيش تعليقات لسه.", "Write a comment (e.g. broken leg, 2 pieces missing)…": "اكتب تعليق (مثلًا: رجل مكسورة، ناقص قطعتين)…",
+  "Storage prep": "تجهيز المخزن", "Show only items not packed": "اعرض الأصناف اللي لسه متجهزتش بس", "Open all": "افتح الكل", "Close all": "اقفل الكل",
+  "No upcoming events.": "مفيش فعاليات قادمة.", "No storage list yet.": "لسه مفيش قائمة مخزن.", "Open the event and add games": "افتح الفعالية وأضف الألعاب",
+  "The project manager adds the games.": "مدير المشروع بيضيف الألعاب.", "Everything is packed.": "كله اتجهّز.", "Open event": "افتح الفعالية",
+  "Export (sorted by game)": "تصدير (مترتب حسب اللعبة)", "yesterday": "امبارح", "✓ Packed": "✓ اتجهّز",
   "Comment saved": "التعليق اتحفظ", "Comment saved · PM notified": "التعليق اتحفظ · مدير المشروع وصله إشعار", "Write a comment first": "اكتب التعليق الأول"
 };
 const AR_RX = [
@@ -660,6 +697,7 @@ const AR_RX = [
   [/^(\d+) items? need attention:$/, (m, n) => `${n} صنف محتاج متابعة:`],
   [/^(🔧|❌|⚠️|📝|✅) (Needs maintenance|Missing|Damaged|Note|Fixed \/ OK): (.+)$/, (m, i, l, x) => `${i} ${AR[l] || "ملاحظة"}: ${x}`],
   [/^(Needs maintenance|Missing|Damaged|Note|Fixed \/ OK): (.+)$/, (m, l, x) => `${AR[l] || "ملاحظة"}: ${x}`],
+  [/^(\d+) upcoming events$/, (m, n) => `${n} فعالية قادمة`], [/^packed: (.+)$/, (m, x) => `جهّز: ${x}`], [/^un-packed: (.+)$/, (m, x) => `شال التجهيز: ${x}`],
   [/^Found (\d+) games \((\d+) items\)\. Games with the same name will be REPLACED, new ones added\. Continue\?$/, (m, a, b) => `لقينا ${a} لعبة (${b} صنف). الألعاب اللي بنفس الاسم هتتستبدل، والجديدة هتتضاف. نكمّل؟`],
   [/^(\d+) games loaded\. Press Save to keep them\.$/, (m, n) => `اتحمّل ${n} لعبة. اضغط «حفظ» علشان تتحفظ.`],
   [/^✓ Games library saved \((\d+) games\)$/, (m, n) => `✓ مكتبة الألعاب اتحفظت (${n} لعبة)`],
@@ -1005,15 +1043,16 @@ function render() {
   const h = new Date().getHours();
   $("#hello").textContent = `${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, ${String(store.me.name).split(" ")[0]} 👋`;
   $("#todayTxt").textContent = new Date().toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString(LOC, { month: "long", year: "numeric" }) : S.view === "tasks" ? (isStaff() ? `${ROLES[roleOf(store.me)].icon} My tasks · ${ROLES[roleOf(store.me)].label}` : "✅ My tasks") : (S.filter === "mine" ? "My events" : "All events");
+  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString(LOC, { month: "long", year: "numeric" }) : S.view === "storage" ? "📦 Storage prep" : S.view === "tasks" ? (isStaff() ? `${ROLES[roleOf(store.me)].icon} My tasks · ${ROLES[roleOf(store.me)].label}` : "✅ My tasks") : (S.filter === "mine" ? "My events" : "All events");
   const tcount = myTaskEvents().reduce((n, x) => n + x.open.length, 0);
   $("#taskBadge").textContent = tcount || "";
+  $("#stBadge").textContent = stEvents().filter(e => (e.storage || []).some(r => !r.done) && daysTo(e.date) <= 7).length || "";
   ["#prev", "#next", "#todayBtn"].forEach(s => $(s).classList.toggle("hidden", S.view !== "cal"));
   $$("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
   $$("[data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === S.filter));
   renderAlerts(); renderStats(); renderLegend(); renderBell();
-  const typing = $("#main").contains(document.activeElement) && document.activeElement.matches("input.note");
-  if (!typing) S.view === "cal" ? renderCal() : S.view === "tasks" ? renderTasks() : renderList();
+  const typing = $("#main").contains(document.activeElement) && document.activeElement.matches("input.note, input.stq");
+  if (!typing) S.view === "cal" ? renderCal() : S.view === "tasks" ? renderTasks() : S.view === "storage" ? renderStorage() : renderList();
   renderDrawer();
 }
 
@@ -1139,6 +1178,67 @@ async function toggleItem(evId, iid, checked) {
     if (checked) toast("✓ Done");
   } catch (e) { toast(e.message, true); render(); }
 }
+
+/* ---------- 📦 Storage prep page ---------- */
+const stEvents = () => S.events.filter(e => daysTo(e.date) >= -1).sort((a, b) => a.date.localeCompare(b.date));
+function renderStorage() {
+  const q = S.q.trim().toLowerCase(), ed = canEditList("storage"), only = !!S.stOnly;
+  S.stOpen ||= new Set(stEvents().filter(e => daysTo(e.date) <= 7).map(e => e.id));
+  const evs = stEvents().filter(e => !q || (e.name + " " + e.client + " " + (e.storage || []).map(r => r.name + " " + (r.game || "")).join(" ")).toLowerCase().includes(q));
+  const head = `<div class="sttools"><label><input type="checkbox" id="stOnly" ${only ? "checked" : ""}> Show only items not packed</label><span class="hint">${evs.length} upcoming events</span>
+    <button type="button" class="btn sm" data-st="expand">▾ Open all</button><button type="button" class="btn sm" data-st="collapse">▸ Close all</button></div>`;
+  if (!evs.length) { $("#main").innerHTML = head + `<div class="empty">📦 No upcoming events.</div>`; return; }
+  $("#main").innerHTML = head + `<div class="stlist">${evs.map(e => {
+    const L = e.storage || [], done = L.filter(r => r.done).length, n = daysTo(e.date), open = S.stOpen.has(e.id);
+    const flagged = L.filter(r => FLAGS[r.flag]?.alert).length, c = pmColor(e.pmUid), dt = parseD(e.date);
+    const due = n < 0 ? `<span class="due late">yesterday</span>` : n === 0 ? `<span class="due late">TODAY</span>` : n <= 3 ? `<span class="due soon">in ${n} days</span>` : `<span class="due">in ${n} days</span>`;
+    const games = [...new Set(L.map(r => r.game || ""))].sort((a, b) => (a === "") - (b === ""));
+    const body = !L.length ? `<div class="lempty">No storage list yet.${isManager() ? ` <button type="button" class="mchip lnk" data-st="openev">Open the event and add games</button>` : " The project manager adds the games."}</div>`
+      : games.map(g => { const gr = L.filter(r => (r.game || "") === g), gd = gr.filter(r => r.done).length, show = only ? gr.filter(r => !r.done) : gr;
+        if (!show.length) return "";
+        return `<div class="stgame"><div class="stgh"><b>${g ? "🎲 " + esc(g) : "📦 Other items"}</b><span>${gd}/${gr.length} packed</span>${gd === gr.length ? "<span class=\"okc\">✓</span>" : ""}</div>
+          ${show.map(r => `<div class="strow ${r.done ? "done" : ""}" data-lid="${r.id}">
+            <input type="checkbox" data-sact="pack" ${r.done ? "checked" : ""} ${ed ? "" : "disabled"}>
+            <span class="stn"><span class="stname">${esc(r.name)}</span>${r.note ? `<small>${esc(r.note)}</small>` : ""}${r.flag && FLAGS[r.flag] ? `<span class="cf f-${r.flag}">${FLAGS[r.flag].icon} ${FLAGS[r.flag].label}</span>` : ""}${r.done ? `<small class="stdone">✓ ${esc(r.doneBy)} · ${fmtStamp(r.doneAt)}</small>` : ""}</span>
+            ${ed ? `<input type="text" inputmode="decimal" class="stq" data-sf="qty" value="${esc(r.qty)}">` : `<b class="stq">${esc(r.qty)}</b>`}
+            <button type="button" class="lcm ${r.flag ? "f-" + r.flag : ""}" data-st="cmt" title="Comments / status">💬${(r.comments || []).length ? `<small>${r.comments.length}</small>` : ""}</button>
+          </div>`).join("")}</div>`; }).join("") || `<div class="lempty">✓ Everything is packed.</div>`;
+    return `<div class="stcard ${open ? "open" : ""}" data-ev="${e.id}" style="--c:${c}">
+      <div class="sthead" data-st="tog">
+        <div class="date"><small>${dt.toLocaleDateString(LOC, { month: "short" })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString(LOC, { weekday: "short" })}</small></div>
+        <div class="t"><b>${esc(e.name)}</b><div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}${e.pax ? ` · 👥 ${e.pax}` : ""}${e.teams ? ` · 🏳️ ${e.teams}` : ""}${e.location ? ` · 📍 ${esc(e.location)}` : ""}</div>
+          <div class="stgl">${games.filter(Boolean).map(g => `<span>🎲 ${esc(g)}</span>`).join("")}</div></div>
+        <div class="stside">${due}${flagged ? `<span class="tflag">⚠️ ${flagged}</span>` : ""}
+          <div class="stprog"><div class="bar"><i class="${L.length && done === L.length ? "full" : done ? "mid" : ""}" style="width:${L.length ? Math.round(done / L.length * 100) : 0}%"></i></div><small>${done}/${L.length} packed</small></div></div>
+        <span class="stchev">${open ? "▾" : "▸"}</span>
+      </div>
+      ${open ? `<div class="stbody">${body}<div class="stfoot"><button type="button" class="btn sm" data-st="openev">Open event</button>${L.length ? `<button type="button" class="btn sm" data-st="csv">⬇ Export (sorted by game)</button>` : ""}</div></div>` : ""}
+    </div>`; }).join("")}</div>`;
+  $("#stOnly").onchange = e => { S.stOnly = e.target.checked; renderStorage(); };
+}
+$("#main").addEventListener("click", e => {
+  const b = e.target.closest("[data-st]"); if (!b || S.view !== "storage") return;
+  e.stopPropagation();
+  const act = b.dataset.st;
+  if (act === "expand") { stEvents().forEach(x => S.stOpen.add(x.id)); return renderStorage(); }
+  if (act === "collapse") { S.stOpen.clear(); return renderStorage(); }
+  const card = b.closest("[data-ev]"); if (!card) return;
+  const id = card.dataset.ev, ev = S.events.find(x => x.id === id);
+  if (act === "tog") { S.stOpen.has(id) ? S.stOpen.delete(id) : S.stOpen.add(id); return renderStorage(); }
+  if (act === "openev") { openDrawer(id); S.tab = "storage"; return renderDrawer(); }
+  if (act === "csv") return exportList(ev, "storage");
+  if (act === "cmt") { const lid = b.closest("[data-lid]").dataset.lid; openDrawer(id); S.tab = "storage"; S.cmtOpen = lid; renderDrawer(); setTimeout(() => { const row = $(`#drawer [data-lid="${lid}"]`); row?.scrollIntoView({ block: "center" }); $("#drawer .cform input[name=text]")?.focus(); }, 60); }
+}, true);
+$("#main").addEventListener("change", e => {
+  if (S.view !== "storage") return;
+  const el = e.target, card = el.closest("[data-ev]"), row = el.closest("[data-lid]"); if (!card || !row || !canEditList("storage")) return;
+  const id = card.dataset.ev, lid = row.dataset.lid;
+  if (el.dataset.sact === "pack") {
+    store.updateEvent(id, x => { const r = (x.storage || []).find(r => r.id === lid); if (r) { r.done = el.checked; r.doneBy = el.checked ? store.me.name : ""; r.doneByUid = el.checked ? store.me.uid : ""; r.doneAt = el.checked ? Date.now() : null; logIt(x, `${el.checked ? "packed" : "un-packed"}: ${r.name}`); } return x; })
+      .then(() => el.checked && toast("✓ Packed"), er => toast(er.message, true));
+  }
+  if (el.dataset.sf === "qty") { const v = el.value.trim(); store.updateEvent(id, x => { const r = (x.storage || []).find(r => r.id === lid); if (r) r.qty = v; return x; }).then(() => toast("Saved"), er => toast(er.message, true)); }
+}, true);
 
 function itemHtml(it, pre = "c_", compact = false, ev = null) {
   const ok = canTick(it, ev), ed = canEditItem(it, ev);
@@ -1286,6 +1386,14 @@ async function importExcel(file, evId) {
     toast(`✓ ${total} items added`);
   } catch (e) { toast("Couldn't read the file: " + e.message, true); }
 }
+function exportList(ev, kind) {
+    const isP = kind === "purchase", L = (ev[kind] || []).slice().sort((x, y) => isP ? 0 : (x.game || "\uffff").localeCompare(y.game || "\uffff"));
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = [...(isP ? [] : ["Game"]), "Item", "Qty", ...(isP ? ["Unit cost", "Line total"] : []), "Note", LISTS[kind].done, "By", "Date", "Status", "Last comment"];
+    const lines = L.map(r => [...(isP ? [] : [r.game || ""]), r.name, r.qty, ...(isP ? [r.cost, (Number(r.qty) || 0) * (Number(r.cost) || 0)] : []), r.note, r.done ? "Yes" : "No", r.doneBy, r.doneAt ? fmtStamp(r.doneAt) : "", r.flag && FLAGS[r.flag] ? FLAGS[r.flag].label : "", (() => { const c = (r.comments || []).slice(-1)[0]; return c ? `${c.text} (${c.by}, ${fmtStamp(c.at)})` : ""; })()].map(q).join(","));
+    const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${ev.name} - ${LISTS[kind].title}.csv`.replace(/[\\/:*?"<>|]/g, "-"); a.click();
+}
 function newRow(o) { return { id: rid(), name: (o.name || "").trim(), qty: (o.qty || "").toString().trim(), cost: (o.cost || "").toString().trim(), note: (o.note || "").trim(), done: false, doneBy: "", doneByUid: "", doneAt: null }; }
 
 function renderDrawer() {
@@ -1363,15 +1471,7 @@ $("#drawer").addEventListener("click", async e => {
   if (act === "ldel" && kind) { const lid = b.closest("[data-lid]").dataset.lid; return mutate(x => { const r = (x[kind] || []).find(r => r.id === lid); x[kind] = (x[kind] || []).filter(r => r.id !== lid); logIt(x, `removed from ${LISTS[kind].title.toLowerCase()}: ${r ? r.name : ""}`); }); }
   if (act === "ltemplate") return downloadTemplate();
   if (act === "lupload") { const f = document.createElement("input"); f.type = "file"; f.accept = ".xlsx,.xls,.csv"; f.onchange = () => f.files[0] && importExcel(f.files[0], ev.id); f.click(); return; }
-  if (act === "lcsv" && kind) {
-    const isP = kind === "purchase", L = ev[kind] || [];
-    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const head = [...(isP ? [] : ["Game"]), "Item", "Qty", ...(isP ? ["Unit cost", "Line total"] : []), "Note", LISTS[kind].done, "By", "Date", "Status", "Last comment"];
-    const lines = L.map(r => [...(isP ? [] : [r.game || ""]), r.name, r.qty, ...(isP ? [r.cost, (Number(r.qty) || 0) * (Number(r.cost) || 0)] : []), r.note, r.done ? "Yes" : "No", r.doneBy, r.doneAt ? fmtStamp(r.doneAt) : "", r.flag && FLAGS[r.flag] ? FLAGS[r.flag].label : "", (() => { const c = (r.comments || []).slice(-1)[0]; return c ? `${c.text} (${c.by}, ${fmtStamp(c.at)})` : ""; })()].map(q).join(","));
-    const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${ev.name} - ${LISTS[kind].title}.csv`.replace(/[\\/:*?"<>|]/g, "-"); a.click();
-    return;
-  }
+  if (act === "lcsv" && kind) return exportList(ev, kind);
   if (act === "edit") return eventForm(ev);
   if (act === "delev") { if (await ask(`Delete “${ev.name}”? This can't be undone.`)) { const id = ev.id; closeDrawer(); try { await store.deleteEvent(id); toast("Event deleted"); } catch (er) { toast(er.message, true); } } return; }
   const curIt = iid && ev.items.find(i => i.id === iid);
@@ -1721,8 +1821,8 @@ $("#libBtn").onclick = () => { gamesDraft = null; gamesDirty = false; gamesPanel
 $("#tplBtn").onclick = () => { adminTab = "tpl"; tplDraft = null; adminPanel(); };
 $("#logout").onclick = () => store.signOut();
 $("#main").addEventListener("change", e => {
-  const el = e.target, w = el.closest("[data-ev]"); if (!w) return;
-  const evId = w.dataset.ev, iid = el.closest("[data-iid]").dataset.iid;
+  const el = e.target, w = el.closest("[data-ev]"), iw = el.closest("[data-iid]"); if (!w || !iw || S.view === "storage") return;
+  const evId = w.dataset.ev, iid = iw.dataset.iid;
   if (el.dataset.act === "toggle") toggleItem(evId, iid, el.checked);
   if (el.dataset.act === "note") { const v = el.value.trim(); store.updateEvent(evId, x => { const it = x.items.find(i => i.id === iid); if (it && canTick(it, x)) { it.note = v; logIt(x, `note on ${it.label}: “${v}”`); } return x; }).then(() => toast("Note saved"), er => toast(er.message, true)); }
 });
@@ -1775,7 +1875,7 @@ function onAuth(me, err) {
     return;
   }
   $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
-  S.view = "tasks"; S.filter = "all"; S.q = ""; $("#search").value = "";
+  S.view = myTeam() === "storage" ? "storage" : "tasks"; S.filter = "all"; S.q = ""; $("#search").value = "";
   paintMe();
   unsubs.push(store.onEvents(evs => { S.events = evs; render(); }));
   unsubs.push(store.onUsers(us => {
