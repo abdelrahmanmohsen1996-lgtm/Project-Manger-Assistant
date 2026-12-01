@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Manager Assistant · LOGIC Events</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#12302a;--mut:#6f8279;--line:#e4eee8;--bg:#f3f8f5;--card:#fff;
@@ -262,8 +262,10 @@ label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12p
 .dtabs button.on{color:var(--violet);box-shadow:inset 0 -3px 0 var(--lime)}
 .lst .ltotal{padding:0 14px 8px;font-size:13px;color:var(--mut)}
 .lst .ltotal b{color:#c2410c}
-.lhead,.lrow,.laddrow{display:grid;grid-template-columns:24px 1fr 60px 1fr 28px;gap:6px;align-items:center;padding:6px 14px}
-.lhead.p,.lrow.p,.laddrow.p{grid-template-columns:24px 1fr 56px 78px 1fr 28px}
+.lhead,.lrow{display:grid;grid-template-columns:24px 1fr 60px 1fr 34px 28px;gap:6px;align-items:center;padding:6px 14px}
+.lhead.p,.lrow.p{grid-template-columns:24px 1fr 56px 78px 1fr 34px 28px}
+.laddrow{display:grid;grid-template-columns:24px 1fr 60px 1fr 28px;gap:6px;align-items:center;padding:6px 14px}
+.laddrow.p{grid-template-columns:24px 1fr 56px 78px 1fr 28px}
 .laddrow{grid-template-columns:24px 1fr 60px 1fr auto}
 .laddrow.p{grid-template-columns:24px 1fr 56px 78px 1fr auto}
 .lhead{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;border-top:1px solid var(--line)}
@@ -305,6 +307,48 @@ details.log .av{width:20px;height:20px;border-radius:6px;font-size:9px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
 th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.gamehead{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;border-top:2px solid color-mix(in srgb,var(--g) 30%,#fff);background:color-mix(in srgb,var(--g) 6%,#fff);flex-wrap:wrap}
+.gamehead b{font-size:13px}
+.gamehead span{font-size:11px;color:var(--mut);margin-right:auto}
+.lcm{border:0;background:#f2f7f4;border-radius:8px;padding:4px 6px;font-size:13px;position:relative;color:var(--mut)}
+.lcm small{font-size:10px;font-weight:700;margin-inline-start:2px}
+.lcm:hover{background:#e3f1e8}
+.lcm.f-maint,.lcm.f-damaged{background:#fff4e5}
+.lcm.f-missing{background:var(--badbg)}
+.lflag{grid-column:2/-1;font-size:12px;border-radius:8px;padding:4px 9px;margin-top:2px}
+.lflag.f-maint,.cf.f-maint{background:#fff4e5;color:#c2410c}
+.lflag.f-damaged,.cf.f-damaged{background:#fef3c7;color:#a16207}
+.lflag.f-missing,.cf.f-missing{background:var(--badbg);color:#b91c1c}
+.lflag.f-note,.cf.f-note{background:#eef2ff;color:#4338ca}
+.cf.f-ok{background:var(--okbg);color:var(--ok)}
+.cf{border-radius:20px;padding:1px 8px;font-size:11px;font-weight:600;display:inline-block;margin:1px 0}
+.lcpanel{grid-column:1/-1;background:#f9fbfa;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:4px}
+.clist{list-style:none;margin:0 0 8px;padding:0}
+.clist li{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.clist li small{display:block;color:var(--mut);font-size:11px}
+.clist .av{width:22px;height:22px;border-radius:7px;font-size:9px}
+.cform{display:grid;grid-template-columns:170px 1fr auto;gap:6px}
+.cform select,.cform input{padding:6px 8px;font-size:13px}
+.lalert{margin:0 14px 10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;font-size:12px;color:#9a3412;line-height:1.9}
+.tflag{background:#fff4e5!important;color:#c2410c}
+.lper{grid-column:2/-1;font-size:11px;color:#0369a1;margin-top:-2px}
+.paxbar{padding:0 14px 8px;font-size:12px;color:var(--mut)}
+.paxbar b{color:var(--ink)}
+.addgame{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 14px 12px}
+.addgame select{width:auto;min-width:240px;padding:6px 10px;font-size:13px}
+.laddrow.s{grid-template-columns:24px 120px 1fr 60px 1fr auto}
+.gamepick{display:flex;flex-wrap:wrap;gap:6px}
+.gamepick label{background:#f2f7f4;border-radius:20px;padding:5px 12px;font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.gltools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.glgame{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.glgame.open{border-color:#9fd3b8;box-shadow:var(--sh)}
+.glhead{display:grid;grid-template-columns:30px 1fr auto auto;gap:8px;align-items:center;padding:8px 10px;background:#f7fbf9}
+.glhead input{font-weight:600}
+.gltog{border:0;background:none;font-size:14px}
+.glitems{padding:8px 10px 12px}
+.glrow{display:grid;grid-template-columns:1fr 70px 150px 1fr 28px;gap:6px;align-items:center;margin-bottom:5px}
+.glrow.h{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.glrow input,.glrow select{padding:6px 8px;font-size:13px}
 .tplhint{font-size:12px;color:var(--mut);margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rnb{font-size:13px!important}
 .tplbar{position:sticky;bottom:-22px;background:#fff;box-shadow:0 -10px 14px -6px rgba(3,69,55,.12);z-index:2;padding-bottom:14px!important;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 4px;margin-top:8px;border-top:1px solid var(--line)}
@@ -319,6 +363,27 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
 .hint{font-size:12px;color:var(--mut)}
 .box{background:#f7fbf9;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px}
 
+/* ---------- RTL / Arabic ---------- */
+.langbtn{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600}
+.langbtn:hover{background:rgba(255,255,255,.18)}
+[dir=rtl] body{font-family:Cairo,Poppins,system-ui,sans-serif}
+[dir=rtl] .nav button,[dir=rtl] .row,[dir=rtl] .chip,[dir=rtl] .nrow,[dir=rtl] .arow{text-align:right}
+[dir=rtl] .nav button.on{box-shadow:inset -3px 0 0 var(--lime)}
+[dir=rtl] .chip{border-left:0;border-right:4px solid var(--c)}
+[dir=rtl] .row{border-left:1px solid var(--line);border-right:5px solid var(--c)}
+[dir=rtl] #drawer{right:auto;left:0;box-shadow:10px 0 40px rgba(2,40,32,.2)}
+[dir=rtl] .me button{margin-left:0;margin-right:auto}
+[dir=rtl] .badge{margin-left:0;margin-right:auto}
+[dir=rtl] .bell .badge{right:auto;left:-6px}
+[dir=rtl] .npanel{right:auto;left:0}
+[dir=rtl] .searchbox input{padding-left:12px;padding-right:34px}
+[dir=rtl] .searchbox::before{left:auto;right:11px}
+[dir=rtl] .item.urgent{box-shadow:inset -3px 0 0 #ef4444}
+[dir=rtl] .item.late{background:linear-gradient(-90deg,rgba(239,68,68,.06),transparent 60%)}
+[dir=rtl] .item .note{margin-left:0;margin-right:-6px}
+[dir=rtl] .gamehead span{margin-right:0;margin-left:auto}
+[dir=rtl] input[type=date],[dir=rtl] input[inputmode=decimal],[dir=rtl] input[inputmode=numeric]{direction:ltr;text-align:right}
+[dir=rtl] .wordmark,[dir=rtl] .logo-img{direction:ltr}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:50;opacity:0;transition:.2s;pointer-events:none;box-shadow:0 10px 30px rgba(2,40,32,.3)}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #toast.bad{background:var(--bad)}
@@ -339,8 +404,9 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
   .two{grid-template-columns:1fr}
   .trow{grid-template-columns:52px 1fr 34px}.trow select,.trow label,.trow .h{grid-column:2/3}
   .additem{grid-template-columns:1fr}
+  .cform{grid-template-columns:1fr}
   .lhead{display:none}
-  .lrow,.lrow.p{grid-template-columns:24px 1fr 50px 28px}.lrow input[data-lf=note],.lrow input[data-lf=cost]{grid-column:2/4}
+  .lrow,.lrow.p{grid-template-columns:24px 1fr 50px 34px 28px}.lrow input[data-lf=note],.lrow input[data-lf=cost]{grid-column:2/4}
   .laddrow,.laddrow.p{grid-template-columns:1fr 1fr}.laddrow span{display:none}
   .stats{gap:10px}.stat{padding:12px}.stat .ic{width:38px;height:38px}
 }
@@ -355,7 +421,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
   <div class="lside">
     <div><span class="logo-pill" data-logo></span></div>
     <div>
-      <h1>Project Manager<br>Assistant</h1>
+      <h1 style="max-width:420px">Project Manager Assistant</h1>
       <p>Every event, every checklist and every sign-off in one place, so nothing is missed on the way to event day.</p>
       <div class="lfeat"><span>📅 Events calendar</span><span>✅ Smart checklists</span><span>👤 Who ticked & when</span><span>📈 Progress at a glance</span></div>
     </div>
@@ -372,6 +438,7 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
       <button class="btn pri" style="width:100%;margin-top:18px;padding:11px" type="submit">Sign in</button>
       <div style="text-align:right;margin-top:8px"><button type="button" class="btn ghost sm" id="forgot">Forgot password?</button></div>
       <div class="err" id="lErr"></div>
+      <div style="text-align:center"><button type="button" class="btn ghost sm" data-lang>🌐 English</button></div>
       <div class="demo-note hidden" id="demoNote"><b>Demo mode</b>: Firebase isn't set up yet, so data is saved only in this browser.<br>Admin: <b>admin@demo.test</b> · PM: <b>pm@demo.test</b> · Creative: <b>creative@demo.test</b> · Purchase: <b>purchase@demo.test</b> · Storage: <b>storage@demo.test</b> (any password)</div>
     </form>
   </div>
@@ -390,10 +457,12 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
       <button data-f="all">🌐 All events</button>
       <button data-f="mine">⭐ My events</button>
       <button id="tplBtn" class="hidden">📋 Standard checklist</button>
+      <button id="libBtn" class="hidden">🎲 Games library</button>
       <button id="adminBtn" class="hidden">⚙️ Admin · Users</button>
     </nav>
     <div class="legend" id="legend"></div>
     <div class="sp"></div>
+    <button class="langbtn" data-lang>🌐 English</button>
     <div class="me"><div class="av" id="meAv"></div><div><b id="meName"></b><small id="meRole"></small></div><button id="logout" title="Sign out">⏻ Out</button></div>
   </aside>
   <div class="content">
@@ -476,6 +545,193 @@ const ALERT_DAYS = 4;
 const PM_COLORS = ["#0b7a4b", "#ec4899", "#0ea5e9", "#f97316", "#14b8a6", "#8b5cf6", "#e11d48", "#16a34a", "#d97706", "#2563eb"];
 /* ===================================================================== */
 
+/* =====================================================================
+   ARABIC INTERFACE (default). Switch with the "English / عربي" button.
+   ===================================================================== */
+const LANG = (() => { try { return localStorage.getItem("pmt_lang") || "ar"; } catch (e) { return "ar"; } })();
+const LOC = LANG === "ar" ? "ar-EG-u-nu-latn" : "en-GB";
+const AR = {
+  // login / shell
+  "Loading…": "جارٍ التحميل…", "Project Manager Assistant": "مساعد مدير المشروع", "Project Manager<br>Assistant": "مساعد مدير المشروع",
+  "Every event, every checklist and every sign-off in one place, so nothing is missed on the way to event day.": "كل الفعاليات وكل القوائم وكل التأكيدات في مكان واحد، علشان مفيش حاجة تتنسي لحد يوم الفعالية.",
+  "Events calendar": "تقويم الفعاليات", "Smart checklists": "قوائم مهام ذكية", "Who ticked & when": "مين علّم وإمتى", "Progress at a glance": "التقدم بنظرة سريعة",
+  "LOGIC Events · Operations": "LOGIC Events · العمليات", "Welcome back 👋": "أهلاً بيك 👋", "Sign in with the account your admin gave you.": "سجّل الدخول بالحساب اللي الأدمن عمله لك.",
+  "Email": "البريد الإلكتروني", "Password": "كلمة المرور", "Sign in": "دخول", "Forgot password?": "نسيت كلمة المرور؟",
+  "Demo mode": "وضع تجريبي", ": Firebase isn't set up yet, so data is saved only in this browser.": ": البيانات محفوظة في المتصفح ده بس.", "(any password)": "(أي كلمة مرور)",
+  "Admin:": "أدمن:", "PM:": "مدير مشروع:", "Creative:": "كرييتف:", "Purchase:": "مشتريات:", "Storage:": "مخزن:",
+  "Views": "العرض", "Show": "إظهار", "My tasks": "مهامي", "Calendar": "التقويم", "Events list": "قائمة الفعاليات", "List": "قائمة",
+  "All events": "كل الفعاليات", "My events": "فعالياتي", "Standard checklist": "القائمة الأساسية", "Games library": "مكتبة الألعاب", "Admin · Users": "الأدمن · المستخدمين", "Admin": "الأدمن",
+  "Out": "خروج", "Sign out": "تسجيل خروج", "Notifications": "الإشعارات", "No notifications yet.": "مفيش إشعارات لسه.",
+  "Search event, client or PM…": "دوّر على فعالية أو عميل أو مدير مشروع…", "New event": "فعالية جديدة", "Today": "النهارده",
+  "Sun": "الأحد", "Mon": "الاثنين", "Tue": "الثلاثاء", "Wed": "الأربعاء", "Thu": "الخميس", "Fri": "الجمعة", "Sat": "السبت",
+  "Events in next 30 days": "فعاليات خلال ٣٠ يوم", "Open tasks (upcoming)": "مهام مفتوحة (قادمة)", "My open tasks": "مهامي المفتوحة",
+  "Overdue tasks": "مهام متأخرة", "My overdue tasks": "مهامي المتأخرة", "Completed this month": "خلصت الشهر ده",
+  "All events": "كل الفعاليات", "Project managers": "مديرين المشاريع", "Admins": "الأدمن",
+  // roles & teams
+  "Project manager": "مدير مشروع", "Creative": "كرييتف", "Designer": "مصمم", "Purchase team": "فريق المشتريات", "Storage team": "فريق المخزن",
+  "Office admin": "إداري المكتب", "Creative team": "فريق الكرييتف", "PM": "مدير المشروع", "Purchase": "المشتريات", "Storage": "المخزن",
+  "Creative dept (Creative + Designers)": "قسم الكرييتف (كرييتف + مصممين)",
+  // sections
+  "Team & Crew": "الفريق والطاقم", "Logistics": "اللوجستيات", "Media": "الميديا", "Creative Department": "قسم الكرييتف", "Finance & Closing": "الماليات والإقفال", "Other": "أخرى",
+  // default tasks
+  "Assistant Project Manager": "مساعد مدير المشروع", "Trainer reservation": "حجز المدرب", "Trainer confirmation email": "إيميل تأكيد المدرب",
+  "Admins reservation": "حجز الإداريين", "CT reservation": "حجز الكو-ترينرز", "Transportation reservation": "حجز المواصلات",
+  "Purchase list": "قائمة المشتريات", "Storage list": "قائمة المخزن", "Tech reservation": "حجز التقنيات", "Media reservation": "حجز الميديا",
+  "Brief slides": "سلايدات البريف", "Debrief slides": "سلايدات الديبريف", "Customization": "التخصيص (Customization)", "PRs": "طلبات الدفع (PRs)",
+  "Financials closing": "إقفال الماليات", "KPIs": "مؤشرات الأداء (KPIs)",
+  // tasks / items
+  "if needed": "عند الحاجة", "Required": "مطلوب", "Needed?": "محتاجينه؟", "Yes": "نعم", "No": "لا", "Not required": "غير مطلوب",
+  "Needed? decide": "محتاجينه؟ حدّد", "Is this needed for this event? Choose": "هل البند ده مطلوب للفعالية؟ اختار",
+  "or": "أو", ". Choosing Yes notifies the project manager.": ". اختيار «نعم» بيبعت إشعار لمدير المشروع.",
+  "Unassigned": "مش متعيّن", "Assign to a team member": "عيّن لحد من الفريق", "Deadline": "الموعد النهائي", "Deadline (optional)": "الموعد النهائي (اختياري)",
+  "Due today": "مطلوب النهارده", "add note": "أضف ملاحظة", "Add checklist item…": "أضف مهمة…", "Add": "إضافة", "Rename task": "تغيير اسم المهمة",
+  "Delete item": "حذف البند", "Remove": "حذف", "Mark as important": "علّمها مهمة", "Important. Click to unmark": "مهمة. اضغط لإلغاء", "Important": "مهمة",
+  "Creative team ticks unless assigned": "فريق الكرييتف يعلّم إلا لو متعيّنة لحد", "Assistant PM name": "اسم مساعد مدير المشروع",
+  "What needs customizing? (branding, props, prints…)": "إيه اللي محتاج تخصيص؟ (براندنج، أدوات، طباعة…)",
+  "Edit event": "تعديل الفعالية", "Delete": "حذف", "Checklist": "قائمة المهام", "Activity": "النشاط",
+  "To change the checklist for": "لتغيير القائمة لـ", "all new events": "كل الفعاليات الجديدة", "Edit standard checklist": "تعديل القائمة الأساسية",
+  "Use this event's checklist as the standard": "خلّي قائمة الفعالية دي هي الأساسية",
+  // lists
+  "Packed": "اتجهّز", "Bought": "اتشترى", "Item": "الصنف", "Qty": "العدد", "Unit cost": "سعر الوحدة", "Note": "ملاحظات", "Notes": "ملاحظات",
+  "Location / note": "المكان / ملاحظة", "Supplier / note": "المورد / ملاحظة", "Add item…": "أضف صنف…", "Game": "اللعبة",
+  "Paste many": "لصق مجموعة", "Upload Excel": "رفع إكسيل", "Excel template": "نموذج إكسيل", "Export": "تصدير", "Add all": "أضف الكل", "Cancel": "إلغاء",
+  "Copy from another event…": "انسخ من فعالية تانية…", "No items yet. Add them below, paste a list, or copy from another event.": "مفيش أصناف لسه. أضفها تحت، أو الصق قائمة، أو انسخ من فعالية تانية.",
+  "No items yet.": "مفيش أصناف لسه.", "Other items": "أصناف أخرى", "Recalculate qty": "إعادة حساب العدد", "Remove game": "حذف اللعبة",
+  "Add a game from the library…": "أضف لعبة من المكتبة…", "Add game": "أضف اللعبة", "Edit games library": "تعديل مكتبة الألعاب",
+  "All library games are added.": "كل ألعاب المكتبة متضافة.", "No games in the library yet.": "مفيش ألعاب في المكتبة لسه.",
+  "Participants:": "المشاركين:", "Teams:": "الفرق:", "change": "تغيير", "Estimated total:": "الإجمالي التقديري:", "Remove from standard": "حذف من الأساسية",
+  // event form
+  "Event name *": "اسم الفعالية *", "Client name *": "اسم العميل *", "Date *": "التاريخ *", "Project manager": "مدير المشروع",
+  "Participants (pax)": "عدد المشاركين", "Number of teams": "عدد الفرق", "Location": "المكان", "Venue / city": "المكان / المدينة",
+  "Games (their items go into the Storage list automatically)": "الألعاب (أصنافها بتتضاف لقائمة المخزن أوتوماتيك)",
+  "Create event": "إنشاء الفعالية", "Save changes": "حفظ التعديلات", "Edit event": "تعديل الفعالية", "e.g. Annual Team Building Day": "مثال: يوم تيم بيلدنج سنوي", "e.g. Company name": "مثال: اسم الشركة",
+  "e.g. 60": "مثال: 60", "e.g. 6": "مثال: 6", "Please confirm": "تأكيد", "Save": "حفظ",
+  // admin
+  "Users": "المستخدمين", "Checklist template": "القائمة الأساسية", "Name (shown on ticks)": "الاسم (بيظهر عند التعليم)", "Role": "الدور", "Status": "الحالة",
+  "You": "أنت", "Disable": "إيقاف", "Enable": "تفعيل", "Add team member": "إضافة عضو للفريق", "Name": "الاسم", "Password (min 6)": "كلمة المرور (٦ حروف على الأقل)",
+  "Create user": "إنشاء المستخدم", "Send them the site link with their email and password.": "ابعت لهم لينك الموقع مع الإيميل وكلمة المرور.",
+  "Admin & PMs": "الأدمن ومديرين المشاريع", "create events and assign tasks.": "بيعملوا الفعاليات ويوزعوا المهام.", "Creative & Designers": "الكرييتف والمصممين",
+  "tick Brief/Debrief,": "يعلّموا البريف والديبريف،", "ticks the Purchase list,": "يعلّم قائمة المشتريات،", "ticks the Storage list,": "يعلّم قائمة المخزن،",
+  "ticks tasks given to them. Any task assigned to a person can be ticked by that person. Disabled users can't sign in; their past ticks stay.": "يعلّم المهام المتعيّنة له. أي مهمة متعيّنة لشخص يقدر يعلّمها. المستخدم الموقوف مش بيقدر يدخل، وتعليماته القديمة بتفضل.",
+  "Add task": "إضافة مهمة", "Reset to original": "رجوع للأصل", "Save standard checklist": "حفظ القائمة الأساسية", "Unsaved changes": "تعديلات مش محفوظة",
+  "Move up": "لفوق", "Move down": "لتحت", "Who ticks it": "مين يعلّمها", "Note hint (optional)": "تلميح الملاحظة (اختياري)", "days": "أيام",
+  "Deadline in days from event date: -7 = a week before, 3 = 3 days after": "الموعد بالأيام من تاريخ الفعالية: ‎-7 = قبلها بأسبوع، 3 = بعدها بـ٣ أيام",
+  "Important: alerts if not done 4 days before the event": "مهمة: تنبيه لو متعملتش قبل الفعالية بـ٤ أيام",
+  "Standard checklist": "القائمة الأساسية", ": every": ": كل", "new": "جديدة", "event starts with these tasks. Rename, add (＋), remove (✕), reorder (▲▼), then press": "فعالية بتبدأ بالمهام دي. غيّر الاسم، أضف (＋)، احذف (✕)، رتّب (▲▼)، وبعدين اضغط",
+  ". Existing events keep their own list. Columns: icon · task · section ·": ". الفعاليات الموجودة بتفضل بقائمتها. الأعمدة: أيقونة · مهمة · قسم ·", "who ticks it": "مين يعلّم",
+  "deadline": "الموعد", "(days from event date:": "(أيام من تاريخ الفعالية:", "= a week before,": "= قبلها بأسبوع،", "= 3 days after) · if needed ·": "= بعدها بـ٣ أيام) · عند الحاجة ·",
+  "important": "مهمة", "(red alert if not done 4 days before the event) · note hint.": "(تنبيه أحمر لو متعملتش قبل الفعالية بـ٤ أيام) · تلميح الملاحظة.",
+  // games library
+  "Each game's standard storage kit. In an event, pick the games and their items are added to the Storage list, with quantities calculated from the event's participants and teams. Then just adjust.": "الكيت الأساسي لكل لعبة. في الفعالية اختار الألعاب، وأصنافها بتتضاف لقائمة المخزن بالعدد محسوب من عدد المشاركين والفرق. وبعدين عدّل اللي محتاج بس.",
+  "Fixed": "ثابت", "Per team": "لكل فريق", "Per participant": "لكل مشارك", "= same quantity every event ·": "= نفس العدد في كل فعالية ·", "= qty × number of teams ·": "= العدد × عدد الفرق ·", "= qty × participants.": "= العدد × عدد المشاركين.",
+  "New game": "لعبة جديدة", "Library Excel template": "نموذج إكسيل للمكتبة", "Export library": "تصدير المكتبة", "Game name": "اسم اللعبة", "Per": "لكل", "Add item": "إضافة صنف",
+  "Save games library": "حفظ مكتبة الألعاب", "No games yet. Add one, or upload the Excel library.": "مفيش ألعاب لسه. أضف لعبة أو ارفع ملف الإكسيل.",
+  // alerts
+  "important not done": "مهمة متعملتش", "TODAY": "النهارده", "Tomorrow": "بكرة",
+  // misc toasts
+  "Done": "تم", "✓ Done": "✓ تم", "Saved": "اتحفظ", "Note saved": "الملاحظة اتحفظت", "Item added": "البند اتضاف", "Event updated": "الفعالية اتعدلت", "🎉 Event created": "🎉 الفعالية اتعملت",
+  "Event deleted": "الفعالية اتحذفت", "Renamed": "اتغير الاسم", "Deadline set": "الموعد اتحدد", "Deadline removed": "الموعد اتشال", "Unassigned": "مش متعيّن",
+  "Marked as needed": "اتعلّم إنه مطلوب", "Needed ✓ · PM notified": "مطلوب ✓ · مدير المشروع وصله إشعار", "Game removed": "اللعبة اتحذفت", "Quantities recalculated": "الأعداد اتحسبت تاني",
+  "Name saved": "الاسم اتحفظ", "Role saved": "الدور اتحفظ", "User created": "المستخدم اتعمل", "User enabled": "المستخدم اتفعّل", "User disabled": "المستخدم اتوقف",
+  "Choose a game first": "اختار لعبة الأول", "Only the responsible team can change this item": "الفريق المسؤول بس يقدر يغيّر البند ده",
+  "Only the assigned person / responsible team can tick this": "الشخص المتعيّن / الفريق المسؤول بس يقدر يعلّم ده", "Wrong email or password.": "الإيميل أو كلمة المرور غلط.",
+  "Type your email first.": "اكتب الإيميل الأول.", "Password reset email sent.": "اتبعت إيميل لتغيير كلمة المرور.", "Not available in demo mode.": "مش متاح في الوضع التجريبي.",
+  "Open the event to change items": "افتح الفعالية علشان تغيّر البنود", "No items found in the file": "مفيش أصناف في الملف", "You can't edit this list": "مينفعش تعدّل القائمة دي",
+  "Not needed": "غير مطلوب", "Overdue tasks": "مهام متأخرة", "Upcoming": "القادمة", "Past": "السابقة",
+  "No open tasks. You're all caught up!": "مفيش مهام مفتوحة. كله تمام!", "Tasks assigned to you or your team show here.": "المهام المتعيّنة لك أو لفريقك بتظهر هنا.",
+  "Tasks show here for events where you're the PM, or tasks assigned to you.": "هنا بتظهر مهام الفعاليات اللي أنت مديرها، أو المهام المتعيّنة لك.",
+  "No events yet. Click": "مفيش فعاليات لسه. اضغط", "to add your first one.": "علشان تضيف أول فعالية.",
+  "Event": "الفعالية", "Client": "العميل",
+  "Needs maintenance": "محتاج صيانة", "Missing": "ناقص / مفقود", "Damaged": "تالف", "Fixed / OK": "اتصلح / تمام", "Comments / status": "تعليقات / حالة",
+  "No comments yet.": "مفيش تعليقات لسه.", "Write a comment (e.g. broken leg, 2 pieces missing)…": "اكتب تعليق (مثلًا: رجل مكسورة، ناقص قطعتين)…",
+  "Comment saved": "التعليق اتحفظ", "Comment saved · PM notified": "التعليق اتحفظ · مدير المشروع وصله إشعار", "Write a comment first": "اكتب التعليق الأول"
+};
+const AR_RX = [
+  [/^Good (morning|afternoon|evening), (.+)$/, (m, a, n) => `${a === "morning" ? "صباح الخير" : "مساء الخير"}، ${n}`],
+  [/^(\d+)\/(\d+) (packed|bought|done)$/, (m, a, b, w) => `${a}/${b} ${w === "packed" ? "اتجهّز" : w === "bought" ? "اتشترى" : "خلص"}`],
+  [/^(\d+)\/(\d+) done · (\d+)%$/, (m, a, b, p) => `${a}/${b} خلص · ${p}%`],
+  [/^in (\d+) days?$/, (m, n) => `بعد ${n} يوم`], [/^in (\d+)d$/, (m, n) => `بعد ${n} ي`], [/^(\d+)d ago$/, (m, n) => `من ${n} ي`],
+  [/^Overdue (\d+)d(.*)$/, (m, n, r) => `متأخر ${n} يوم${r}`], [/^Due in (\d+)d(.*)$/, (m, n, r) => `باقي ${n} يوم${r}`],
+  [/^Event in (\d+) days?$/, (m, n) => `الفعالية بعد ${n} يوم`], [/^Event is TODAY$/, () => "الفعالية النهارده"],
+  [/^(\d+) items?$/, (m, n) => `${n} صنف`], [/^Upcoming · (\d+)$/, (m, n) => `القادمة · ${n}`], [/^Past · (\d+)$/, (m, n) => `السابقة · ${n}`],
+  [/^(\d+) overdue$/, (m, n) => `${n} متأخرة`], [/^(\d+) important not done$/, (m, n) => `${n} مهمة متعملتش`],
+  [/^(\d+) of (\d+) done · open the event to see them$/, (m, a, b) => `✓ ${a} من ${b} خلصت · افتح الفعالية علشان تشوفها`],
+  [/^Open (storage|purchase) list \((\d+) items\)$/, (m, k, n) => `افتح ${k === "storage" ? "قائمة المخزن" : "قائمة المشتريات"} (${n} صنف)`],
+  [/^(\d+) items? need attention:$/, (m, n) => `${n} صنف محتاج متابعة:`],
+  [/^(🔧|❌|⚠️|📝|✅) (Needs maintenance|Missing|Damaged|Note|Fixed \/ OK): (.+)$/, (m, i, l, x) => `${i} ${AR[l] || "ملاحظة"}: ${x}`],
+  [/^(Needs maintenance|Missing|Damaged|Note|Fixed \/ OK): (.+)$/, (m, l, x) => `${AR[l] || "ملاحظة"}: ${x}`],
+  [/^Found (\d+) games \((\d+) items\)\. Games with the same name will be REPLACED, new ones added\. Continue\?$/, (m, a, b) => `لقينا ${a} لعبة (${b} صنف). الألعاب اللي بنفس الاسم هتتستبدل، والجديدة هتتضاف. نكمّل؟`],
+  [/^(\d+) games loaded\. Press Save to keep them\.$/, (m, n) => `اتحمّل ${n} لعبة. اضغط «حفظ» علشان تتحفظ.`],
+  [/^✓ Games library saved \((\d+) games\)$/, (m, n) => `✓ مكتبة الألعاب اتحفظت (${n} لعبة)`],
+  [/^✓ Standard checklist saved \((\d+) tasks\)\. New events will use it\.$/, (m, n) => `✓ القائمة الأساسية اتحفظت (${n} مهمة). الفعاليات الجديدة هتستخدمها.`],
+  [/^Delete game “(.*)” from the library\?$/, (m, n) => `حذف لعبة «${n}» من المكتبة؟`],
+  [/^Close without saving (the games library|your checklist changes)\?$/, () => "تقفل من غير ما تحفظ؟"],
+  [/^Make this event's checklist \((\d+) tasks\) the standard checklist for all NEW events\?$/, (m, n) => `تخلّي قائمة الفعالية دي (${n} مهمة) هي القائمة الأساسية لكل الفعاليات الجديدة؟`],
+  [/^Reset the standard checklist to the original list\? \(Not saved until you press Save\.\)$/, () => "ترجّع القائمة الأساسية للأصل؟ (مش هتتحفظ غير لما تضغط حفظ)"],
+  [/^(.+) ❓$/, (m, x) => `${tr(x)} ❓`], [/^Activity \((\d+)\)$/, (m, n) => `النشاط (${n})`],
+  [/^added game “(.+)” to storage list \((\d+) items\)$/, (m, g, n) => `أضاف لعبة «${g}» لقائمة المخزن (${n} صنف)`],
+  [/^(\d+)\/(\d+) done$/, (m, a, b) => `${a}/${b} خلص`], [/^My tasks · (.+)$/, (m, r) => `مهامي · ${tr(r)}`],
+  [/^Needs attention: important tasks not done, event in (\d+) days or less$/, (m, n) => `محتاج متابعة: مهام مهمة متعملتش والفعالية خلال ${n} أيام أو أقل`],
+  [/^\. (\d+) important tasks? still not done: (.+)$/, (m, n, l) => `. فاضل ${n} مهام مهمة متعملتش: ${l.split(", ").map(tr).join("، ")}`],
+  [/^The standard checklist \((\d+) items in (\d+) sections\) is added automatically\. You can add or remove items after\.$/, (m, a, b) => `القائمة الأساسية (${a} مهمة في ${b} أقسام) بتتضاف أوتوماتيك. تقدر تضيف أو تحذف بعد كده.`],
+  [/^Assigned to (.+)$/, (m, n) => `اتعيّنت لـ ${n}`], [/^PM: (.+)$/, (m, n) => `مدير المشروع: ${n}`], [/^(\d+) items? added$/, (m, n) => `اتضاف ${n} صنف`],
+  [/^(\d+) items copied$/, (m, n) => `اتنسخ ${n} صنف`], [/^✓ (\d+) items added$/, (m, n) => `✓ اتضاف ${n} صنف`], [/^(.+): (\d+) items added$/, (m, g, n) => `${g}: اتضاف ${n} صنف`],
+  [/^Delete “(.+)”\? This can't be undone\.$/, (m, n) => `حذف «${n}»؟ مينفعش ترجع فيها.`], [/^Remove “(.+)” from this event\?$/, (m, n) => `حذف «${n}» من الفعالية دي؟`],
+  [/^Remove “(.+)” and all its items from this storage list\?$/, (m, n) => `حذف «${n}» وكل أصنافها من قائمة المخزن؟`],
+  [/^Add from “(.+)”: (.+)\?$/, (m, f, s) => `إضافة من «${f}»: ${s.replace(/Storage list/g, "قائمة المخزن").replace(/Purchase list/g, "قائمة المشتريات")}؟`],
+  [/^Assigned to (.+)$/, (m, n) => `اتعيّنت لـ ${n}`], [/^✓ (.+)$/, (m, r) => AR[r] ? "✓ " + AR[r] : m],
+  [/^Packed · (.+)$/, (m, r) => `اتجهّز · ${r}`], [/^Bought · (.+)$/, (m, r) => `اتشترى · ${r}`],
+  [/^Needed · marked by (.+)$/, (m, r) => `مطلوب · علّمه ${r}`], [/^Not required · (.+)$/, (m, r) => `غير مطلوب · ${r}`],
+  [/^(\d+) per (team|participant)(.*)$/, (m, n, k, r) => `${n} ${k === "team" ? "لكل فريق" : "لكل مشارك"}${r.replace("set number of teams on the event", "حدد عدد الفرق في الفعالية").replace("set participants on the event", "حدد عدد المشاركين في الفعالية")}`],
+  // activity / notifications
+  [/^ticked: (.+)$/, (m, x) => `علّم: ${tr(x)}`], [/^unticked: (.+)$/, (m, x) => `شال التعليم: ${tr(x)}`], [/^⚠️ marked NEEDED: (.+)$/, (m, x) => `⚠️ علّم إنه مطلوب: ${tr(x)}`],
+  [/^marked NOT needed: (.+)$/, (m, x) => `علّم إنه غير مطلوب: ${tr(x)}`], [/^marked required: (.+)$/, (m, x) => `علّم إنه مطلوب: ${tr(x)}`],
+  [/^assigned you “(.+)”$/, (m, x) => `عيّن لك «${tr(x)}»`], [/^created event$/, () => "عمل الفعالية"], [/^created this event and made you the project manager$/, () => "عمل الفعالية وخلّاك مدير المشروع"],
+  [/^made you the project manager of this event$/, () => "خلّاك مدير المشروع للفعالية دي"], [/^added item: (.+)$/, (m, x) => `أضاف بند: ${x}`], [/^removed item: (.+)$/, (m, x) => `حذف بند: ${tr(x)}`],
+  [/^edited event details(.*)$/, () => "عدّل بيانات الفعالية"], [/^set deadline for (.+?): (.+)$/, (m, a, b) => `حدد موعد ${tr(a)}: ${b}`]
+];
+const trCache = new Map();
+function tr(core) {
+  if (LANG !== "ar" || !core) return core;
+  if (AR[core] !== undefined) return AR[core];
+  if (trCache.has(core)) return trCache.get(core);
+  let out = core;
+  for (const [rx, fn] of AR_RX) { const m = core.match(rx); if (m) { out = fn(...m); break; } }
+  if (out === core && core.includes(" · ")) { const parts = core.split(" · "); const t = parts.map(p => trText(p)); if (t.some((x, i) => x !== parts[i])) out = t.join(" · "); }
+  trCache.set(core, out); return out;
+}
+function trText(s) {
+  const m = s.match(/^(\s*[^\p{L}\p{N}(“"'.:=]*)([\s\S]*?)(\s*)$/u);
+  if (!m || !m[2]) return s;
+  const core = m[2], t = tr(core);
+  return t === core ? s : m[1] + t + m[3];
+}
+function translateNode(root) {
+  if (LANG !== "ar") return;
+  const walk = node => {
+    if (node.nodeType === 3) { const v = node.nodeValue; if (v && /[A-Za-z]/.test(v)) { const t = trText(v); if (t !== v) node.nodeValue = t; } return; }
+    if (node.nodeType !== 1 || node.tagName === "SCRIPT" || node.tagName === "STYLE" || node.isContentEditable) return;
+    if (node.placeholder && /[A-Za-z]/.test(node.placeholder)) { const t = trText(node.placeholder); if (t !== node.placeholder) node.placeholder = t; }
+    if (node.title && /[A-Za-z]/.test(node.title)) { const t = trText(node.title); if (t !== node.title) node.title = t; }
+    if (node.tagName === "TEXTAREA" || node.tagName === "INPUT") return;
+    for (const c of node.childNodes) walk(c);
+  };
+  walk(root);
+}
+if (LANG === "ar") {
+  document.documentElement.lang = "ar"; document.documentElement.dir = "rtl";
+  const go = () => {
+    translateNode(document.body);
+    new MutationObserver(ms => { for (const m of ms) { if (m.type === "characterData") translateNode(m.target); else if (m.type === "attributes") translateNode(m.target); else m.addedNodes.forEach(translateNode); } })
+      .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title"] });
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
+}
+function setLang(l) { try { localStorage.setItem("pmt_lang", l); } catch (e) {} location.reload(); }
+
+/* LOGIC games library (built from the storage history in "Linked Sheet Events"). Used until the Admin saves an edited library. */
+const DEFAULT_GAMES = [{"id": "around-the-world", "name": "Around the World", "items": [{"name": "قطع الخشب البزل الجديدة الاسبانى", "qty": 3, "per": "fixed", "note": "اروند ذا ورلد - البزل"}, {"name": "السماعات", "qty": 6, "per": "fixed", "note": "اروند ذا ورلد - البزل"}, {"name": "صورة الاسد و صوره الفيل و وحيد القرن الخسب", "qty": 0, "per": "fixed", "note": "اروند ذا ورلد - القوس و السهم · الكمية: كلهم"}, {"name": "الباك دروب بتاعها", "qty": 0, "per": "fixed", "note": "اروند ذا ورلد - القوس و السهم"}, {"name": "اعلام لوجيك", "qty": 6, "per": "fixed", "note": "اروند ذا ورلد - الخيم"}, {"name": "ريبونز", "qty": 12, "per": "fixed", "note": "اسبانيا - ريبونز"}, {"name": "صندوق اسود", "qty": 12, "per": "fixed", "note": "اسبانيا - ريبونز"}, {"name": "استند الريبونز", "qty": 6, "per": "fixed", "note": "اسبانيا - ريبونز"}, {"name": "الثور الاسبانى", "qty": 1, "per": "fixed", "note": "اسبانيا - ريبونز"}, {"name": "باك دروب المراوح", "qty": 1, "per": "fixed", "note": "اسبانيا - ريبونز"}, {"name": "القماشة الجديدة المنقطه اسود فى احمر", "qty": 1, "per": "fixed", "note": "اسبانيا - ريبونز"}, {"name": "علم اسبانيا", "qty": 1, "per": "fixed", "note": "اسبانيا - ريبونز"}, {"name": "الجمل الخشب", "qty": 1, "per": "fixed", "note": "السعودية - البزل"}, {"name": "علم السعودية", "qty": 1, "per": "fixed", "note": "السعودية - البزل"}, {"name": "الخيمة الديكور بالقماش الابيض فى ازرق", "qty": 1, "per": "fixed", "note": "السعودية - البزل"}, {"name": "قطع الخشب البزل الجديدة السعودى", "qty": 4, "per": "fixed", "note": "السعودية - البزل"}, {"name": "الطبلية النحاس", "qty": 1, "per": "fixed", "note": "السعودية - البزل"}, {"name": "الكليم بتاع الارض", "qty": 1, "per": "fixed", "note": "السعودية - البزل"}, {"name": "اكياس رملة كبيرة تسبت الخيم", "qty": 20, "per": "fixed", "note": "الهند - الخيم"}, {"name": "تاج محل", "qty": 1, "per": "fixed", "note": "الهند - الخيم"}, {"name": "الخيم الجديدة بالقماش بتاعها", "qty": 3, "per": "fixed", "note": "الهند - الخيم"}, {"name": "القيل الهندى", "qty": 1, "per": "fixed", "note": "الهند - الخيم"}, {"name": "علم الهند", "qty": 1, "per": "fixed", "note": "الهند - الخيم"}, {"name": "قماش الخيم", "qty": 3, "per": "fixed", "note": "الهند - الخيم"}, {"name": "طبق السوشى", "qty": 3, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "قطع السوشى", "qty": 15, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "العصيان الخشب", "qty": 30, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "قرمة ضغيرة", "qty": 30, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "بوابة اليابان", "qty": 1, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "علم اليابان", "qty": 1, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "استندات الاعلام اليابانى", "qty": 1, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "الاعلام اليابانى", "qty": 1, "per": "fixed", "note": "اليابان - السويشى"}, {"name": "الباك دروب بتاعت الحيوانات", "qty": 6, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "القوس", "qty": 3, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "الباك دروب الافريقى", "qty": 1, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "الاسهم", "qty": 6, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "علم جنوب افريقيا", "qty": 1, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "استند البغبغان", "qty": 1, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "الوشوش الافريقى الجديدة", "qty": 1, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "طبله افريقيا چنبي", "qty": 1, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "الجيتار", "qty": 1, "per": "fixed", "note": "جنوب افريقيا - القوس و السهم"}, {"name": "ريل وائ 2 قطعه", "qty": 3, "per": "fixed", "note": "فرنسا - الريل واى"}, {"name": "اكياس سودة", "qty": 20, "per": "fixed", "note": "فرنسا - الريل واى"}, {"name": "اقطع الجديدة بالعت الريل وائ", "qty": 3, "per": "fixed", "note": "فرنسا - الريل واى"}, {"name": "برج ايفل", "qty": 1, "per": "fixed", "note": "فرنسا - الريل واى"}, {"name": "علم فرنسا", "qty": 1, "per": "fixed", "note": "فرنسا - الريل واى"}, {"name": "الباك دروب الجديد بتاعها ( ارك دى تريومف )", "qty": 1, "per": "fixed", "note": "فرنسا - الريل واى"}]}, {"id": "el-le3ba", "name": "El Le3ba", "items": [{"name": "شنطة المحامي", "qty": 3, "per": "fixed", "note": "Bomb Squad"}, {"name": "قنبلة", "qty": 3, "per": "fixed", "note": "Bomb Squad"}, {"name": "ستاند اسود للتروس", "qty": 3, "per": "fixed", "note": "Gear Up"}, {"name": "جوانتي اسود", "qty": 30, "per": "fixed", "note": "Gear Up"}, {"name": "التروس", "qty": 0, "per": "fixed", "note": "Gear Up · الكمية: كله"}, {"name": "استند اسامى الالعاب", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "فيست لوجيك الاسود", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "الخزنة الجديدة", "qty": 3, "per": "fixed", "note": "Safe Crackers"}, {"name": "لغز الخزنة الفينيل  ال على خشب", "qty": 3, "per": "fixed", "note": "Safe Crackers"}, {"name": "اسلاك الخزنة", "qty": 0, "per": "fixed", "note": "Safe Crackers · الكمية: كله"}, {"name": "تمثال حتشبسوت", "qty": 3, "per": "fixed", "note": "Safe Crackers"}, {"name": "بطاريات", "qty": 0, "per": "fixed", "note": "Safe Crackers · الكمية: كله"}, {"name": "عمود يافطة (stop)", "qty": 3, "per": "fixed", "note": "Stop! It's complete"}, {"name": "باص اصفر صغير", "qty": 2, "per": "fixed", "note": "Stop! It's complete"}, {"name": "باسكت زباله اخضر", "qty": 2, "per": "fixed", "note": "Stop! It's complete"}, {"name": "كل الحاجة الى بتتحط فى الصندوق", "qty": 0, "per": "fixed", "note": "Stop! It's complete · الكمية: كلة"}, {"name": "كور ملونة", "qty": 0, "per": "fixed", "note": "Stop! It's complete · الكمية: كله"}, {"name": "ستاند الوان ب مسامير (از رق - رمادي - برتقالي - اسود - اخضر - اصفر)", "qty": 3, "per": "fixed", "note": "Tamaseel CPS · الكمية: 3 سيت (18 برد)"}, {"name": "بوكس الطبل ب 4 رزات ب 4 اقفال", "qty": 3, "per": "fixed", "note": "Tamaseel CPS"}, {"name": "مفاتيح", "qty": 0, "per": "fixed", "note": "Tamaseel CPS · الكمية: الشركة"}, {"name": "مادليه مفاتيح من 1 - 12 خشب", "qty": 0, "per": "fixed", "note": "Tamaseel CPS · الكمية: الشركة"}, {"name": "قفل بمفتاح", "qty": 0, "per": "fixed", "note": "Tamaseel CPS · الكمية: الشركة"}, {"name": "قش للبوكسات", "qty": 0, "per": "fixed", "note": "Tamaseel CPS"}, {"name": "اورمة", "qty": 30, "per": "fixed", "note": "Tamaseel CPS"}, {"name": "عصايه ب هوك", "qty": 3, "per": "fixed", "note": "Tamaseel CPS"}, {"name": "تمثال ابيض", "qty": 3, "per": "fixed", "note": "Tamaseel CPS"}, {"name": "ستاند خشب مفرغ", "qty": 3, "per": "fixed", "note": "Zoom Out"}, {"name": "صور خشب", "qty": 0, "per": "fixed", "note": "Zoom Out · الكمية: ل 3 سيت"}]}, {"id": "era-of-unity", "name": "Era of Unity", "items": [{"name": "الاستاند الخشب", "qty": 1, "per": "fixed", "note": "Blind Archery"}, {"name": "الاشكال الخشب اللي هينشنوا عليها", "qty": 5, "per": "fixed", "note": "Blind Archery"}, {"name": "القوس", "qty": 3, "per": "fixed", "note": "Blind Archery"}, {"name": "السهم", "qty": 9, "per": "fixed", "note": "Blind Archery"}, {"name": "قرمة صغيرة", "qty": 2, "per": "fixed", "note": "Blind Archery"}, {"name": "الغميات", "qty": 10, "per": "fixed", "note": "Blind Archery"}, {"name": "اعلام", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "الشنطة البيضا القماش", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "Conquer Map", "qty": 7, "per": "fixed", "note": "Generic"}, {"name": "Stamp", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "شنطه عدة كاملة", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "Coins", "qty": 70, "per": "fixed", "note": "Generic"}, {"name": "فيزتات سودة للكوترينرز", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "Scroll Manuals", "qty": 10, "per": "fixed", "note": "Generic"}, {"name": "اقماع كبيرة", "qty": 5, "per": "fixed", "note": "Generic"}, {"name": "علم لوجيك الابيض", "qty": 3, "per": "fixed", "note": "Generic"}, {"name": "اعلام لوجيك", "qty": 4, "per": "fixed", "note": "Generic"}, {"name": "Table signs (Acrylic)", "qty": 4, "per": "fixed", "note": "Generic"}, {"name": "علم لوجيك الاخضر", "qty": 3, "per": "fixed", "note": "Generic"}, {"name": "فيزتات خضراء للادمنز", "qty": 10, "per": "fixed", "note": "Generic"}, {"name": "الاستاند الخشب علي شكل درع", "qty": 1, "per": "fixed", "note": "Mathematical Aim Game"}, {"name": "الحبال", "qty": 12, "per": "fixed", "note": "Mathematical Aim Game · الكمية: 12 للست اب"}, {"name": "المنجنيق", "qty": 1, "per": "fixed", "note": "Siege The Castle"}, {"name": "الاستيك", "qty": 1, "per": "fixed", "note": "Siege The Castle · الكمية: 1لكل سيت ا + 1 زيادة لو اتقطع"}, {"name": "كور تنس", "qty": 20, "per": "fixed", "note": "Siege The Castle"}, {"name": "الابراج اللي بينشنوا عليها", "qty": 5, "per": "fixed", "note": "Siege The Castle · الكمية: 5ابراج لكل سيت اب احجام مختلفة"}, {"name": "قرم صغيرة", "qty": 3, "per": "fixed", "note": "Siege The Castle"}, {"name": "عصيان خشب (بتاعة بيدز)", "qty": 2, "per": "fixed", "note": "The Balance Net"}, {"name": "جردل حديد صغير", "qty": 4, "per": "fixed", "note": "The Balance Net"}, {"name": "حبل سلبة (هيتربط علي شكل شبكة)", "qty": 4, "per": "fixed", "note": "The Balance Net"}, {"name": "جركن", "qty": 12, "per": "fixed", "note": "The Balance Net"}, {"name": "صندوق حاجة ساقعة", "qty": 12, "per": "fixed", "note": "The Balance Net"}, {"name": "شكاير لتغطية الجراكن", "qty": 12, "per": "fixed", "note": "The Balance Net"}, {"name": "حبال الشبكة", "qty": 0, "per": "fixed", "note": "The Balance Net · الكمية: كله"}, {"name": "الجرادل الخشب", "qty": 0, "per": "fixed", "note": "The Balance Net · الكمية: كله"}, {"name": "جردل خشب صغير", "qty": 2, "per": "fixed", "note": "The Balance Net"}, {"name": "جوانتيات الخشب", "qty": 10, "per": "fixed", "note": "The Chunky Tree Chunks"}, {"name": "كون برتقالي 2", "qty": 6, "per": "fixed", "note": "The Chunky Tree Chunks"}, {"name": "الفينيل", "qty": 1, "per": "fixed", "note": "The King's Carriage"}, {"name": "لوح خشب", "qty": 1, "per": "fixed", "note": "The King's Carriage"}, {"name": "حبال", "qty": 12, "per": "fixed", "note": "The King's Carriage"}, {"name": "العربية الخشب الصغيرة", "qty": 1, "per": "fixed", "note": "The King's Carriage"}, {"name": "اكياس ارز", "qty": 5, "per": "fixed", "note": "The King's Carriage · الكمية: 5ك"}, {"name": "قرم خشب صغيرة", "qty": 12, "per": "fixed", "note": "The King's Carriage"}, {"name": "شنطه عدة", "qty": 8, "per": "fixed", "note": "القلعة"}, {"name": "ابراج", "qty": 6, "per": "fixed", "note": "القلعة"}, {"name": "حيطة", "qty": 0, "per": "fixed", "note": "القلعة · الكمية: كلها 6"}, {"name": "البوابة", "qty": 1, "per": "fixed", "note": "القلعة"}, {"name": "مسامير بصواميل", "qty": 500, "per": "fixed", "note": "القلعة"}, {"name": "مفكات", "qty": 20, "per": "fixed", "note": "القلعة"}, {"name": "مفتاح الانكيه", "qty": 8, "per": "fixed", "note": "القلعة"}, {"name": "حبل دوباره", "qty": 8, "per": "fixed", "note": "القلعة · الكمية: 8 متر"}, {"name": "قفل بمفتاح", "qty": 3, "per": "fixed", "note": "بلايند فولد"}]}, {"id": "voyager", "name": "VoyageR", "items": [{"name": "مكتب (عليه 3 لوجو)", "qty": 3, "per": "fixed", "note": ""}, {"name": "مكتبة", "qty": 3, "per": "fixed", "note": ""}, {"name": "مراية", "qty": 3, "per": "fixed", "note": ""}, {"name": "لوح خشب (مترين)", "qty": 3, "per": "fixed", "note": ""}, {"name": "خزنة (اتأكد انها شغالة)", "qty": 3, "per": "fixed", "note": ""}, {"name": "استاند فلب شارت", "qty": 3, "per": "fixed", "note": ""}, {"name": "صندوق خشب اسود", "qty": 3, "per": "fixed", "note": ""}, {"name": "قمر مخروم", "qty": 3, "per": "fixed", "note": ""}, {"name": "حامل ورق", "qty": 3, "per": "fixed", "note": ""}, {"name": "مشترك", "qty": 3, "per": "fixed", "note": ""}, {"name": "مقصات", "qty": 3, "per": "fixed", "note": ""}, {"name": "صندوق عدة (مفكات )", "qty": 1, "per": "fixed", "note": ""}, {"name": "متر", "qty": 3, "per": "fixed", "note": ""}, {"name": "مسامير قلاوظ", "qty": 100, "per": "fixed", "note": ""}, {"name": "ماكيتا مشحونة", "qty": 3, "per": "fixed", "note": ""}]}, {"id": "ice-cream-x-gleem", "name": "Ice Cream x Gleem", "items": [{"name": "الباك دروب الفلاش", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "كرسى البحر", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "البوابة", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "السبورات السودة الصغيرة اللى بنكتب عليها اسم اللعبة", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "كل الديكوات بتاعت ايس كريم فى جليم", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "لوجو ايس كريم الكبير", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "القمسان المشجرة", "qty": 12, "per": "fixed", "note": "Generic"}, {"name": "موكب itv", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "صندوق الفريسكا", "qty": 1, "per": "fixed", "note": "Generic"}, {"name": "ااعلام لوجيك", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "الزهرة الكبيرة", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "باك دروب الراكيت", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "كشك جريد بايتس اللى هيبقا ابيض و يتعمل عم صلاح", "qty": 2, "per": "fixed", "note": "Generic"}, {"name": "المسامير و شيك عليها يا سيد", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "الجرادل الكبيره بتاعت الماية", "qty": 2, "per": "fixed", "note": "Generic"}, {"name": "العوامات الصغيرة", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "قماش ملون للبولنج الكبير", "qty": 3, "per": "fixed", "note": "البولينج"}, {"name": "عوامات البولنج", "qty": 9, "per": "fixed", "note": "البولينج"}, {"name": "العجلة الى بتلف اللى عليها الاغانى", "qty": 2, "per": "fixed", "note": "الديسكو ويل"}, {"name": "الراكيت", "qty": 72, "per": "fixed", "note": "الراكيت"}, {"name": "كرة التنس", "qty": 0, "per": "fixed", "note": "الراكيت · الكمية: كلها"}, {"name": "كرة الركيت", "qty": 24, "per": "fixed", "note": "الركيت"}, {"name": "مدارب الركيت كلها", "qty": 36, "per": "fixed", "note": "الركيت"}, {"name": "اقماع كبير", "qty": 10, "per": "fixed", "note": "الزعانف"}, {"name": "الزعانف مجوز", "qty": 0, "per": "fixed", "note": "الزعانف · الكمية: كلها"}, {"name": "اقماع صغير", "qty": 20, "per": "fixed", "note": "الزعانف"}, {"name": "نظارات البحر", "qty": 10, "per": "fixed", "note": "الزعانف"}, {"name": "الاستند بتاع الكرة الفولى", "qty": 3, "per": "fixed", "note": "الفولى"}, {"name": "شبكة الفولى", "qty": 3, "per": "fixed", "note": "الفولى"}, {"name": "الحلافات بتاعتها", "qty": 3, "per": "fixed", "note": "الفولى"}, {"name": "كرة الفولى", "qty": 0, "per": "fixed", "note": "الفولى · الكمية: كلها"}, {"name": "لعبه الفولي (الشبكه بالاطواق)", "qty": 2, "per": "fixed", "note": "الفولى"}, {"name": "كورة فولي", "qty": 7, "per": "fixed", "note": "الفولى"}, {"name": "الستاند اللي فيه الحلقات", "qty": 2, "per": "fixed", "note": "الفولى"}, {"name": "استند الاغانى اللى فية 3 مكعبات", "qty": 2, "per": "fixed", "note": "كاسيت"}, {"name": "الاستند بتاعة", "qty": 2, "per": "fixed", "note": "كاسيت"}, {"name": "زمارة بتاعة Vintage Wheel", "qty": 0, "per": "fixed", "note": "كشك عم صلاح"}, {"name": "كشك عم صلاح", "qty": 1, "per": "fixed", "note": "كشك عم صلاح"}, {"name": "ساعة كاسيو", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "بنك الحظ", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "السلم و التعبان", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "جيم بوي", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "واكمان", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "مجلة ميكي", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "بوستر تسعيناتي", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "مجلةتسعيناتي", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "جرنال", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "شريط فيديو", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "شريط كاسيت", "qty": 0, "per": "fixed", "note": "كشك عم صلاح · الكمية: 0"}, {"name": "البسين اللى بيتنفخ", "qty": 2, "per": "fixed", "note": "وتير باكت"}, {"name": "جردل شفاف", "qty": 2, "per": "fixed", "note": "وتير باكت"}, {"name": "قرمة صغيرة", "qty": 20, "per": "fixed", "note": "وتير باكت"}, {"name": "جردل البحر", "qty": 4, "per": "fixed", "note": "وتير باكت"}, {"name": "قماش ملون للقرم", "qty": 20, "per": "fixed", "note": "وتير باكت"}, {"name": "جاكت اصفر ( وتير بروف )", "qty": 20, "per": "fixed", "note": "وتير باكت"}]}, {"id": "full-picture", "name": "Full Picture", "items": [{"name": "البلتوهات البيضه للتلوين", "qty": 80, "per": "fixed", "note": "Generic"}, {"name": "الالوان قورة", "qty": 0, "per": "fixed", "note": "Generic · الكمية: كل اللى عندك"}, {"name": "شنطة العدة", "qty": 2, "per": "fixed", "note": "Generic"}, {"name": "الدباسة بتاعت الخشب", "qty": 1, "per": "fixed", "note": "Generic"}, {"name": "اسهم الدارتس", "qty": 0, "per": "fixed", "note": "Generic · الكمية: كلها"}, {"name": "اوفراول للتلوين", "qty": 8, "per": "fixed", "note": "Generic"}, {"name": "تيشرت كو-ترينر", "qty": 7, "per": "fixed", "note": "Generic"}, {"name": "منفاخ كهرباء", "qty": 4, "per": "fixed", "note": "Generic"}, {"name": "اشكال التنجرم ال 3", "qty": 0, "per": "fixed", "note": "البزل التانجرم"}, {"name": "خشب التانجرم كلة الملون", "qty": 0, "per": "fixed", "note": "البزل التانجرم"}, {"name": "الاقماع الكبيرة", "qty": 12, "per": "fixed", "note": "بليند فولد"}, {"name": "الاقماع الصغيرة", "qty": 0, "per": "fixed", "note": "بليند فولد · الكمية: كلها"}, {"name": "صندوق اسود", "qty": 4, "per": "fixed", "note": "بليند فولد"}, {"name": "الكونتينر", "qty": 4, "per": "fixed", "note": "بليند فولد"}, {"name": "الغمايات", "qty": 30, "per": "fixed", "note": "بليند فولد"}, {"name": "الجردل الكبير", "qty": 4, "per": "fixed", "note": "بليند فولد"}, {"name": "جردل البحر الاخضر", "qty": 6, "per": "fixed", "note": "بليند فولد"}, {"name": "خشب البلونات", "qty": 1, "per": "fixed", "note": "خشب البلونات"}, {"name": "الدارتس", "qty": 30, "per": "fixed", "note": "خشب البلونات"}, {"name": "خشب الفوكس رينج الاخضر", "qty": 10, "per": "fixed", "note": "فوكس رينج"}, {"name": "حبل الفوكس رينج", "qty": 2, "per": "fixed", "note": "فوكس رينج"}, {"name": "القرم الصغيرة", "qty": 28, "per": "fixed", "note": "وتير باكت"}, {"name": "الجردل الشفاف الكبير", "qty": 4, "per": "fixed", "note": "وتير باكت"}, {"name": "جرادل البحر الصغيرة", "qty": 10, "per": "fixed", "note": "وتير باكت"}, {"name": "افور اول الاصفر", "qty": 30, "per": "fixed", "note": "وتير باكت"}, {"name": "قورم  كبيرة", "qty": 30, "per": "fixed", "note": "ودين باث"}, {"name": "خشب ٢ متر", "qty": 3, "per": "fixed", "note": "ودين باث"}, {"name": "خشب متر و نص", "qty": 6, "per": "fixed", "note": "ودين باث"}, {"name": "جوانتيات", "qty": 30, "per": "fixed", "note": "ودين باث"}]}, {"id": "cities", "name": "Cities", "items": [{"name": "بورد البالونات الخشب", "qty": 0, "per": "fixed", "note": "Balloons"}, {"name": "اسهم الدارتس", "qty": 0, "per": "fixed", "note": "Balloons"}, {"name": "الاقماع الكبيرة", "qty": 12, "per": "fixed", "note": "Blind folds"}, {"name": "الاقماع الصغيرة", "qty": 0, "per": "fixed", "note": "Blind folds · الكمية: كلها"}, {"name": "الكونتينر", "qty": 3, "per": "fixed", "note": "Blind folds"}, {"name": "صندوق اسود", "qty": 6, "per": "fixed", "note": "Blind folds"}, {"name": "الغمايات", "qty": 0, "per": "fixed", "note": "Blind folds · الكمية: كلها"}, {"name": "الجردل الكبير", "qty": 0, "per": "fixed", "note": "Blind folds"}, {"name": "جردل البحر الاخضر", "qty": 10, "per": "fixed", "note": "Blind folds"}, {"name": "مكتبة فويجر", "qty": 1, "per": "fixed", "note": "Cities"}, {"name": "بوردات سيتى", "qty": 1, "per": "fixed", "note": "Cities · الكمية: 1,2,3,6,7,8"}, {"name": "بوكسات سيتى", "qty": 0, "per": "fixed", "note": "Cities · الكمية: كلها"}, {"name": "خشب الفوكس رينج الاخضر", "qty": 0, "per": "fixed", "note": "Focus Ring · الكمية: كلة"}, {"name": "الحبل", "qty": 3, "per": "fixed", "note": "Focus Ring"}, {"name": "خشب التانجرام الملون", "qty": 0, "per": "fixed", "note": "Tangram"}, {"name": "ورق الاشكال", "qty": 0, "per": "fixed", "note": "Tangram"}, {"name": "البسين البيتنفخ", "qty": 2, "per": "fixed", "note": "Water Bucket"}, {"name": "جردل شفاف", "qty": 2, "per": "fixed", "note": "Water Bucket"}, {"name": "قرمة صغيرة", "qty": 23, "per": "fixed", "note": "Water Bucket"}, {"name": "جردل البحر", "qty": 10, "per": "fixed", "note": "Water Bucket"}, {"name": "جاكت اصفر", "qty": 23, "per": "fixed", "note": "Water Bucket"}, {"name": "قرم كبيرة", "qty": 0, "per": "fixed", "note": "Wooden Path · الكمية: كلها"}, {"name": "خشب 2 متر", "qty": 2, "per": "fixed", "note": "Wooden Path"}, {"name": "خشب 2 متر و نص", "qty": 4, "per": "fixed", "note": "Wooden Path"}, {"name": "جوانتيات", "qty": 36, "per": "fixed", "note": "Wooden Path · الكمية: 36 مجوز"}, {"name": "قمع", "qty": 6, "per": "fixed", "note": "Wooden Path"}, {"name": "السبوره السودة الكبيرة", "qty": 1, "per": "fixed", "note": ""}, {"name": "فستات برتقالى", "qty": 3, "per": "fixed", "note": ""}]}, {"id": "itv", "name": "iTV", "items": [{"name": "ستاندات", "qty": 2, "per": "fixed", "note": "ITV"}, {"name": "شماعات", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "صفارات", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "فيست برتقالي", "qty": 10, "per": "fixed", "note": "ITV"}, {"name": "لبس رياضة", "qty": 1, "per": "fixed", "note": "ITV"}, {"name": "مرايل بالطواقي", "qty": 10, "per": "fixed", "note": "ITV"}, {"name": "بولة بلاستك وسط", "qty": 4, "per": "fixed", "note": "ITV"}, {"name": "مضرب بيض", "qty": 2, "per": "fixed", "note": "ITV"}, {"name": "عصاية خشب", "qty": 2, "per": "fixed", "note": "ITV"}, {"name": "بورد تقطيع", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "تليفون قديم", "qty": 1, "per": "fixed", "note": "ITV"}, {"name": "شنطة مكتب", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "بلطو ابيض", "qty": 10, "per": "fixed", "note": "ITV"}, {"name": "سلاسل حديد", "qty": 1, "per": "fixed", "note": "ITV"}, {"name": "بلطو مشمع اصفر", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "لبس الامن", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "عبايات حريمي صعيدي", "qty": 10, "per": "fixed", "note": "ITV"}, {"name": "طرح صعيدي حريمي", "qty": 10, "per": "fixed", "note": "ITV"}, {"name": "جلابيات رجالي", "qty": 10, "per": "fixed", "note": "ITV"}, {"name": "شال ابيض", "qty": 12, "per": "fixed", "note": "ITV"}, {"name": "قلل", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "نابوت", "qty": 2, "per": "fixed", "note": "ITV"}, {"name": "مسدس", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "قنبلة", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "اوفرال برتقالي", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "اوفرال احمر", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "بواريك شعر", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "لبس تنكري", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "عوامات سباحة", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "نظارات شمس", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "شماسي", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "خوذة", "qty": 5, "per": "fixed", "note": "ITV"}, {"name": "ادوات طبخ متنوعة", "qty": 15, "per": "fixed", "note": "ITV"}, {"name": "كابات (طواقي)", "qty": 0, "per": "fixed", "note": "ITV · الكمية: كله"}, {"name": "لبس فراعنة", "qty": 10, "per": "fixed", "note": "ITV"}]}, {"id": "drumatics", "name": "Drumatics", "items": [{"name": "طبلة", "qty": 1, "per": "person", "note": ""}, {"name": "جيمبي", "qty": 10, "per": "fixed", "note": ""}, {"name": "درابوكا", "qty": 70, "per": "fixed", "note": ""}, {"name": "دف", "qty": 15, "per": "fixed", "note": ""}]}, {"id": "survivors", "name": "Survivors", "items": [{"name": "الجزيرة", "qty": 3, "per": "fixed", "note": ""}, {"name": "الساعة الرملية", "qty": 6, "per": "fixed", "note": ""}, {"name": "صندوق اسود", "qty": 9, "per": "fixed", "note": ""}]}, {"id": "dysfunctional-murder", "name": "Dysfunctional Murder", "items": [{"name": "عرببيات", "qty": 3, "per": "fixed", "note": ""}, {"name": "مكيتة", "qty": 3, "per": "fixed", "note": ""}, {"name": "لقمة مكيتة", "qty": 3, "per": "fixed", "note": ""}, {"name": "ستاندات بوز", "qty": 6, "per": "fixed", "note": ""}, {"name": "شكوش المزاد", "qty": 1, "per": "fixed", "note": ""}, {"name": "مفكات", "qty": 10, "per": "fixed", "note": ""}, {"name": "مفتاح امريكاني", "qty": 3, "per": "fixed", "note": ""}, {"name": "منفاخ", "qty": 1, "per": "fixed", "note": ""}, {"name": "صبورة سوداء صغيرة", "qty": 3, "per": "fixed", "note": ""}, {"name": "اقماع", "qty": 30, "per": "fixed", "note": ""}, {"name": "مقص", "qty": 3, "per": "fixed", "note": ""}, {"name": "سبورة سودة كبيرة", "qty": 1, "per": "fixed", "note": ""}, {"name": "زرادية", "qty": 6, "per": "fixed", "note": ""}, {"name": "شواكيش", "qty": 6, "per": "fixed", "note": ""}, {"name": "كراسي", "qty": 3, "per": "fixed", "note": ""}, {"name": "مفتاح صليبة", "qty": 3, "per": "fixed", "note": ""}, {"name": "جونتيات", "qty": 30, "per": "fixed", "note": ""}]}, {"id": "vintage-wheels", "name": "Vintage Wheels", "items": [{"name": "عرببيات", "qty": 3, "per": "fixed", "note": ""}, {"name": "مكيتة", "qty": 3, "per": "fixed", "note": ""}, {"name": "لقمة مكيتة", "qty": 3, "per": "fixed", "note": ""}, {"name": "ستاندات بوز", "qty": 6, "per": "fixed", "note": ""}, {"name": "شكوش المزاد", "qty": 1, "per": "fixed", "note": ""}, {"name": "مفكات", "qty": 10, "per": "fixed", "note": ""}, {"name": "مفتاح امريكاني", "qty": 3, "per": "fixed", "note": ""}, {"name": "منفاخ", "qty": 1, "per": "fixed", "note": ""}, {"name": "صبورة سوداء", "qty": 3, "per": "fixed", "note": ""}, {"name": "اقماع", "qty": 30, "per": "fixed", "note": ""}, {"name": "مقص", "qty": 3, "per": "fixed", "note": ""}, {"name": "سبورة سودة كبيرة", "qty": 1, "per": "fixed", "note": ""}, {"name": "زرادية", "qty": 6, "per": "fixed", "note": ""}, {"name": "شواكيش", "qty": 6, "per": "fixed", "note": ""}, {"name": "كراسي", "qty": 3, "per": "fixed", "note": ""}, {"name": "مفتاح صليبة", "qty": 3, "per": "fixed", "note": ""}]}, {"id": "raya-sakina", "name": "Raya & Sakina", "items": [{"name": "حاجات ريا و سكينة", "qty": 0, "per": "fixed", "note": ""}, {"name": "طاولة", "qty": 10, "per": "fixed", "note": ""}, {"name": "البرميل الازرق اللى فية الهدوم", "qty": 2, "per": "fixed", "note": ""}, {"name": "مبخرة", "qty": 1, "per": "fixed", "note": ""}, {"name": "يفط خشب", "qty": 9, "per": "fixed", "note": ""}, {"name": "يفط خشب بتاعت الاسيشنز كل ممثل", "qty": 9, "per": "fixed", "note": ""}, {"name": "فخار مشكل", "qty": 30, "per": "fixed", "note": ""}, {"name": "حصيره", "qty": 8, "per": "fixed", "note": ""}, {"name": "عربية الكبدة", "qty": 1, "per": "fixed", "note": ""}, {"name": "ستاند العيش", "qty": 1, "per": "fixed", "note": ""}, {"name": "ترايزات خشب", "qty": 9, "per": "fixed", "note": ""}, {"name": "كراسي خشب", "qty": 36, "per": "fixed", "note": ""}, {"name": "اقفاص", "qty": 12, "per": "fixed", "note": ""}, {"name": "باك دروب جواهرجي", "qty": 1, "per": "fixed", "note": ""}, {"name": "فاترينه ازاز", "qty": 4, "per": "fixed", "note": ""}, {"name": "ترايزه خشب قهوة", "qty": 5, "per": "fixed", "note": ""}, {"name": "مسطره خشب", "qty": 1, "per": "fixed", "note": ""}, {"name": "عربية الحمص", "qty": 1, "per": "fixed", "note": ""}, {"name": "طبلية", "qty": 1, "per": "fixed", "note": ""}, {"name": "قدرة حمص كبيرة بالعين", "qty": 1, "per": "fixed", "note": ""}, {"name": "ادوات الزراعة", "qty": 4, "per": "fixed", "note": ""}, {"name": "باك دروب خشب لادوات الزراعة", "qty": 1, "per": "fixed", "note": ""}, {"name": "بوكس خشب بتوع الخواجة جون", "qty": 10, "per": "fixed", "note": ""}, {"name": "شوال القطن كبير", "qty": 2, "per": "fixed", "note": ""}, {"name": "طقطوقة حديد", "qty": 1, "per": "fixed", "note": ""}, {"name": "مكينة خياطة", "qty": 2, "per": "fixed", "note": ""}, {"name": "مانيكان", "qty": 2, "per": "fixed", "note": ""}, {"name": "شيش", "qty": 4, "per": "fixed", "note": ""}, {"name": "صنية نحاس", "qty": 1, "per": "fixed", "note": ""}, {"name": "حصيرة كليم", "qty": 6, "per": "fixed", "note": ""}, {"name": "قفة", "qty": 1, "per": "fixed", "note": ""}, {"name": "جلابية حريمي", "qty": 50, "per": "fixed", "note": ""}, {"name": "جلابية رجالي", "qty": 100, "per": "fixed", "note": ""}, {"name": "يشمك", "qty": 15, "per": "fixed", "note": ""}, {"name": "تليفون قديم", "qty": 1, "per": "fixed", "note": ""}, {"name": "منديل ملون", "qty": 15, "per": "fixed", "note": ""}, {"name": "بفات جلد", "qty": 10, "per": "fixed", "note": ""}, {"name": "ملاية لف", "qty": 15, "per": "fixed", "note": ""}, {"name": "بوكس اكسسوارات دهب", "qty": 1, "per": "fixed", "note": ""}, {"name": "طربوش", "qty": 20, "per": "fixed", "note": ""}, {"name": "عدسة مكبرة", "qty": 1, "per": "fixed", "note": ""}, {"name": "منشة", "qty": 20, "per": "fixed", "note": ""}, {"name": "ستارة شراشيب", "qty": 1, "per": "fixed", "note": ""}, {"name": "قماش", "qty": 60, "per": "fixed", "note": ""}, {"name": "طقم كوبيات", "qty": 1, "per": "fixed", "note": ""}, {"name": "جلبية سودة لام فرخات بالشال الاسود و الحزام الابيض", "qty": 1, "per": "fixed", "note": ""}, {"name": "سبرتاية بالصينية", "qty": 1, "per": "fixed", "note": ""}, {"name": "جلبية سودة لقدرية", "qty": 1, "per": "fixed", "note": ""}, {"name": "جلبية بدم", "qty": 1, "per": "fixed", "note": ""}, {"name": "مكنة القطن", "qty": 1, "per": "fixed", "note": ""}, {"name": "فازة بورد", "qty": 15, "per": "fixed", "note": ""}, {"name": "القطن", "qty": 0, "per": "fixed", "note": ""}, {"name": "استاند بيدز", "qty": 5, "per": "fixed", "note": ""}, {"name": "شال فرو", "qty": 1, "per": "fixed", "note": ""}, {"name": "استندات البيدز و استندات الهدوم كلها", "qty": 0, "per": "fixed", "note": ""}, {"name": "مقص", "qty": 13, "per": "fixed", "note": ""}, {"name": "القماش بتاع الخياطة كله", "qty": 0, "per": "fixed", "note": ""}, {"name": "بدلة الرقص الحمراء", "qty": 0, "per": "fixed", "note": ""}, {"name": "جلبية زرقاء بتاعت زهراء", "qty": 0, "per": "fixed", "note": ""}, {"name": "دومينو", "qty": 0, "per": "fixed", "note": "الكمية: اللي موجود"}, {"name": "وصلات كهربا", "qty": 0, "per": "fixed", "note": "الكمية: كله"}]}, {"id": "great-bites", "name": "Great Bites", "items": [{"name": "الاكشاك", "qty": 3, "per": "fixed", "note": ""}, {"name": "السبورة لكل كشك", "qty": 8, "per": "fixed", "note": ""}, {"name": "حوض بالكولمن و البرميل", "qty": 2, "per": "fixed", "note": ""}, {"name": "اوفرول برتقالي", "qty": 5, "per": "fixed", "note": ""}, {"name": "اوفرول اخضر", "qty": 10, "per": "fixed", "note": ""}, {"name": "اوفرول رصاصي", "qty": 5, "per": "fixed", "note": ""}, {"name": "اوفرول ازرق", "qty": 10, "per": "fixed", "note": ""}, {"name": "اوفرول احمر", "qty": 10, "per": "fixed", "note": ""}, {"name": "قلاية", "qty": 4, "per": "fixed", "note": ""}, {"name": "ايس بوكس", "qty": 4, "per": "fixed", "note": ""}, {"name": "شواية", "qty": 1, "per": "fixed", "note": ""}, {"name": "بوتجاز", "qty": 4, "per": "fixed", "note": ""}, {"name": "خلاط", "qty": 3, "per": "fixed", "note": ""}, {"name": "نشابة", "qty": 2, "per": "fixed", "note": ""}, {"name": "شبكة الشواية", "qty": 1, "per": "fixed", "note": ""}, {"name": "اعلام لوجيك الجديدة", "qty": 5, "per": "fixed", "note": ""}, {"name": "مشتراكات", "qty": 5, "per": "fixed", "note": ""}, {"name": "ريش الشواية", "qty": 1, "per": "fixed", "note": ""}, {"name": "كشك العينة الكبير", "qty": 1, "per": "fixed", "note": ""}, {"name": "باسكت زبالة", "qty": 10, "per": "fixed", "note": ""}, {"name": "المشمع", "qty": 0, "per": "fixed", "note": "الكمية: كلة"}, {"name": "مشتركات", "qty": 0, "per": "fixed", "note": "الكمية: كله"}, {"name": "وصلات", "qty": 0, "per": "fixed", "note": "الكمية: كله"}, {"name": "صواني خوص او بلاستي", "qty": 0, "per": "fixed", "note": "الكمية: كله"}, {"name": "السبت اللي بنحط فيه الفاكهة و الخضار", "qty": 0, "per": "fixed", "note": "الكمية: كله"}, {"name": "الصواميل و شنط العدة", "qty": 0, "per": "fixed", "note": "الكمية: يكفي 8 اكشاك"}]}, {"id": "mocktails", "name": "Mocktails", "items": [{"name": "كشك الماركت الابيض الكبير", "qty": 1, "per": "fixed", "note": ""}, {"name": "الاكشاك", "qty": 4, "per": "fixed", "note": ""}, {"name": "سباتيولا", "qty": 8, "per": "fixed", "note": ""}, {"name": "مضرب بيض", "qty": 8, "per": "fixed", "note": ""}, {"name": "مبشرة", "qty": 12, "per": "fixed", "note": ""}, {"name": "مقشرة البطاطس", "qty": 8, "per": "fixed", "note": ""}, {"name": "فرشة", "qty": 8, "per": "fixed", "note": ""}, {"name": "مشتراكات", "qty": 5, "per": "fixed", "note": ""}, {"name": "صبورة سوداة صغيرة", "qty": 4, "per": "fixed", "note": ""}, {"name": "ايس بوكس", "qty": 4, "per": "fixed", "note": ""}, {"name": "بولة وسط", "qty": 12, "per": "fixed", "note": "الماركت"}, {"name": "بولة كبيرة", "qty": 40, "per": "fixed", "note": "الماركت"}, {"name": "عصارة ليمون", "qty": 12, "per": "fixed", "note": "الماركت"}, {"name": "بولة صغيرة", "qty": 12, "per": "fixed", "note": "الماركت"}, {"name": "ملعقة ايس كريم", "qty": 8, "per": "fixed", "note": "الماركت"}, {"name": "لوح تقطيع", "qty": 8, "per": "fixed", "note": "الماركت"}, {"name": "سكينة", "qty": 12, "per": "fixed", "note": "الماركت"}, {"name": "مصفاة", "qty": 12, "per": "fixed", "note": "الماركت"}, {"name": "شيكرز", "qty": 16, "per": "fixed", "note": "الماركت"}, {"name": "كوب معياري", "qty": 16, "per": "fixed", "note": "الماركت"}, {"name": "مقصات", "qty": 8, "per": "fixed", "note": "الماركت"}, {"name": "شفشق", "qty": 12, "per": "fixed", "note": "الماركت"}, {"name": "خلاط", "qty": 4, "per": "fixed", "note": "الماركت"}, {"name": "صبورة سوداة كبيرة", "qty": 1, "per": "fixed", "note": "الماركت"}, {"name": "قفص كبير", "qty": 5, "per": "fixed", "note": "الماركت"}, {"name": "السماعات", "qty": 3, "per": "fixed", "note": "الماركت"}]}, {"id": "pass-it-on", "name": "Pass It On", "items": [{"name": "مرايل", "qty": 30, "per": "fixed", "note": ""}, {"name": "قبعات الطبخ", "qty": 25, "per": "fixed", "note": ""}, {"name": "مشتركات", "qty": 4, "per": "fixed", "note": ""}, {"name": "بولة صغيرة", "qty": 6, "per": "fixed", "note": ""}, {"name": "بولة كبيرة", "qty": 6, "per": "fixed", "note": ""}]}, {"id": "squid-games", "name": "Squid Games", "items": [{"name": "سماعات اروند زا ورلد", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "اقماع", "qty": 40, "per": "fixed", "note": "Generic"}, {"name": "بوكس بلاستيك", "qty": 2, "per": "fixed", "note": "Generic"}, {"name": "مشنركات كهرباء", "qty": 0, "per": "fixed", "note": "Generic · الكمية: كلة"}, {"name": "اعلام الالعاب", "qty": 6, "per": "fixed", "note": "Generic"}, {"name": "الخطوات الخشب اخضر", "qty": 40, "per": "fixed", "note": "جلاس ستيبينج (Glass Steping )"}, {"name": "الخطوات الخشب احمر", "qty": 40, "per": "fixed", "note": "جلاس ستيبينج (Glass Steping )"}, {"name": "الخطوتين الكبار (بداية و نهاية)", "qty": 4, "per": "fixed", "note": "جلاس ستيبينج (Glass Steping )"}, {"name": "الفريم الخشب", "qty": 2, "per": "fixed", "note": "جلاس ستيبينج (Glass Steping )"}, {"name": "الاعلام السيد عملها", "qty": 8, "per": "fixed", "note": "جلاس ستيبينج (Glass Steping )"}, {"name": "العروسة الكبيرة", "qty": 1, "per": "fixed", "note": "ريد لايت - جرين لايت"}, {"name": "ساعات ستوب واتش", "qty": 6, "per": "fixed", "note": "عزت"}, {"name": "الماسكات الجديدة في الشركة", "qty": 0, "per": "fixed", "note": "عزت · الكمية: كلها"}, {"name": "المسدسات الطلق", "qty": 6, "per": "fixed", "note": "عزت"}, {"name": "الباكدروب الخشب باشكاله الثلاثة (دائرة و مربع و مثلث)", "qty": 2, "per": "fixed", "note": "فلاينج ستون (Flying Stones )"}, {"name": "المنجنيق", "qty": 2, "per": "fixed", "note": "فلاينج ستون (Flying Stones )"}, {"name": "اكياس رمله قطيفة تصنيع جديد", "qty": 40, "per": "fixed", "note": "فلاينج ستون (Flying Stones )"}, {"name": "كور تنس", "qty": 40, "per": "fixed", "note": "فلاينج ستون (Flying Stones )"}, {"name": "القطع المربعة شبه السوشي (لسة معمولة جديدة) في مشتريات عفيفي", "qty": 10, "per": "fixed", "note": "كوريان جاكس(koreaan Jacks)"}, {"name": "فليب تشارت بني", "qty": 2, "per": "fixed", "note": "كوريان جاكس(koreaan Jacks)"}, {"name": "تروفيز", "qty": 8, "per": "fixed", "note": "مشتريات عفيفي"}, {"name": "ستيكرات", "qty": 34, "per": "fixed", "note": "مشتريات عفيفي"}, {"name": "بانر الفليب تشارت", "qty": 2, "per": "fixed", "note": "مشتريات عفيفي"}, {"name": "الحبل شكل (دائرة)", "qty": 2, "per": "fixed", "note": "مينجل (mingle)"}, {"name": "الحبل شكل (مثلث)", "qty": 2, "per": "fixed", "note": "مينجل (mingle)"}, {"name": "الحبل شكل (مربع)", "qty": 2, "per": "fixed", "note": "مينجل (mingle)"}, {"name": "فليب تشارت", "qty": 2, "per": "fixed", "note": "مينجل (mingle)"}, {"name": "البورد البيتحط عليها الكروت الخشب", "qty": 2, "per": "fixed", "note": "هاوس كارد (House Of Cards)"}, {"name": "الكروت الخشب", "qty": 0, "per": "fixed", "note": "هاوس كارد (House Of Cards) · الكمية: كلها (اتنين سيت اب)"}, {"name": "استاند الكروت", "qty": 2, "per": "fixed", "note": "هاوس كارد (House Of Cards)"}]}, {"id": "olympics", "name": "Olympics", "items": [{"name": "اقماع برتقالي", "qty": 23, "per": "fixed", "note": "Generic"}, {"name": "اعلام لوجيك", "qty": 20, "per": "fixed", "note": "Generic"}, {"name": "لوجو اوليمبيكس الجديد", "qty": 1, "per": "fixed", "note": "Generic"}, {"name": "البوديوم الخشب البيتكرمه عليه الجديد", "qty": 20, "per": "fixed", "note": "Generic"}, {"name": "القرم الصيرة البنقف عليها", "qty": 30, "per": "fixed", "note": "Generic"}, {"name": "الحلقات الواسعة", "qty": 20, "per": "fixed", "note": "Generic"}, {"name": "فستات الكوترينر", "qty": 5, "per": "fixed", "note": "Generic"}, {"name": "فستات الادمنز", "qty": 0, "per": "fixed", "note": "Generic"}, {"name": "قرم  صغيرة", "qty": 30, "per": "fixed", "note": "The Chunky Tree Chunks"}, {"name": "جوانتيات الخشب", "qty": 10, "per": "fixed", "note": "The Chunky Tree Chunks"}, {"name": "كون برتقالي 2", "qty": 2, "per": "fixed", "note": "The Chunky Tree Chunks · الكمية: 2للسيت اب"}, {"name": "لعبه الفولي (الشبكه بالاطواق)", "qty": 1, "per": "fixed", "note": "waterpolo"}, {"name": "كورة فولي", "qty": 0, "per": "fixed", "note": "waterpolo · الكمية: كلها"}, {"name": "الستاند اللي فيه الحلقات", "qty": 1, "per": "fixed", "note": "waterpolo"}, {"name": "المنجنيق", "qty": 2, "per": "fixed", "note": "النبلة"}, {"name": "الاستيك", "qty": 1, "per": "fixed", "note": "النبلة · الكمية: 1لكل سيت ا + 1 زيادة لو اتقطع"}, {"name": "كور تنس", "qty": 0, "per": "fixed", "note": "النبلة · الكمية: كلها"}, {"name": "البوردات البيقفه عليها", "qty": 6, "per": "fixed", "note": "بوردات الرجل"}, {"name": "الجون", "qty": 1, "per": "fixed", "note": "كرة القدم"}, {"name": "كورة قدم", "qty": 3, "per": "fixed", "note": "كرة القدم"}, {"name": "جونتيات قرة القدم", "qty": 2, "per": "fixed", "note": "كرة القدم"}]}, {"id": "el-ard", "name": "El Ard", "items": [{"name": "فازة (ريا و سكينه بتوع القهوه)", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "خزنة", "qty": 12, "per": "fixed", "note": "البيوت"}, {"name": "صندوق الجيمبي برزة", "qty": 12, "per": "fixed", "note": "البيوت"}, {"name": "شكوش", "qty": 12, "per": "fixed", "note": "البيوت"}, {"name": "صندوق خشب", "qty": 24, "per": "fixed", "note": "البيوت"}, {"name": "شيشة", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "قدرة", "qty": 14, "per": "fixed", "note": "البيوت"}, {"name": "سبرتاية", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "غمايات", "qty": 40, "per": "fixed", "note": "البيوت"}, {"name": "مكينة خياطة", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "جوانتي اسود", "qty": 12, "per": "fixed", "note": "البيوت"}, {"name": "سلاسل", "qty": 30, "per": "fixed", "note": "البيوت"}, {"name": "دباسة خشب و دبابيس", "qty": 0, "per": "fixed", "note": "البيوت"}, {"name": "عليقة مفاتيح علي شكل قطة", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "برواز فيه صورة قطة", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "كليم\\حصيرة", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "شنطة علي شكل قطة", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "صندوق بيبسي", "qty": 4, "per": "fixed", "note": "البيوت"}, {"name": "ساعة منبه", "qty": 2, "per": "fixed", "note": "البيوت"}, {"name": "شوال", "qty": 12, "per": "fixed", "note": "البيوت"}, {"name": "كبايات ستانلس بغطاء", "qty": 6, "per": "fixed", "note": "البيوت"}, {"name": "برواز كبير", "qty": 12, "per": "fixed", "note": "البيوت"}, {"name": "شيكر", "qty": 36, "per": "fixed", "note": "البيوت"}, {"name": "نبله", "qty": 45, "per": "fixed", "note": "سلينج شوت"}, {"name": "كور التنس", "qty": 0, "per": "fixed", "note": "سلينج شوت · الكمية: كله"}, {"name": "زجاجة خضراء", "qty": 0, "per": "fixed", "note": "عام"}, {"name": "شارة كابتن", "qty": 12, "per": "fixed", "note": "عام"}, {"name": "جزوع خشب (ويف اتاك)", "qty": 20, "per": "fixed", "note": "عام"}, {"name": "جرادل زباله\\ باسكت", "qty": 0, "per": "fixed", "note": "عام · الكمية: كله"}, {"name": "خيط دبارة تخين", "qty": 0, "per": "fixed", "note": "عام"}, {"name": "مشتراكات و كابلات", "qty": 0, "per": "fixed", "note": "عام · الكمية: كله"}, {"name": "نابوت", "qty": 1, "per": "fixed", "note": "عام"}, {"name": "عدة (شنيور - مكيته ببنطه ربط - مكيته ببنطه تخريم - زرديات - مفكات)", "qty": 0, "per": "fixed", "note": "عام"}, {"name": "جلابية صعيدي رجالي", "qty": 0, "per": "fixed", "note": "ملابس · الكمية: كله"}, {"name": "طاقية", "qty": 0, "per": "fixed", "note": "ملابس · الكمية: كله"}, {"name": "شال ابيض", "qty": 0, "per": "fixed", "note": "ملابس · الكمية: كله"}, {"name": "عباية صعيدي حريمي", "qty": 0, "per": "fixed", "note": "ملابس · الكمية: كله"}, {"name": "طرحة سوداء كبيرة", "qty": 0, "per": "fixed", "note": "ملابس · الكمية: كله"}, {"name": "طرحة سوداء صغيرة", "qty": 0, "per": "fixed", "note": "ملابس · الكمية: كله"}, {"name": "استاند الهدوم للبس", "qty": 4, "per": "fixed", "note": "ملابس"}, {"name": "منيكان", "qty": 2, "per": "fixed", "note": "ملابس"}, {"name": "يافطة اتيليه امينة", "qty": 1, "per": "fixed", "note": "ملابس"}, {"name": "شماعات", "qty": 150, "per": "fixed", "note": "ملابس"}, {"name": "قرم (كبير و صغير)", "qty": 50, "per": "fixed", "note": "وتر باكتس"}, {"name": "خرطوم", "qty": 1, "per": "fixed", "note": "وتر باكتس"}, {"name": "اقفاص", "qty": 400, "per": "fixed", "note": "وتر باكتس"}, {"name": "بوكس شفاف", "qty": 6, "per": "fixed", "note": "وتر باكتس"}, {"name": "جردل اخضر صغير", "qty": 12, "per": "fixed", "note": "وتر باكتس"}, {"name": "كوز", "qty": 12, "per": "fixed", "note": "وتر باكتس"}]}, {"id": "summer-nomad", "name": "Summer Nomad", "items": [{"name": "الباك الدروب المخرم", "qty": 2, "per": "fixed", "note": "املفى - ليمون اسكويز"}, {"name": "اكياس الرملة الصغيرة اللى هيتلعب بيها", "qty": 20, "per": "fixed", "note": "املفى - ليمون اسكويز"}, {"name": "الشماسى بتاعت البحر", "qty": 3, "per": "fixed", "note": "املفى - ليمون اسكويز"}, {"name": "الكراسى بتاعت البحر", "qty": 2, "per": "fixed", "note": "املفى - ليمون اسكويز"}, {"name": "شبكة الفولى الحقيقة", "qty": 2, "per": "fixed", "note": "برازيل - فولى بالونز"}, {"name": "الاستند الجديد بتاع الفولى 2 استند بالاقعدة", "qty": 2, "per": "fixed", "note": "برازيل - فولى بالونز"}, {"name": "صناديق البيبسى", "qty": 12, "per": "fixed", "note": "برازيل - فولى بالونز"}, {"name": "طبلة جيمبى", "qty": 3, "per": "fixed", "note": "برازيل - فولى بالونز"}, {"name": "شيكرز", "qty": 0, "per": "fixed", "note": "برازيل - فولى بالونز"}, {"name": "ايس بوكسات ملونة", "qty": 6, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "جرادل البحر", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "لعب البحر", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "عومات البحر", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "اقماع", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "وشوش افريقا", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "اليفطيم اللى عملتهم", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "قماش الخيم الاخضر", "qty": 2, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "الاعلام اللى عزت هيستلمها من على زيدان", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "اشرف هيجيب الخيم من المخزن الايجار", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "مجات فويجر من عزت", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "تيشيرت جنوب افريفيا من عزت", "qty": 0, "per": "fixed", "note": "جنوب افريقيا - بينجون ريس"}, {"name": "الزعانف مجوز", "qty": 0, "per": "fixed", "note": "مصر - الزعانف · الكمية: كلها"}, {"name": "اقماع كبير", "qty": 50, "per": "fixed", "note": "مصر - الزعانف"}, {"name": "اقماع صغير", "qty": 50, "per": "fixed", "note": "مصر - الزعانف"}, {"name": "نظارات البحر", "qty": 10, "per": "fixed", "note": "مصر - الزعانف"}, {"name": "شبكة الصياد الجديدة + الحبل 5 متر", "qty": 0, "per": "fixed", "note": "مصر - الزعانف"}, {"name": "القورم الصغيرة", "qty": 10, "per": "fixed", "note": "مصر - الزعانف"}, {"name": "البور الجديد الخشب", "qty": 2, "per": "fixed", "note": "هواى - سسرفيك ريس"}, {"name": "الحبل الى هيشد البورد", "qty": 2, "per": "fixed", "note": "هواى - سسرفيك ريس"}, {"name": "اقماع كبيرة", "qty": 10, "per": "fixed", "note": "هواى - سسرفيك ريس"}, {"name": "اقماع صغيرة", "qty": 20, "per": "fixed", "note": "هواى - سسرفيك ريس"}, {"name": "اليفطة الجديدة الاسهم", "qty": 0, "per": "fixed", "note": "هواى - سسرفيك ريس"}, {"name": "البورد ال MDF الزينة", "qty": 2, "per": "fixed", "note": "هواى - سسرفيك ريس"}]}, {"id": "string-art", "name": "String Art", "items": [{"name": "خشب السترنج ارت", "qty": 50, "per": "fixed", "note": ""}, {"name": "خيوط الوان", "qty": 55, "per": "fixed", "note": ""}, {"name": "عروق الخشب للتركيب", "qty": 0, "per": "fixed", "note": ""}, {"name": "مسامير للتركيب", "qty": 0, "per": "fixed", "note": ""}, {"name": "ماكيتا مشحونة", "qty": 2, "per": "fixed", "note": ""}, {"name": "مفكات", "qty": 2, "per": "fixed", "note": ""}, {"name": "شواكيش", "qty": 2, "per": "fixed", "note": ""}, {"name": "حصيرة كليم", "qty": 6, "per": "fixed", "note": ""}]}];
+
 const DEMO = FIREBASE_CONFIG.apiKey.startsWith("PASTE");
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
@@ -485,8 +741,8 @@ const pad = n => String(n).padStart(2, "0");
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parseD = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const clone = o => JSON.parse(JSON.stringify(o));
-const fmtStamp = ms => new Date(ms).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
-const fmtDate = s => parseD(s).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+const fmtStamp = ms => new Date(ms).toLocaleString(LOC, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const fmtDate = s => parseD(s).toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const addDays = (d, n) => { const x = parseD(d); x.setDate(x.getDate() + n); return ymd(x); };
 const makeItems = (tpl, date) => tpl.map(t => ({ id: rid(), offset: Number.isFinite(t.due) ? t.due : null, due: date && Number.isFinite(t.due) ? addDays(date, t.due) : "", dueAuto: true, label: t.label, group: t.group || "other", icon: t.icon || "", team: t.team || "", need: "", important: !!t.imp, optional: !!t.optional, hint: t.hint || "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }));
 const grpOf = it => {
@@ -538,6 +794,7 @@ function paintLogos() {
   });
 }
 paintLogos();
+document.querySelectorAll("[data-lang]").forEach(b => { b.textContent = LANG === "ar" ? "🌐 English" : "🌐 عربي"; b.onclick = () => setLang(LANG === "ar" ? "en" : "ar"); });
 
 /* ---------------- DEMO STORE (browser only) ---------------- */
 function demoStore() {
@@ -563,11 +820,12 @@ function demoStore() {
         { id: rid(), name: "Annual Team Building Day", client: "Demo Client A", date: d(3), pmUid: "u1", pmName: "AbdElRahman", location: "Sokhna", notes: "", items: ev1, log: [], createdBy: "u1", createdAt: Date.now() },
         { id: rid(), name: "Product Launch Activation", client: "Demo Client B", date: d(8), pmUid: "u2", pmName: "Ahmed (PM)", location: "New Cairo", notes: "", items: ev2, log: [], createdBy: "u2", createdAt: Date.now() }
       ],
-      template: null
+      template: null,
+      games: null
     };
   }
-  const subs = { events: [], users: [], template: [] };
-  const emit = () => { subs.events.forEach(f => f(clone(s.events))); subs.users.forEach(f => f(clone(s.users))); subs.template.forEach(f => f(s.template ? clone(s.template) : null)); };
+  const subs = { events: [], users: [], template: [], games: [] };
+  const emit = () => { subs.events.forEach(f => f(clone(s.events))); subs.users.forEach(f => f(clone(s.users))); subs.template.forEach(f => f(s.template ? clone(s.template) : null)); subs.games.forEach(f => f(clone(s.games || []))); };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} emit(); };
   let authCb;
   const store = {
@@ -579,7 +837,7 @@ function demoStore() {
       if (!u.active) throw new Error("This account is disabled.");
       store.me = clone(u); authCb(store.me);
     },
-    async signOut() { store.me = null; subs.events = []; subs.users = []; subs.template = []; authCb(null); },
+    async signOut() { store.me = null; subs.events = []; subs.users = []; subs.template = []; subs.games = []; authCb(null); },
     async resetPassword() { throw new Error("Not available in demo mode."); },
     onEvents(cb) { subs.events.push(cb); cb(clone(s.events)); return () => {}; },
     async addEvent(d) { s.events.push({ ...d, id: rid() }); save(); },
@@ -593,7 +851,9 @@ function demoStore() {
     },
     async updateUser(uid, patch) { const u = s.users.find(x => x.uid === uid); Object.assign(u, patch); save(); },
     onTemplate(cb) { subs.template.push(cb); cb(s.template ? clone(s.template) : null); return () => {}; },
-    async saveTemplate(items) { s.template = items; save(); }
+    async saveTemplate(items) { s.template = items; save(); },
+    onGames(cb) { subs.games.push(cb); cb(clone(s.games || [])); return () => {}; },
+    async saveGames(g) { s.games = g; save(); }
   };
   return store;
 }
@@ -651,6 +911,8 @@ async function firebaseStore() {
     },
     updateUser: (uid, patch) => F.updateDoc(F.doc(db, "users", uid), patch),
     onTemplate: cb => F.onSnapshot(F.doc(db, "settings", "checklist"), s => cb(s.exists() ? s.data().items : null), () => {}),
+    onGames: cb => F.onSnapshot(F.doc(db, "settings", "games"), s => cb(s.exists() ? (s.data().games || []) : []), () => {}),
+    saveGames: g => F.setDoc(F.doc(db, "settings", "games"), { games: g }),
     saveTemplate: items => F.setDoc(F.doc(db, "settings", "checklist"), { items })
   };
   return store;
@@ -661,7 +923,7 @@ async function firebaseStore() {
 /* ---------------- APP ---------------- */
 let store;
 const now = new Date();
-const S = { events: [], users: [], template: DEFAULT_TEMPLATE, view: "tasks", month: new Date(now.getFullYear(), now.getMonth(), 1), filter: "all", q: "", openId: null, tab: "check", paste: false };
+const S = { events: [], users: [], template: DEFAULT_TEMPLATE, view: "tasks", month: new Date(now.getFullYear(), now.getMonth(), 1), filter: "all", q: "", openId: null, tab: "check", paste: false, games: [] };
 let unsubs = [];
 
 const isAdmin = () => store.me?.role === "admin";
@@ -701,13 +963,14 @@ const isOverdue = it => !!it.due && !it.done && !it.na && it.due < todayStr();
 function dueChip(it) {
   if (!it.due) return "";
   const days = Math.round((parseD(it.due) - parseD(todayStr())) / 864e5);
-  const lbl = parseD(it.due).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const lbl = parseD(it.due).toLocaleDateString(LOC, { day: "numeric", month: "short" });
   if (it.done || it.na) return `<span class="dchip">⏰ ${lbl}</span>`;
   if (days < 0) return `<span class="dchip late">⏰ Overdue ${-days}d · ${lbl}</span>`;
   if (days === 0) return `<span class="dchip late">⏰ Due today</span>`;
   if (days <= 2) return `<span class="dchip soon">⏰ Due in ${days}d · ${lbl}</span>`;
   return `<span class="dchip">⏰ ${lbl}</span>`;
 }
+const canComment = kind => isManager() || ["storage", "purchase"].includes(myTeam()) || myTeam() === kind;
 const canEditList = kind => isManager() || myTeam() === kind;
 // "My tasks": Creative → all Creative items on every event · PM/Admin → items they can tick on events they manage
 function myTaskEvents() {
@@ -741,8 +1004,8 @@ function visibleEvents() {
 function render() {
   const h = new Date().getHours();
   $("#hello").textContent = `${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, ${String(store.me.name).split(" ")[0]} 👋`;
-  $("#todayTxt").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : S.view === "tasks" ? (isStaff() ? `${ROLES[roleOf(store.me)].icon} My tasks · ${ROLES[roleOf(store.me)].label}` : "✅ My tasks") : (S.filter === "mine" ? "My events" : "All events");
+  $("#todayTxt").textContent = new Date().toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("#mTitle").textContent = S.view === "cal" ? S.month.toLocaleDateString(LOC, { month: "long", year: "numeric" }) : S.view === "tasks" ? (isStaff() ? `${ROLES[roleOf(store.me)].icon} My tasks · ${ROLES[roleOf(store.me)].label}` : "✅ My tasks") : (S.filter === "mine" ? "My events" : "All events");
   const tcount = myTaskEvents().reduce((n, x) => n + x.open.length, 0);
   $("#taskBadge").textContent = tcount || "";
   ["#prev", "#next", "#todayBtn"].forEach(s => $(s).classList.toggle("hidden", S.view !== "cal"));
@@ -836,7 +1099,7 @@ function renderList() {
     const p = progress(myItems(e)), dt = parseD(e.date), c = pmColor(e.pmUid);
     const gm = GROUPS.filter(g => g.id !== "other" && (!isCreative() || g.dept === "creative")).map(g => { const gp = progress((e.items || []).filter(i => grpOf(i).id === g.id)); return `<div>${g.icon} ${gp.done}/${gp.total}<div class="b"><i style="width:${gp.pct}%;background:${g.color}"></i></div></div>`; }).join("");
     return `<button class="row ${alertItems(e).length ? "alert" : ""}" style="--c:${alertItems(e).length ? "#ef4444" : c}" data-open="${e.id}">
-      <div class="date"><small>${dt.toLocaleDateString("en-GB", { month: "short" })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString("en-GB", { weekday: "short" })}</small></div>
+      <div class="date"><small>${dt.toLocaleDateString(LOC, { month: "short" })}</small><b>${dt.getDate()}</b><small>${dt.toLocaleDateString(LOC, { weekday: "short" })}</small></div>
       <div class="t"><b>${esc(e.name)}</b>${alertItems(e).length ? ` <span class="dchip late">🚨 ${alertItems(e).length} important not done</span>` : ""}${(() => { const n = (e.items || []).filter(isOverdue).length; return n ? ` <span class="dchip late">⏰ ${n} overdue</span>` : ""; })()}<div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}${e.location ? " · 📍 " + esc(e.location) : ""}</div></div>
       <div class="gmini">${gm}</div>
       ${ring(p.pct, 50, 5, statusColor(p))}</button>`;
@@ -855,7 +1118,7 @@ function renderTasks() {
     const due = days < 0 ? `<span class="due late">${-days}d ago</span>` : days === 0 ? `<span class="due late">Today</span>` : days <= 3 ? `<span class="due soon">in ${days}d</span>` : `<span class="due">in ${days}d</span>`;
     const doneN = all.length - open.length;
     return `<div class="tcard" style="--c:${c}">
-      <div class="thead" data-open="${e.id}"><div class="date" style="padding:6px 10px"><small>${dt.toLocaleDateString("en-GB", { month: "short" })}</small><b>${dt.getDate()}</b></div>
+      <div class="thead" data-open="${e.id}"><div class="date" style="padding:6px 10px"><small>${dt.toLocaleDateString(LOC, { month: "short" })}</small><b>${dt.getDate()}</b></div>
         <div class="t"><b>${esc(e.name)}</b><div>🏢 ${esc(e.client)} · 👤 ${esc(e.pmName || "—")}</div></div>${due}</div>
       ${open.map(it => `<div style="--g:${grpOf(it).color}" data-ev="${e.id}">${itemHtml(it, "t_", true, e)}</div>`).join("")}
       ${doneN ? `<div class="tdone">✓ ${doneN} of ${all.length} done · open the event to see them</div>` : ""}
@@ -909,28 +1172,64 @@ const LISTS = {
   storage:  { title: "Storage list",  icon: "📦", done: "Packed", color: "#0ea5e9" },
   purchase: { title: "Purchase list", icon: "🛒", done: "Bought", color: "#f97316" }
 };
+// Item comments / status on Storage & Purchase lists
+const FLAGS = {
+  maint:   { icon: "🔧", label: "Needs maintenance", alert: true },
+  missing: { icon: "❌", label: "Missing", alert: true },
+  damaged: { icon: "⚠️", label: "Damaged", alert: true },
+  note:    { icon: "📝", label: "Note", alert: false },
+  ok:      { icon: "✅", label: "Fixed / OK", alert: false }
+};
+const PER = { fixed: "Fixed", team: "Per team", person: "Per participant" };
+const perOf = v => { v = String(v || "").toLowerCase(); return /team|فريق/.test(v) ? "team" : /person|pax|participant|فرد|شخص|مشارك/.test(v) ? "person" : "fixed"; };
+function calcQty(base, per, ev) {
+  const b = Number(base) || 0;
+  if (per === "team") return ev.teams ? b * ev.teams : b;
+  if (per === "person") return ev.pax ? b * ev.pax : b;
+  return b;
+}
+function gameRows(game, ev) {
+  return (game.items || []).filter(i => i.name).map(i => ({ ...newRow({ name: i.name, qty: String(calcQty(i.qty, i.per, ev)), note: i.note || "" }), game: game.name, base: Number(i.qty) || 0, per: i.per || "fixed" }));
+}
 const money = n => (Math.round(n * 100) / 100).toLocaleString("en-US") + " EGP";
 function listHtml(ev, kind) {
   const L = ev[kind] || [], cfg = LISTS[kind], isP = kind === "purchase", ed = canEditList(kind);
   const done = L.filter(r => r.done).length;
   const total = L.reduce((n, r) => n + (Number(r.qty) || 0) * (Number(r.cost) || 0), 0);
   const others = S.events.filter(e => e.id !== ev.id && (e[kind] || []).length).sort((a, b) => b.date.localeCompare(a.date));
-  const rows = L.map(r => `<div class="lrow ${r.done ? "done" : ""} ${isP ? "p" : ""}" data-lid="${r.id}">
+  const rowHtml = r => `<div class="lrow ${r.done ? "done" : ""} ${isP ? "p" : ""}" data-lid="${r.id}">
       <input type="checkbox" data-act="ltoggle" ${r.done ? "checked" : ""} ${ed ? "" : "disabled"} title="${cfg.done}">
       <input type="text" data-lf="name" value="${esc(r.name)}" placeholder="Item" ${ed ? "" : "readonly"}>
       <input type="text" inputmode="decimal" data-lf="qty" value="${esc(r.qty)}" placeholder="Qty" ${ed ? "" : "readonly"}>
       ${isP ? `<input type="text" inputmode="decimal" data-lf="cost" value="${esc(r.cost)}" placeholder="Unit cost" ${ed ? "" : "readonly"}>` : ""}
       <input type="text" data-lf="note" value="${esc(r.note)}" placeholder="${isP ? "Supplier / note" : "Location / note"}" ${ed ? "" : "readonly"}>
+      <button type="button" class="lcm ${r.flag ? "f-" + r.flag : ""}" data-act="lcmt" title="Comments / status">💬${(r.comments || []).length ? `<small>${r.comments.length}</small>` : ""}</button>
       ${ed ? `<button type="button" class="ldel" data-act="ldel" title="Remove">✕</button>` : "<span></span>"}
+      ${r.flag && FLAGS[r.flag] ? (() => { const c = (r.comments || []).slice(-1)[0]; return `<div class="lflag f-${r.flag}">${FLAGS[r.flag].icon} <b>${FLAGS[r.flag].label}</b>${c && c.text ? ` · <span class="ctext">${esc(c.text)}</span>` : ""}${c ? ` · ${esc(c.by)} · ${fmtStamp(c.at)}` : ""}</div>`; })() : ""}
+      ${S.cmtOpen === r.id ? `<div class="lcpanel">
+        ${(r.comments || []).length ? `<ul class="clist">${r.comments.map(c => `<li>${avatar(c.by, c.uid)}<span>${c.flag && FLAGS[c.flag] ? `<b class="cf f-${c.flag}">${FLAGS[c.flag].icon} ${FLAGS[c.flag].label}</b> ` : ""}${esc(c.text)}<small>${esc(c.by)} · ${fmtStamp(c.at)}</small></span></li>`).join("")}</ul>` : `<div class="hint">No comments yet.</div>`}
+        ${canComment(kind) ? `<form class="cform" data-form="cmt"><select name="flag">${Object.entries(FLAGS).map(([k, f]) => `<option value="${k}" ${k === "note" ? "selected" : ""}>${f.icon} ${f.label}</option>`).join("")}</select><input type="text" name="text" placeholder="Write a comment (e.g. broken leg, 2 pieces missing)…"><button class="btn pri sm">Add</button></form>` : ""}
+      </div>` : ""}
+      ${r.per && r.per !== "fixed" ? `<div class="lper">${esc(r.base)} ${r.per === "team" ? "per team" : "per participant"}${(r.per === "team" ? ev.teams : ev.pax) ? "" : " · ⚠️ set " + (r.per === "team" ? "number of teams" : "participants") + " on the event"}</div>` : ""}
       ${r.done ? `<div class="lstamp">✓ ${cfg.done} · ${esc(r.doneBy)} · ${fmtStamp(r.doneAt)}</div>` : ""}
-    </div>`).join("");
+    </div>`;
+  let rows;
+  if (kind === "storage") {
+    const order = [...new Set(L.map(r => r.game || ""))].sort((a, b) => (a === "") - (b === ""));
+    rows = order.map(g => { const gr = L.filter(r => (r.game || "") === g), gd = gr.filter(r => r.done).length;
+      return `<div class="gamehead" data-game="${esc(g)}"><b>${g ? "🎲 " + esc(g) : "📦 Other items"}</b><span>${gd}/${gr.length} packed</span>${ed && g ? `${gr.some(r => r.per && r.per !== "fixed") ? `<button type="button" class="btn sm" data-act="grecalc" title="Recalculate quantities from participants / teams">↻ Recalculate qty</button>` : ""}<button type="button" class="btn sm danger" data-act="gdel">✕ Remove game</button>` : ""}</div>${gr.map(rowHtml).join("")}`; }).join("");
+  } else rows = L.map(rowHtml).join("");
+  const libGames = (S.games || []).filter(g => g.name && !L.some(r => r.game === g.name));
   return `<section class="grp lst" style="--g:${cfg.color}" data-kind="${kind}">
     <div class="gh"><span class="gi">${cfg.icon}</span><b>${cfg.title}</b><span class="gc">${done}/${L.length} ${cfg.done.toLowerCase()}</span><div class="gbar"><i style="width:${L.length ? Math.round(done / L.length * 100) : 0}%"></i></div></div>
+    ${(() => { const fl = L.filter(r => r.flag && FLAGS[r.flag]?.alert); return fl.length ? `<div class="lalert">⚠️ <b>${fl.length} item${fl.length > 1 ? "s" : ""} need attention:</b> ${fl.map(r => `<span class="cf f-${r.flag}">${FLAGS[r.flag].icon} ${esc(r.name)}</span>`).join(" ")}</div>` : ""; })()}
     ${isP && L.length ? `<div class="ltotal">Estimated total: <b>${money(total)}</b></div>` : ""}
-    <div class="lhead ${isP ? "p" : ""}"><span></span><span>Item</span><span>Qty</span>${isP ? "<span>Unit cost</span>" : ""}<span>Note</span><span></span></div>
+    ${kind === "storage" ? `<div class="paxbar">👥 Participants: <b>${ev.pax || "—"}</b> · Teams: <b>${ev.teams || "—"}</b>${isManager() ? ` <button type="button" class="mchip lnk" data-act="edit">change</button>` : ""}</div>` : ""}
+    ${kind === "storage" && ed ? `<div class="addgame">${libGames.length ? `<select id="gamePick"><option value="">🎲 Add a game from the library…</option>${libGames.map(g => `<option value="${esc(g.id)}">${esc(g.name)} (${(g.items || []).length} items)</option>`).join("")}</select><button type="button" class="btn pri sm" data-act="gadd">Add game</button>` : `<span class="hint">${(S.games || []).length ? "All library games are added." : "No games in the library yet."}</span>`}${isAdmin() ? ` <button type="button" class="mchip lnk" data-act="openlib">Edit games library</button>` : ""}</div>` : ""}
+    <div class="lhead ${isP ? "p" : ""}"><span></span><span>Item</span><span>Qty</span>${isP ? "<span>Unit cost</span>" : ""}<span>Note</span><span></span><span></span></div>
     ${rows || `<div class="lempty">No items yet${ed ? ". Add them below, paste a list, or copy from another event." : "."}</div>`}
     ${ed ? `
-    <form class="laddrow ${isP ? "p" : ""}" data-form="add"><span>＋</span><input type="text" name="name" placeholder="Add item…" required><input type="text" name="qty" inputmode="decimal" placeholder="Qty">${isP ? `<input type="text" name="cost" inputmode="decimal" placeholder="Unit cost">` : ""}<input type="text" name="note" placeholder="Note"><button class="btn pri sm">Add</button></form>
+    <form class="laddrow ${isP ? "p" : ""} ${kind === "storage" ? "s" : ""}" data-form="add"><span>＋</span>${kind === "storage" ? `<input type="text" name="game" placeholder="Game" list="gameNames"><datalist id="gameNames">${[...new Set([...L.map(r => r.game).filter(Boolean), ...(S.games || []).map(g => g.name)])].map(n => `<option value="${esc(n)}">`).join("")}</datalist>` : ""}<input type="text" name="name" placeholder="Add item…" required><input type="text" name="qty" inputmode="decimal" placeholder="Qty">${isP ? `<input type="text" name="cost" inputmode="decimal" placeholder="Unit cost">` : ""}<input type="text" name="note" placeholder="Note"><button class="btn pri sm">Add</button></form>
     <div class="ltools">
       <button type="button" class="btn sm" data-act="lpaste">📋 Paste many</button>
       ${others.length ? `<select data-act="lcopy"><option value="">📄 Copy from another event…</option>${others.map(o => `<option value="${o.id}">${esc(o.name)} · ${esc(o.client)} (${(o[kind] || []).length})</option>`).join("")}</select>` : ""}
@@ -947,9 +1246,9 @@ async function xlsx() { if (!XLSXlib) XLSXlib = await import("https://cdn.sheetj
 async function downloadTemplate() {
   try {
     const X = await xlsx(), wb = X.utils.book_new();
-    const st = X.utils.aoa_to_sheet([["Item", "Qty", "Note"], ["Speaker", 2, "Shelf A"], ["Extension cable", 4, ""]]);
+    const st = X.utils.aoa_to_sheet([["Game", "Item", "Qty", "Note"], ["Drumatics", "Drum", 30, ""], ["Drumatics", "Speaker", 2, "Shelf A"], ["", "Extension cable", 4, "general item"]]);
     const pu = X.utils.aoa_to_sheet([["Item", "Qty", "Unit cost", "Note"], ["Markers box", 10, 35, "Supplier name"], ["Flip chart paper", 4, 120, ""]]);
-    st["!cols"] = [{ wch: 34 }, { wch: 8 }, { wch: 30 }]; pu["!cols"] = [{ wch: 34 }, { wch: 8 }, { wch: 11 }, { wch: 30 }];
+    st["!cols"] = [{ wch: 24 }, { wch: 34 }, { wch: 8 }, { wch: 30 }]; pu["!cols"] = [{ wch: 34 }, { wch: 8 }, { wch: 11 }, { wch: 30 }];
     X.utils.book_append_sheet(wb, st, "Storage"); X.utils.book_append_sheet(wb, pu, "Purchase");
     X.writeFile(wb, "Storage & Purchase template.xlsx");
   } catch (e) { toast("Couldn't create template: " + e.message, true); }
@@ -961,9 +1260,11 @@ function rowsFromSheet(X, ws, kind) {
   const H = aoa[0].map(h => String(h).toLowerCase().trim());
   let ci = pickCol(H, ["item", "name", "description", "الصنف", "البند"]), qi = pickCol(H, ["qty", "quantity", "pcs", "الكمية", "العدد"]),
       pi = pickCol(H, ["unit cost", "cost", "price", "سعر", "التكلفة"]), ni = pickCol(H, ["note", "supplier", "location", "remark", "ملاحظ", "المورد"]);
+  const gi = pickCol(H, ["game", "اللعبة", "لعبة", "activity"]), ri = pickCol(H, ["per", "for each", "لكل"]);
+  if (gi >= 0 && ci === gi) ci = H.findIndex((h, i) => i !== gi && ["item", "name", "description", "الصنف", "البند"].some(n => h.includes(n)));
   let body = aoa.slice(1);
   if (ci < 0) { ci = 0; qi = 1; pi = kind === "purchase" ? 2 : -1; ni = kind === "purchase" ? 3 : 2; body = aoa; } // no header row
-  return body.map(r => newRow({ name: String(r[ci] ?? ""), qty: qi >= 0 ? r[qi] : "", cost: kind === "purchase" && pi >= 0 ? r[pi] : "", note: ni >= 0 ? String(r[ni] ?? "") : "" })).filter(r => r.name);
+  return body.map(r => ({ ...newRow({ name: String(r[ci] ?? ""), qty: qi >= 0 ? r[qi] : "", cost: kind === "purchase" && pi >= 0 ? r[pi] : "", note: ni >= 0 ? String(r[ni] ?? "") : "" }), ...(kind === "storage" && gi >= 0 ? { game: String(r[gi] ?? "").trim() } : {}), ...(ri >= 0 ? { _per: perOf(r[ri]) } : {}) })).filter(r => r.name);
 }
 async function importExcel(file, evId) {
   try {
@@ -1010,12 +1311,12 @@ function renderDrawer() {
         <div style="flex:1;min-width:0"><h3>${esc(ev.name)}</h3><div class="client">🏢 ${esc(ev.client)}</div></div>
         <button class="x" data-act="close">✕</button>
       </div>
-      <div class="meta"><span>📅 ${fmtDate(ev.date)}</span>${canAssign() ? `<label class="pmsel">👤 PM: <select data-act="setpm">${S.users.filter(u => (u.active !== false && ["admin", "pm"].includes(roleOf(u))) || u.uid === ev.pmUid).map(u => `<option value="${u.uid}" ${u.uid === ev.pmUid ? "selected" : ""}>${esc(u.name)}</option>`).join("")}</select></label>` : `<span>👤 PM: ${esc(ev.pmName || "—")}</span>`}${ev.location ? `<span>📍 ${esc(ev.location)}</span>` : ""}<span>✅ ${p.done}/${p.total} done</span></div>
+      <div class="meta"><span>📅 ${fmtDate(ev.date)}</span>${canAssign() ? `<label class="pmsel">👤 PM: <select data-act="setpm">${S.users.filter(u => (u.active !== false && ["admin", "pm"].includes(roleOf(u))) || u.uid === ev.pmUid).map(u => `<option value="${u.uid}" ${u.uid === ev.pmUid ? "selected" : ""}>${esc(u.name)}</option>`).join("")}</select></label>` : `<span>👤 PM: ${esc(ev.pmName || "—")}</span>`}${ev.location ? `<span>📍 ${esc(ev.location)}</span>` : ""}${ev.pax ? `<span>👥 ${ev.pax} pax</span>` : ""}${ev.teams ? `<span>🏳️ ${ev.teams} teams</span>` : ""}<span>✅ ${p.done}/${p.total} done</span></div>
       <div class="acts">${isStaff() ? "" : `<button data-act="edit">✏️ Edit event</button>`}${canDelete && !isStaff() ? `<button data-act="delev">🗑️ Delete</button>` : ""}</div>
     </div>
     <div class="dtabs">
       <button data-act="ltab" data-tab="check" class="${S.tab === "check" ? "on" : ""}">✅ Checklist <span>${p.done}/${p.total}</span></button>
-      <button data-act="ltab" data-tab="storage" class="${S.tab === "storage" ? "on" : ""}">📦 Storage list <span>${(ev.storage || []).length}</span></button>
+      <button data-act="ltab" data-tab="storage" class="${S.tab === "storage" ? "on" : ""}">📦 Storage list <span>${(ev.storage || []).length}</span>${(ev.storage || []).some(r => FLAGS[r.flag]?.alert) ? ` <span class="tflag">⚠️ ${(ev.storage || []).filter(r => FLAGS[r.flag]?.alert).length}</span>` : ""}</button>
       <button data-act="ltab" data-tab="purchase" class="${S.tab === "purchase" ? "on" : ""}">🛒 Purchase list <span>${(ev.purchase || []).length}</span></button>
     </div>
     <div class="db">
@@ -1045,6 +1346,19 @@ $("#drawer").addEventListener("click", async e => {
   if (act === "close") return closeDrawer();
   if (act === "ltab") { S.tab = b.dataset.tab; S.paste = false; renderDrawer(); $("#drawer .db").scrollTop = 0; return; }
   const kind = b.closest("[data-kind]")?.dataset.kind;
+  if (act === "lcmt") { const lid = b.closest("[data-lid]").dataset.lid; S.cmtOpen = S.cmtOpen === lid ? null : lid; renderDrawer(); setTimeout(() => $("#drawer .cform input[name=text]")?.focus(), 30); return; }
+  if (act === "openlib") return gamesPanel();
+  if (act === "gadd") {
+    const g = (S.games || []).find(x => x.id === $("#gamePick").value); if (!g) return toast("Choose a game first", true);
+    const rows = gameRows(g, ev);
+    return mutate(x => { x.storage = [...(x.storage || []), ...rows]; logIt(x, `added game “${g.name}” to storage list (${rows.length} items)`); }, `🎲 ${g.name}: ${rows.length} items added`);
+  }
+  if (act === "gdel" || act === "grecalc") {
+    const gname = b.closest("[data-game]").dataset.game;
+    if (act === "gdel") { if (!(await ask(`Remove “${gname}” and all its items from this storage list?`))) return;
+      return mutate(x => { x.storage = (x.storage || []).filter(r => r.game !== gname); logIt(x, `removed game “${gname}” from storage list`); }, "Game removed"); }
+    return mutate(x => { (x.storage || []).forEach(r => { if (r.game === gname && r.per && r.per !== "fixed") r.qty = String(calcQty(r.base, r.per, x)); }); logIt(x, `recalculated quantities for “${gname}”`); }, "Quantities recalculated");
+  }
   if (act === "lpaste") { S.paste = !S.paste; renderDrawer(); $("#drawer .lpaste textarea")?.focus(); return; }
   if (act === "ldel" && kind) { const lid = b.closest("[data-lid]").dataset.lid; return mutate(x => { const r = (x[kind] || []).find(r => r.id === lid); x[kind] = (x[kind] || []).filter(r => r.id !== lid); logIt(x, `removed from ${LISTS[kind].title.toLowerCase()}: ${r ? r.name : ""}`); }); }
   if (act === "ltemplate") return downloadTemplate();
@@ -1052,8 +1366,8 @@ $("#drawer").addEventListener("click", async e => {
   if (act === "lcsv" && kind) {
     const isP = kind === "purchase", L = ev[kind] || [];
     const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const head = ["Item", "Qty", ...(isP ? ["Unit cost", "Line total"] : []), "Note", LISTS[kind].done, "By", "Date"];
-    const lines = L.map(r => [r.name, r.qty, ...(isP ? [r.cost, (Number(r.qty) || 0) * (Number(r.cost) || 0)] : []), r.note, r.done ? "Yes" : "No", r.doneBy, r.doneAt ? fmtStamp(r.doneAt) : ""].map(q).join(","));
+    const head = [...(isP ? [] : ["Game"]), "Item", "Qty", ...(isP ? ["Unit cost", "Line total"] : []), "Note", LISTS[kind].done, "By", "Date", "Status", "Last comment"];
+    const lines = L.map(r => [...(isP ? [] : [r.game || ""]), r.name, r.qty, ...(isP ? [r.cost, (Number(r.qty) || 0) * (Number(r.cost) || 0)] : []), r.note, r.done ? "Yes" : "No", r.doneBy, r.doneAt ? fmtStamp(r.doneAt) : "", r.flag && FLAGS[r.flag] ? FLAGS[r.flag].label : "", (() => { const c = (r.comments || []).slice(-1)[0]; return c ? `${c.text} (${c.by}, ${fmtStamp(c.at)})` : ""; })()].map(q).join(","));
     const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${ev.name} - ${LISTS[kind].title}.csv`.replace(/[\\/:*?"<>|]/g, "-"); a.click();
     return;
@@ -1137,9 +1451,23 @@ $("#drawer").addEventListener("focusout", () => setTimeout(() => { if ($("#drawe
 $("#drawer").addEventListener("submit", e => {
   e.preventDefault();
   const fm = e.target.dataset.form, lk = e.target.closest("[data-kind]")?.dataset.kind;
+  if (fm === "cmt" && lk) {
+    if (!canComment(lk)) return;
+    const lid = e.target.closest("[data-lid]").dataset.lid, f = new FormData(e.target), flag = f.get("flag"), text = (f.get("text") || "").trim();
+    if (!text && flag === "note") return toast("Write a comment first", true);
+    document.activeElement?.blur();
+    mutate(x => {
+      const r = (x[lk] || []).find(r => r.id === lid); if (!r) return;
+      r.comments = [...(r.comments || []), { by: store.me.name, uid: store.me.uid, at: Date.now(), flag, text }];
+      if (flag === "ok") r.flag = ""; else if (flag !== "note") r.flag = flag;
+      const to = FLAGS[flag].alert ? [x.pmUid].filter(u => u && u !== store.me.uid) : [];
+      logIt(x, `${FLAGS[flag].icon} ${FLAGS[flag].label}: ${r.name}${text ? " (" + text + ")" : ""}`, to);
+    }, FLAGS[flag].alert && evPm() !== store.me.uid ? "Comment saved · PM notified" : "Comment saved");
+    return;
+  }
   if (fm && lk) {
     let rows = [];
-    if (fm === "add") { const f = new FormData(e.target); rows = [newRow({ name: f.get("name"), qty: f.get("qty"), cost: f.get("cost") || "", note: f.get("note") })]; }
+    if (fm === "add") { const f = new FormData(e.target); rows = [{ ...newRow({ name: f.get("name"), qty: f.get("qty"), cost: f.get("cost") || "", note: f.get("note") }), ...(lk === "storage" ? { game: (f.get("game") || "").trim() } : {}) }]; }
     else {
       rows = e.target.txt.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
         const p = l.split(/\t|,|;/).map(x => x.trim());
@@ -1157,7 +1485,8 @@ $("#drawer").addEventListener("submit", e => {
   $("#newItem").value = ""; $("#newItem").blur();
   mutate(x => { x.items = [...(x.items || []), { id: rid(), label: v, due: nd, dueAuto: false, offset: null, group: g, icon: "", optional: false, hint: "", done: false, na: false, doneBy: "", doneByUid: "", doneAt: null, note: "", assigneeUid: "", assigneeName: "", custom: "", customNote: "" }]; logIt(x, `added item: ${v}`); }, "Item added");
 });
-function openDrawer(id) { S.openId = id; S.tab = "check"; S.paste = false; renderDrawer(); }
+const evPm = () => (S.events.find(e => e.id === S.openId) || {}).pmUid;
+function openDrawer(id) { S.openId = id; S.tab = "check"; S.paste = false; S.cmtOpen = null; renderDrawer(); }
 function closeDrawer() { S.openId = null; renderDrawer(); }
 $("#shade").onclick = closeDrawer;
 
@@ -1186,6 +1515,11 @@ function eventForm(ev, date) {
         <div><label class="f">Date *</label><input type="date" name="date" required value="${esc(ev?.date || date || ymd(new Date()))}"></div>
         <div><label class="f">Project manager</label><select name="pm">${pms.map(u => `<option value="${u.uid}" ${u.uid === curPm ? "selected" : ""}>${esc(u.name)}</option>`).join("")}</select></div>
       </div>
+      <div class="two">
+        <div><label class="f">Participants (pax)</label><input type="text" inputmode="numeric" name="pax" value="${esc(ev?.pax || "")}" placeholder="e.g. 60"></div>
+        <div><label class="f">Number of teams</label><input type="text" inputmode="numeric" name="teams" value="${esc(ev?.teams || "")}" placeholder="e.g. 6"></div>
+      </div>
+      ${!editing && (S.games || []).length ? `<label class="f">🎲 Games (their items go into the Storage list automatically)</label><div class="gamepick">${S.games.map(g => `<label><input type="checkbox" name="game" value="${esc(g.id)}"> ${esc(g.name)}</label>`).join("")}</div>` : ""}
       <label class="f">Location</label><input type="text" name="location" value="${esc(ev?.location)}" placeholder="Venue / city">
       <label class="f">Notes</label><textarea name="notes" rows="2">${esc(ev?.notes)}</textarea>
       ${editing ? "" : `<p class="hint">✅ The standard checklist (${S.template.length} items in ${new Set(S.template.map(t => t.group || "other")).size} sections) is added automatically. You can add or remove items after.</p>`}
@@ -1196,22 +1530,102 @@ function eventForm(ev, date) {
     e.preventDefault();
     const f = new FormData(e.target);
     const pmUid = f.get("pm"), pmName = (S.users.find(u => u.uid === pmUid) || store.me).name;
-    const data = { name: f.get("name").trim(), client: f.get("client").trim(), date: f.get("date"), pmUid, pmName, location: f.get("location").trim(), notes: f.get("notes").trim() };
+    const num = v => { const n = parseInt(String(v || "").trim(), 10); return Number.isFinite(n) && n > 0 ? n : null; };
+    const data = { name: f.get("name").trim(), client: f.get("client").trim(), date: f.get("date"), pmUid, pmName, location: f.get("location").trim(), notes: f.get("notes").trim(), pax: num(f.get("pax")), teams: num(f.get("teams")) };
+    const pickedGames = f.getAll("game").map(id => (S.games || []).find(g => g.id === id)).filter(Boolean);
     try {
       if (editing) { await store.updateEvent(ev.id, x => {
-        const moved = x.date !== data.date, newPm = x.pmUid !== data.pmUid;
+        const moved = x.date !== data.date, newPm = x.pmUid !== data.pmUid, sized = x.pax !== data.pax || x.teams !== data.teams;
         Object.assign(x, data);
         if (moved) (x.items || []).forEach(it => { if (it.dueAuto !== false && Number.isFinite(it.offset)) it.due = addDays(data.date, it.offset); });
         logIt(x, moved ? "edited event details (auto deadlines moved with the new date)" : "edited event details");
         if (newPm && data.pmUid !== store.me.uid) logIt(x, "made you the project manager of this event", [data.pmUid]);
+        if (sized) { (x.storage || []).forEach(r => { if (r.per && r.per !== "fixed" && !r.done) r.qty = String(calcQty(r.base, r.per, data)); }); logIt(x, `participants/teams changed (${data.pax || "—"} pax, ${data.teams || "—"} teams). Storage quantities recalculated`); }
         return x; }); toast("Event updated"); }
       else {
-        await store.addEvent({ ...data, items: makeItems(S.template, data.date), log: [{ by: store.me.name, uid: store.me.uid, what: data.pmUid !== store.me.uid ? "created this event and made you the project manager" : "created event", at: Date.now(), ...(data.pmUid !== store.me.uid ? { to: [data.pmUid] } : {}) }], createdBy: store.me.uid, createdByName: store.me.name, createdAt: Date.now() });
+        await store.addEvent({ ...data, storage: pickedGames.flatMap(g => gameRows(g, data)), items: makeItems(S.template, data.date), log: [{ by: store.me.name, uid: store.me.uid, what: data.pmUid !== store.me.uid ? "created this event and made you the project manager" : "created event", at: Date.now(), ...(data.pmUid !== store.me.uid ? { to: [data.pmUid] } : {}) }], createdBy: store.me.uid, createdByName: store.me.name, createdAt: Date.now() });
         S.month = new Date(parseD(data.date).getFullYear(), parseD(data.date).getMonth(), 1); toast("🎉 Event created");
       }
       closeModal(); render();
     } catch (er) { toast(er.message, true); }
   };
+}
+
+/* ---------- games library ---------- */
+let gamesDraft = null, gamesDirty = false, openGame = null;
+function gamesPanel() {
+  gamesDraft ||= clone(S.games || []);
+  const g = gamesDraft;
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>🎲 Games library</h3><button class="btn ghost" id="glClose" style="font-size:18px">✕</button></div>
+    <p class="hint">Each game's standard storage kit. In an event, pick the games and their items are added to the Storage list, with quantities calculated from the event's participants and teams. Then just adjust.
+    <b>Fixed</b> = same quantity every event · <b>Per team</b> = qty × number of teams · <b>Per participant</b> = qty × participants.</p>
+    <div class="gltools"><button class="btn sm" id="glAdd">＋ New game</button><button class="btn sm" id="glUp">⬆ Upload Excel</button><button class="btn sm" id="glTpl">📄 Library Excel template</button>${g.length ? `<button class="btn sm" id="glExp">⬇ Export library</button>` : ""}</div>
+    <div id="glList">${g.length ? g.map((gm, gi) => `<div class="glgame ${openGame === gm.id ? "open" : ""}" data-gi="${gi}">
+      <div class="glhead"><button type="button" class="gltog" data-g="tog">${openGame === gm.id ? "▾" : "▸"}</button><input type="text" data-g="name" value="${esc(gm.name)}" placeholder="Game name"><span class="hint">${(gm.items || []).length} items</span><button type="button" class="btn sm danger" data-g="delgame">✕</button></div>
+      ${openGame === gm.id ? `<div class="glitems"><div class="glrow h"><span>Item</span><span>Qty</span><span>Per</span><span>Note</span><span></span></div>
+        ${(gm.items || []).map((it, ii) => `<div class="glrow" data-ii="${ii}"><input type="text" data-g="iname" value="${esc(it.name)}" placeholder="Item"><input type="text" inputmode="decimal" data-g="iqty" value="${esc(it.qty)}"><select data-g="iper">${Object.entries(PER).map(([k, v]) => `<option value="${k}" ${(it.per || "fixed") === k ? "selected" : ""}>${v}</option>`).join("")}</select><input type="text" data-g="inote" value="${esc(it.note || "")}" placeholder="Note"><button type="button" class="ldel" data-g="delitem">✕</button></div>`).join("")}
+        <button type="button" class="btn sm" data-g="additem" style="margin-top:6px">＋ Add item</button></div>` : ""}
+    </div>`).join("") : `<div class="lempty">No games yet. Add one, or upload the Excel library.</div>`}</div>
+    <div class="tplbar"><span class="hint" id="glDirty">${gamesDirty ? "● Unsaved changes" : ""}</span><span><button class="btn pri" id="glSave">💾 Save games library</button></span></div>`, true);
+  const dirty = () => { gamesDirty = true; $("#glDirty").textContent = "● Unsaved changes"; };
+  $("#glClose").onclick = async () => { if (gamesDirty && !(await ask("Close without saving the games library?"))) return gamesPanel(); gamesDraft = null; gamesDirty = false; closeModal(); };
+  $("#glAdd").onclick = () => { const id = rid(); g.unshift({ id, name: "", items: [{ name: "", qty: 1, per: "fixed", note: "" }] }); openGame = id; gamesDirty = true; gamesPanel(); $("#glList [data-g=name]")?.focus(); };
+  $("#glTpl").onclick = downloadGamesTemplate;
+  if ($("#glExp")) $("#glExp").onclick = () => exportGames(g);
+  $("#glUp").onclick = () => { const f = document.createElement("input"); f.type = "file"; f.accept = ".xlsx,.xls,.csv"; f.onchange = () => f.files[0] && importGames(f.files[0]); f.click(); };
+  const list = $("#glList");
+  list.oninput = list.onchange = e => {
+    const k = e.target.dataset.g, gw = e.target.closest("[data-gi]"); if (!k || !gw) return;
+    const gm = g[+gw.dataset.gi], iw = e.target.closest("[data-ii]"), it = iw && gm.items[+iw.dataset.ii];
+    if (k === "name") gm.name = e.target.value; else if (it) it[{ iname: "name", iqty: "qty", iper: "per", inote: "note" }[k]] = e.target.value; else return;
+    dirty();
+  };
+  list.onclick = async e => {
+    const k = e.target.dataset.g, gw = e.target.closest("[data-gi]"); if (!k || !gw) return;
+    const gi = +gw.dataset.gi, gm = g[gi];
+    if (k === "tog") { openGame = openGame === gm.id ? null : gm.id; return gamesPanel(); }
+    if (k === "delgame") { if (await ask(`Delete game “${gm.name || "(no name)"}” from the library?`)) { g.splice(gi, 1); gamesDirty = true; } return gamesPanel(); }
+    if (k === "additem") { gm.items.push({ name: "", qty: 1, per: "fixed", note: "" }); gamesDirty = true; gamesPanel(); const ins = $("#glList").querySelectorAll(`[data-gi="${gi}"] [data-g=iname]`); ins[ins.length - 1]?.focus(); return; }
+    if (k === "delitem") { gm.items.splice(+e.target.closest("[data-ii]").dataset.ii, 1); gamesDirty = true; return gamesPanel(); }
+  };
+  $("#glSave").onclick = async () => {
+    const clean = g.filter(x => x.name.trim()).map(x => ({ id: x.id || rid(), name: x.name.trim(), items: (x.items || []).filter(i => String(i.name || "").trim()).map(i => ({ name: String(i.name).trim(), qty: Number(i.qty) || 0, per: i.per || "fixed", note: String(i.note || "").trim() })) }));
+    const btn = $("#glSave"); btn.disabled = true; btn.textContent = "Saving…";
+    try { await store.saveGames(clean); S.games = clean; gamesDraft = null; gamesDirty = false; toast(`✓ Games library saved (${clean.length} games)`); closeModal(); if (S.openId) renderDrawer(); }
+    catch (er) { btn.disabled = false; btn.textContent = "💾 Save games library"; toast(/permission/i.test(er.message) ? "Not saved: only the Admin account can change the games library." : "Not saved: " + er.message, true); }
+  };
+}
+async function downloadGamesTemplate() {
+  try {
+    const X = await xlsx(), wb = X.utils.book_new();
+    const ws = X.utils.aoa_to_sheet([["Game", "Item", "Qty", "Per", "Note"], ["Drumatics", "Drum", 1, "Per participant", ""], ["Drumatics", "Speaker", 2, "Fixed", ""], ["Around the World", "Country flag set", 1, "Per team", ""], ["Around the World", "Stamp", 7, "Fixed", "one per country"]]);
+    ws["!cols"] = [{ wch: 24 }, { wch: 32 }, { wch: 7 }, { wch: 16 }, { wch: 28 }];
+    X.utils.book_append_sheet(wb, ws, "Games"); X.writeFile(wb, "Games library template.xlsx");
+  } catch (e) { toast("Couldn't create template: " + e.message, true); }
+}
+async function exportGames(g) {
+  try {
+    const X = await xlsx(), wb = X.utils.book_new();
+    const rows = [["Game", "Item", "Qty", "Per", "Note"], ...g.flatMap(x => (x.items || []).map(i => [x.name, i.name, Number(i.qty) || 0, PER[i.per || "fixed"], i.note || ""]))];
+    const ws = X.utils.aoa_to_sheet(rows); ws["!cols"] = [{ wch: 24 }, { wch: 32 }, { wch: 7 }, { wch: 16 }, { wch: 28 }];
+    X.utils.book_append_sheet(wb, ws, "Games"); X.writeFile(wb, "Games library.xlsx");
+  } catch (e) { toast("Couldn't export: " + e.message, true); }
+}
+async function importGames(file) {
+  try {
+    const X = await xlsx();
+    const wb = X.read(await file.arrayBuffer(), { type: "array" });
+    const name = wb.SheetNames.find(n => /game|لعب/i.test(n)) || wb.SheetNames[0];
+    const rows = rowsFromSheet(X, wb.Sheets[name], "storage").filter(r => r.game);
+    if (!rows.length) return toast("No rows found. The sheet needs Game and Item columns.", true);
+    const map = new Map();
+    rows.forEach(r => { if (!map.has(r.game)) map.set(r.game, []); map.get(r.game).push({ name: r.name, qty: Number(r.qty) || 0, per: r._per || "fixed", note: r.note }); });
+    const replace = await ask(`Found ${map.size} games (${rows.length} items). Games with the same name will be REPLACED, new ones added. Continue?`);
+    if (!replace) return gamesPanel();
+    map.forEach((items, gname) => { const ex = gamesDraft.find(x => x.name.trim().toLowerCase() === gname.toLowerCase()); if (ex) ex.items = items; else gamesDraft.push({ id: rid(), name: gname, items }); });
+    gamesDirty = true; gamesPanel(); toast(`${map.size} games loaded. Press Save to keep them.`);
+  } catch (e) { toast("Couldn't read the file: " + e.message, true); gamesPanel(); }
 }
 
 /* ---------- admin ---------- */
@@ -1303,6 +1717,7 @@ document.addEventListener("click", e => {
 $("#search").oninput = e => { S.q = e.target.value; if (S.q && S.view === "cal") S.view = "list"; render(); };
 $("#newEvent").onclick = () => eventForm(null);
 $("#adminBtn").onclick = () => { adminTab = "users"; tplDraft = null; adminPanel(); };
+$("#libBtn").onclick = () => { gamesDraft = null; gamesDirty = false; gamesPanel(); };
 $("#tplBtn").onclick = () => { adminTab = "tpl"; tplDraft = null; adminPanel(); };
 $("#logout").onclick = () => store.signOut();
 $("#main").addEventListener("change", e => {
@@ -1347,6 +1762,7 @@ function paintMe() {
   $("#meAv").textContent = initials(me.name); $("#meAv").style.background = pmColor(me.uid);
   $("#adminBtn").classList.toggle("hidden", me.role !== "admin");
   $("#tplBtn").classList.toggle("hidden", me.role !== "admin");
+  $("#libBtn").classList.toggle("hidden", me.role !== "admin");
   $("#newEvent").classList.toggle("hidden", !["admin", "pm"].includes(roleOf(me)));
 }
 function onAuth(me, err) {
@@ -1369,6 +1785,7 @@ function onAuth(me, err) {
     paintMe(); render(); refreshAdminIfOpen();
   }));
   unsubs.push(store.onTemplate(t => { S.template = t && t.length ? t : DEFAULT_TEMPLATE; }));
+  unsubs.push(store.onGames(g => { S.games = g && g.length ? g : clone(DEFAULT_GAMES); if (S.openId) renderDrawer(); }));
   render();
 }
 
