@@ -305,7 +305,15 @@ details.log .av{width:20px;height:20px;border-radius:6px;font-size:9px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
 th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.trow{display:grid;grid-template-columns:44px 1fr 150px 130px 60px 84px 44px 1fr 34px;gap:8px;align-items:center;margin-bottom:6px}
+.tplhint{font-size:12px;color:var(--mut);margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rnb{font-size:13px!important}
+.tplbar{position:sticky;bottom:-22px;background:#fff;box-shadow:0 -10px 14px -6px rgba(3,69,55,.12);z-index:2;padding-bottom:14px!important;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 4px;margin-top:8px;border-top:1px solid var(--line)}
+#tplDirty{color:#b77400;font-weight:600}
+.mv{display:flex;flex-direction:column;gap:1px}
+.mv button{border:0;background:#f2f7f4;font-size:8px;line-height:1;padding:3px 6px;border-radius:4px;color:var(--mut)}
+.mv button:hover:not(:disabled){background:#dff0e6;color:var(--ink)}
+.mv button:disabled{opacity:.3}
+.trow{display:grid;grid-template-columns:44px 1fr 150px 130px 60px 84px 44px 1fr 26px 34px;gap:8px;align-items:center;margin-bottom:6px}
 .trow label{font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap}
 .trow .emoji{text-align:center;padding:9px 4px}
 .hint{font-size:12px;color:var(--mut)}
@@ -381,7 +389,8 @@ th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em
       <div class="lbl">Show</div>
       <button data-f="all">🌐 All events</button>
       <button data-f="mine">⭐ My events</button>
-      <button id="adminBtn" class="hidden">⚙️ Admin</button>
+      <button id="tplBtn" class="hidden">📋 Standard checklist</button>
+      <button id="adminBtn" class="hidden">⚙️ Admin · Users</button>
     </nav>
     <div class="legend" id="legend"></div>
     <div class="sp"></div>
@@ -887,7 +896,7 @@ function itemHtml(it, pre = "c_", compact = false, ev = null) {
   return `<div class="item ${it.done ? "done" : ""} ${it.na ? "na" : ""} ${undecided(it) ? "ask" : ""} ${ev && alertItems(ev).includes(it) ? "urgent" : ""} ${ok ? "" : "locked"} ${isOverdue(it) ? "late" : ""}" data-iid="${it.id}" ${ok ? "" : `title="${esc(who)}"`}>
     <input type="checkbox" data-act="toggle" ${it.done ? "checked" : ""} ${it.na || !ok ? "disabled" : ""} id="${pre}${it.id}">
     <label class="lbl" for="${pre}${it.id}">${it.icon ? `<span class="emo">${esc(it.icon)}</span>` : ""}${esc(it.label)}${isImportant(it) && (compact || !canAssign()) ? `<span class="star" title="Important">⭐</span>` : ""}${it.optional ? `<span class="tag">if needed</span>` : ""}${!["pm", "creative"].includes(itemTeam(it)) ? `<span class="tag team">${TEAMS[itemTeam(it)]?.icon || ""} ${esc(TEAMS[itemTeam(it)]?.short || TEAMS[itemTeam(it)]?.label || "")}</span>` : ""}${!ok ? `<span class="lock" title="${esc(who)}">🔒</span>` : ""}</label>
-    <div class="iacts">${compact ? "" : ed ? `${canAssign() ? `<button data-act="imp" class="impb ${isImportant(it) ? "on" : ""}" title="${isImportant(it) ? "Important. Click to unmark" : "Mark as important"}">${isImportant(it) ? "⭐" : "☆"}</button>` : ""}${yn("req", req, [it.optional ? (req ? "Needed?" : "❓ Needed?") : "Required"])}<button data-act="del" title="Delete item">✕</button>` : ""}</div>
+    <div class="iacts">${compact ? "" : ed ? `${canAssign() ? `<button data-act="imp" class="impb ${isImportant(it) ? "on" : ""}" title="${isImportant(it) ? "Important. Click to unmark" : "Mark as important"}">${isImportant(it) ? "⭐" : "☆"}</button>` : ""}${yn("req", req, [it.optional ? (req ? "Needed?" : "❓ Needed?") : "Required"])}<button data-act="rename" class="rnb" title="Rename task">✎</button><button data-act="del" title="Delete item">✕</button>` : ""}</div>
     ${!compact && /storage list|purchase list/i.test(it.label) && ev ? (() => { const k = /storage/i.test(it.label) ? "storage" : "purchase"; return `<div class="imeta"><button type="button" class="mchip lnk" data-act="ltab" data-tab="${k}">${LISTS[k].icon} Open ${LISTS[k].title.toLowerCase()} (${(ev[k] || []).length} items)</button></div>`; })() : ""}
     ${meta ? `<div class="imeta">${meta}</div>` : ""}
     ${!compact && undecided(it) ? `<div class="askbar">❓ Is this needed for this event? Choose <b>Yes</b> or <b>No</b>.${it.label.match(/custom/i) ? " Choosing Yes notifies the project manager." : ""}</div>` : ""}
@@ -1014,7 +1023,8 @@ function renderDrawer() {
       ${alertItems(ev).length ? `<div class="dalert">🚨 <b>Event ${daysTo(ev.date) === 0 ? "is TODAY" : `in ${daysTo(ev.date)} day${daysTo(ev.date) > 1 ? "s" : ""}`}</b>. ${alertItems(ev).length} important task${alertItems(ev).length > 1 ? "s" : ""} still not done: ${alertItems(ev).map(i => esc(i.label)).join(", ")}</div>` : ""}
       ${ev.notes ? `<div class="dnotes">🗒️ ${esc(ev.notes)}</div>` : ""}
       ${groups || `<div class="dnotes">No checklist items. Add one below.</div>`}
-      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><input type="date" id="newDue" title="Deadline (optional)"><select id="newGroup">${GROUPS.filter(g => isManager() || (isCreative() ? g.dept === "creative" : g.id === "other")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>`}
+      <form class="additem" id="addItemForm"><input type="text" id="newItem" placeholder="＋ Add checklist item…"><input type="date" id="newDue" title="Deadline (optional)"><select id="newGroup">${GROUPS.filter(g => isManager() || (isCreative() ? g.dept === "creative" : g.id === "other")).map(g => `<option value="${g.id}">${g.icon} ${g.name}</option>`).join("")}</select><button class="btn pri sm">Add</button></form>
+      ${isAdmin() ? `<div class="tplhint">📋 To change the checklist for <b>all new events</b>: <button type="button" class="mchip lnk" data-act="opentpl">Edit standard checklist</button> or <button type="button" class="mchip lnk" data-act="tplfrom">Use this event's checklist as the standard</button></div>` : ""}`}
       ${log ? `<details class="log"><summary>🕓 Activity (${(ev.log || []).length})</summary><ul>${log}</ul></details>` : ""}
     </div>`;
   dr.classList.remove("hidden"); $("#shade").classList.remove("hidden");
@@ -1022,9 +1032,10 @@ function renderDrawer() {
 
 function logIt(ev, what, to) { const e = { by: store.me.name, uid: store.me.uid, what, at: Date.now() }; if (to && to.length) e.to = to; ev.log = [...(ev.log || []), e].slice(-80); }
 async function mutate(fn, okMsg) {
-  try { await store.updateEvent(S.openId, ev => { fn(ev); return ev; }); if (okMsg) toast(okMsg); }
-  catch (e) { toast(e.message, true); render(); }
+  try { await store.updateEvent(S.openId, ev => { fn(ev); return ev; }); if (okMsg) toast(okMsg); return true; }
+  catch (e) { toast(e.message, true); render(); return false; }
 }
+
 
 /* ---------- drawer events ---------- */
 $("#drawer").addEventListener("click", async e => {
@@ -1051,6 +1062,19 @@ $("#drawer").addEventListener("click", async e => {
   if (act === "delev") { if (await ask(`Delete “${ev.name}”? This can't be undone.`)) { const id = ev.id; closeDrawer(); try { await store.deleteEvent(id); toast("Event deleted"); } catch (er) { toast(er.message, true); } } return; }
   const curIt = iid && ev.items.find(i => i.id === iid);
   if (curIt && ["req", "cust", "del"].includes(act) && !canEditItem(curIt, ev)) return toast("Only the responsible team can change this item", true);
+  if (act === "opentpl") { adminTab = "tpl"; tplDraft = null; tplDirty = false; adminPanel(); return; }
+  if (act === "rename" && curIt) {
+    openModal(`<h3>✎ Rename task</h3><form id="rnForm"><input type="text" id="rnVal" value="${esc(curIt.label)}" required><div class="mfoot"><button type="button" class="btn" id="rnNo">Cancel</button><button class="btn pri">Save</button></div></form>`);
+    $("#rnVal").focus(); $("#rnVal").select(); $("#rnNo").onclick = closeModal;
+    $("#rnForm").onsubmit = e2 => { e2.preventDefault(); const v = $("#rnVal").value.trim(); closeModal(); if (v && v !== curIt.label) mutate(x => { const it = x.items.find(i => i.id === iid); logIt(x, `renamed “${it.label}” to “${v}”`); it.label = v; }, "Renamed"); };
+    return;
+  }
+  if (act === "tplfrom" && isAdmin()) {
+    if (!(await ask(`Make this event's checklist (${(ev.items || []).length} tasks) the standard checklist for all NEW events?`))) return;
+    const items = (ev.items || []).map(it => ({ label: it.label, group: grpOf(it).id, team: itemTeam(it), icon: it.icon || "", optional: !!it.optional, hint: it.hint || "", imp: isImportant(it), due: Number.isFinite(it.offset) ? it.offset : (it.due ? daysTo(it.due) - daysTo(ev.date) : null) }));
+    try { await store.saveTemplate(items); S.template = items; toast("✓ Saved as the standard checklist"); } catch (er) { toast("Not saved: " + er.message, true); }
+    return;
+  }
   if (act === "imp" && curIt && canAssign()) return mutate(x => { const it = x.items.find(i => i.id === iid); it.important = !isImportant(it); logIt(x, `${it.important ? "marked ⭐ important" : "unmarked important"}: ${it.label}`); });
   if (act === "req") {
     const val = b.dataset.val; if (needOf(curIt) === val) return;
@@ -1089,6 +1113,7 @@ $("#drawer").addEventListener("change", e => {
     if (!canAssign()) return;
     const u = S.users.find(x => x.uid === el.value); if (!u) return;
     el.blur();
+    const evId = S.openId;
     return mutate(x => { x.pmUid = u.uid; x.pmName = u.name; logIt(x, `made ${u.name === store.me.name ? "themselves" : "you"} the project manager of this event`, u.uid !== store.me.uid ? [u.uid] : []); }, `PM: ${u.name}`);
   }
   if (el.dataset.act === "due") {
@@ -1100,6 +1125,7 @@ $("#drawer").addEventListener("change", e => {
     if (!canAssign()) return;
     const u = S.users.find(x => x.uid === el.value);
     el.blur();
+    const evId = S.openId;
     return mutate(x => { const it = x.items.find(i => i.id === iid); it.assigneeUid = u ? u.uid : ""; it.assigneeName = u ? u.name : ""; logIt(x, u ? `assigned you “${it.label}”` : `unassigned ${it.label}`, u && u.uid !== store.me.uid ? [u.uid] : []); }, u ? `Assigned to ${u.name}` : "Unassigned");
   }
   if (el.dataset.act === "cnote") { if (!itNow || !canEditItem(itNow, evNow)) return; const v = el.value.trim(); return mutate(x => { const it = x.items.find(i => i.id === iid); it.customNote = v; logIt(x, `customization details on ${it.label}: “${v}”`); }, "Saved"); }
@@ -1190,7 +1216,7 @@ function eventForm(ev, date) {
 
 /* ---------- admin ---------- */
 let adminTab = "users";
-let tplDraft = null;
+let tplDraft = null, tplDirty = false;
 function adminPanel() {
   const usersHtml = `
     <table><thead><tr><th></th><th>Name (shown on ticks)</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>
@@ -1208,7 +1234,7 @@ function adminPanel() {
     </form>`;
   tplDraft ||= clone(S.template);
   const tplHtml = `
-    <p class="hint">The checklist every <b>new</b> event starts with. Existing events keep their own list. Columns: icon · task · section · <b>who ticks it</b> · <b>deadline</b> (days from event date: <b>-7</b> = a week before, <b>3</b> = 3 days after) · if needed · <b>⭐ important</b> (red alert if not done ${ALERT_DAYS} days before the event) · note hint.</p>
+    <p class="hint">📋 <b>Standard checklist</b>: every <b>new</b> event starts with these tasks. Rename, add (＋), remove (✕), reorder (▲▼), then press <b>Save</b>. Existing events keep their own list. Columns: icon · task · section · <b>who ticks it</b> · <b>deadline</b> (days from event date: <b>-7</b> = a week before, <b>3</b> = 3 days after) · if needed · <b>⭐ important</b> (red alert if not done ${ALERT_DAYS} days before the event) · note hint.</p>
     <div id="tplRows">${tplDraft.map((t, i) => `<div class="trow" data-i="${i}">
       <input type="text" class="emoji" data-t="icon" value="${esc(t.icon || "")}" placeholder="🙂" maxlength="4">
       <input type="text" data-t="label" value="${esc(t.label)}" placeholder="Item">
@@ -1218,14 +1244,15 @@ function adminPanel() {
       <label><input type="checkbox" data-t="optional" ${t.optional ? "checked" : ""}> if needed</label>
       <label title="Important: alerts if not done ${ALERT_DAYS} days before the event"><input type="checkbox" data-t="imp" ${t.imp ? "checked" : ""}> ⭐</label>
       <input type="text" class="h" data-t="hint" value="${esc(t.hint || "")}" placeholder="Note hint (optional)">
-      <button class="btn sm danger" data-t="del" type="button">✕</button></div>`).join("")}</div>
-    <div style="display:flex;justify-content:space-between;margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn sm" id="tplAdd">＋ Add item</button><span><button class="btn sm" id="tplReset">Reset to default</button> <button class="btn pri sm" id="tplSave">Save checklist</button></span></div>`;
+      <span class="mv"><button type="button" data-t="up" title="Move up" ${i === 0 ? "disabled" : ""}>▲</button><button type="button" data-t="down" title="Move down" ${i === tplDraft.length - 1 ? "disabled" : ""}>▼</button></span>
+      <button class="btn sm danger" data-t="del" type="button" title="Remove from standard">✕</button></div>`).join("")}</div>
+    <div class="tplbar"><button class="btn sm" id="tplAdd">＋ Add task</button><span class="hint" id="tplDirty">${tplDirty ? "● Unsaved changes" : ""}</span><span><button class="btn sm" id="tplReset">Reset to original</button> <button class="btn pri" id="tplSave">💾 Save standard checklist</button></span></div>`;
   openModal(`
     <div style="display:flex;justify-content:space-between;align-items:center"><h3>⚙️ Admin</h3><button class="btn ghost" id="admClose" style="font-size:18px">✕</button></div>
     <div class="seg" style="margin:10px 0 14px"><button data-tab="users" class="${adminTab === "users" ? "on" : ""}">👥 Users</button><button data-tab="tpl" class="${adminTab === "tpl" ? "on" : ""}">✅ Checklist template</button></div>
     ${adminTab === "users" ? usersHtml : tplHtml}`, true);
-  $("#admClose").onclick = () => { tplDraft = null; closeModal(); };
-  $$("[data-tab]").forEach(b => b.onclick = () => { adminTab = b.dataset.tab; adminPanel(); });
+  $("#admClose").onclick = async () => { if (adminTab === "tpl" && tplDirty && !(await ask("Close without saving your checklist changes?"))) { adminPanel(); return; } tplDraft = null; tplDirty = false; closeModal(); };
+  $("#modal").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { adminTab = b.dataset.tab; adminPanel(); });
   if (adminTab === "users") {
     $("#modal").querySelectorAll("tr[data-uid]").forEach(tr => {
       const uid = tr.dataset.uid, u = S.users.find(x => x.uid === uid);
@@ -1242,13 +1269,24 @@ function adminPanel() {
     };
   } else {
     const rows = $("#tplRows");
-    rows.oninput = rows.onchange = e => { const r = e.target.closest(".trow"); if (!r) return; const t = tplDraft[+r.dataset.i], k = e.target.dataset.t; if (k === "optional") t.optional = e.target.checked; else if (k === "imp") t.imp = e.target.checked; else if (k && k !== "del") t[k] = e.target.value; };
-    rows.onclick = e => { if (e.target.dataset.t === "del") { tplDraft.splice(+e.target.closest(".trow").dataset.i, 1); adminPanel(); } };
-    $("#tplAdd").onclick = () => { tplDraft.push({ label: "", group: "other", icon: "", optional: false, hint: "" }); adminPanel(); const ins = $("#tplRows").querySelectorAll('[data-t="label"]'); ins[ins.length - 1]?.focus(); };
-    $("#tplReset").onclick = () => { tplDraft = clone(DEFAULT_TEMPLATE); adminPanel(); };
+    const dirty = () => { tplDirty = true; $("#tplDirty").textContent = "● Unsaved changes"; };
+    rows.oninput = rows.onchange = e => { const r = e.target.closest(".trow"); if (!r) return; const t = tplDraft[+r.dataset.i], k = e.target.dataset.t; if (!k || ["del", "up", "down"].includes(k)) return; if (k === "optional") t.optional = e.target.checked; else if (k === "imp") t.imp = e.target.checked; else t[k] = e.target.value; dirty(); };
+    rows.onclick = e => {
+      const k = e.target.dataset.t, r = e.target.closest(".trow"); if (!r || !["del", "up", "down"].includes(k)) return;
+      const i = +r.dataset.i;
+      if (k === "del") tplDraft.splice(i, 1);
+      if (k === "up" && i > 0) [tplDraft[i - 1], tplDraft[i]] = [tplDraft[i], tplDraft[i - 1]];
+      if (k === "down" && i < tplDraft.length - 1) [tplDraft[i + 1], tplDraft[i]] = [tplDraft[i], tplDraft[i + 1]];
+      tplDirty = true; adminPanel();
+    };
+    $("#tplAdd").onclick = () => { tplDraft.push({ label: "", group: "other", team: "pm", icon: "", optional: false, hint: "" }); tplDirty = true; adminPanel(); const ins = $("#tplRows").querySelectorAll('[data-t="label"]'); ins[ins.length - 1]?.focus(); };
+    $("#tplReset").onclick = async () => { if (await ask("Reset the standard checklist to the original list? (Not saved until you press Save.)")) { tplDraft = clone(DEFAULT_TEMPLATE); tplDirty = true; adminTab = "tpl"; adminPanel(); } else { adminTab = "tpl"; adminPanel(); } };
     $("#tplSave").onclick = async () => {
       const items = tplDraft.map(t => ({ imp: !!t.imp, due: (() => { const n = parseInt(t.due, 10); return Number.isFinite(n) ? n : null; })(), label: t.label.trim(), group: t.group || "other", team: t.team || (t.group === "creative" ? "creative" : "pm"), icon: (t.icon || "").trim(), optional: !!t.optional, hint: (t.hint || "").trim() })).filter(t => t.label);
-      try { await store.saveTemplate(items); tplDraft = null; toast("Checklist template saved"); closeModal(); } catch (er) { toast(er.message, true); }
+      if (!items.length) return toast("The checklist needs at least one task", true);
+      const btn = $("#tplSave"); btn.disabled = true; btn.textContent = "Saving…";
+      try { await store.saveTemplate(items); S.template = items; tplDraft = null; tplDirty = false; toast(`✓ Standard checklist saved (${items.length} tasks). New events will use it.`); closeModal(); }
+      catch (er) { btn.disabled = false; btn.textContent = "💾 Save standard checklist"; toast(/permission/i.test(er.message) ? "Not saved: only the Admin account can change the standard checklist (check the Firestore rules are published)." : "Not saved: " + er.message, true); }
     };
   }
 }
@@ -1265,6 +1303,7 @@ document.addEventListener("click", e => {
 $("#search").oninput = e => { S.q = e.target.value; if (S.q && S.view === "cal") S.view = "list"; render(); };
 $("#newEvent").onclick = () => eventForm(null);
 $("#adminBtn").onclick = () => { adminTab = "users"; tplDraft = null; adminPanel(); };
+$("#tplBtn").onclick = () => { adminTab = "tpl"; tplDraft = null; adminPanel(); };
 $("#logout").onclick = () => store.signOut();
 $("#main").addEventListener("change", e => {
   const el = e.target, w = el.closest("[data-ev]"); if (!w) return;
@@ -1307,6 +1346,7 @@ function paintMe() {
   $("#meRole").textContent = ROLES[roleOf(me)].label;
   $("#meAv").textContent = initials(me.name); $("#meAv").style.background = pmColor(me.uid);
   $("#adminBtn").classList.toggle("hidden", me.role !== "admin");
+  $("#tplBtn").classList.toggle("hidden", me.role !== "admin");
   $("#newEvent").classList.toggle("hidden", !["admin", "pm"].includes(roleOf(me)));
 }
 function onAuth(me, err) {
